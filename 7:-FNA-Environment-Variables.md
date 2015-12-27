@@ -2,6 +2,7 @@ FNA will check for certain environment variables to perform certain tasks in a n
 
 - [FNA_AUDIO_DEVICE_NAME](#fna_audio_device_name)
 - [FNA_AUDIO_DISABLE_SOUND](#fna_audio_disable_sound)
+- [FNA_GAMEPAD_NUM_GAMEPADS](#fna_gamepad_num_gamepads)
 - [FNA_WORKAROUND_WINDOW_RESIZABLE](#fna_workaround_window_resizable)
 - [FNA_WORKAROUND_INVERT_YAXIS](#fna_workaround_invert_yaxis)
 - [FNA_OPENGL_FORCE_CORE_PROFILE](#fna_opengl_force_core_profile)
@@ -18,6 +19,9 @@ Additionally, you may wish to use this environment variable if you intend to use
 To use the NullDevice for sound, run this line somewhere before initializing your Game:
 
 `Environment.SetEnvironmentVariable("FNA_AUDIO_DISABLE_SOUND", "1");`
+
+### FNA_GAMEPAD_NUM_GAMEPADS
+XNA4 supports four controllers, per XInput's limitations. However, SDL2 gives us the ability to support more controllers when available. You can either edit PlayerIndex.cs to add more index names and thus hardcode a different default value, or you can use this environment variable to set a controller count without modifying FNA.
 
 ### FNA_WORKAROUND_WINDOW_RESIZABLE
 SDL2 does not provide a means of enabling/disabling window resizability after the window has been created, so we check for this variable before window creation to determine whether or not to create the window with the SDL_WINDOW_RESIZABLE flag. Note that this still does not allow toggling AllowUserResizing!
