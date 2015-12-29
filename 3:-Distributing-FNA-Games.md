@@ -21,14 +21,12 @@ You only need the latest revision; it is actually _not_ recommended to download 
 
 In the precompiled/ folder you will notice the following:
 
-* 4 folders: `lib/`, `lib64/`, `mono/`, `osx/`
-	* For OSX, you only care about `mono/` and `osx/`
-* `Kick`, `kick.bin.osx`, `kick.bin.x86`, `kick.bin.x86_64`
-	* For OSX, you only care about `Kick` and `kick.bin.osx`
+* `Kick`, `monoconfig`, `kick.bin.osx`, `kick.bin.x86`, `kick.bin.x86_64`
+	* For OSX, you only care about `Kick`, `monoconfig`, and `kick.bin.osx`
 * Lots and lots of DLL files.
 	* If you don't know which ones you need, just use them all.
 
-What you're going to do is put the native libraries used by your game into the `osx/` folder (notice how there's already a dylib in there!), and you're going to place the game itself into the same folder as the Kick/DLL files.
+What you're going to do is put the native libraries used by your game into an `osx/` folder (if you're using fnalibs.tar.bz2, use that folder!), and you're going to place the game itself into the same folder as the Kick/DLL files.
 
 These files you're looking at are a highly compacted Mono runtime that will be executing the C# assemblies, just as .NET would on Windows. The upside is, there are no system dependencies - the whole runtime is in this one folder, and all the native dependencies are in the lib folder. Convenient!
 
@@ -124,14 +122,12 @@ You only need the latest revision; it is actually _not_ recommended to download 
 
 In the precompiled/ folder you will notice the following:
 
-* 4 folders: `lib/`, `lib64/`, `mono/`, `osx/`
-	* For Linux, you only care about `mono/`, `lib/`, and `lib64/`
-* `Kick`, `kick.bin.osx`, `kick.bin.x86`, `kick.bin.x86_64`
-	* For Linux, you only care about `Kick`, `kick.bin.x86`, and `kick.bin.x86_64`
+* `Kick`, `monoconfig`, `kick.bin.osx`, `kick.bin.x86`, `kick.bin.x86_64`
+	* For Linux, you only care about `Kick`, `monoconfig`, `kick.bin.x86`, and `kick.bin.x86_64`
 * Lots and lots of DLL files.
 	* If you don't know which ones you need, just use them all.
 
-What you're going to do is put the native libraries used by your game into the `lib/` and `lib64/` folders (notice how there are already sofiles in there!), and you're going to place the game itself into the same folder as the Kick/DLL files.
+What you're going to do is put the native libraries used by your game into `lib/` and `lib64/` folders (if you're using fnalibs.tar.bz2, use those folders!), and you're going to place the game itself into the same folder as the Kick/DLL files.
 
 These files you're looking at are a highly compacted Mono runtime that will be executing the C# assemblies, just as .NET would on Windows. The upside is, there are no system dependencies - the whole runtime is in this one folder, and all the native dependencies are in the lib folder. Convenient!
 
