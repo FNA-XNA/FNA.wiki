@@ -26,7 +26,7 @@ Here's what we use and why:
 * Vorbisfile, Ogg, Vorbis: Only required if you use Song.
 * TheoraPlay, Ogg, Vorbis, Theora: Only required if you use the VideoPlayer.
 
-Currently, you can find most of the libraries precompiled here:
+Currently, you can find the libraries precompiled here:
 
 http://fna.flibitijibibo.com/archive/fnalibs.tar.bz2
 
