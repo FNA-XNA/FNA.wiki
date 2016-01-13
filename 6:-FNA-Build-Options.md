@@ -57,7 +57,7 @@ With SDL2 you can actually pick between SDL_Keycode and SDL_Scancode, but scanco
 At the same time, the TextInputEXT extension will still read the actual chars correctly, so you can (mostly) have your cake and eat it too if you don't care about your bindings menu not making a lot of sense on foreign layouts.
 
 ### WIIU_GAMEPAD
-**Affected file: src/SDL2/SDL2_GamePlatform.cs**
+**Affected file: src/Graphics/GraphicsDevice.cs**
 
 This is something flibit added for himself, because he is a complete goof.
 
