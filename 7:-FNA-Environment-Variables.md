@@ -2,6 +2,7 @@ FNA will check for certain environment variables to perform certain tasks in a n
 
 - [FNA_AUDIO_DEVICE_NAME](#fna_audio_device_name)
 - [FNA_AUDIO_DISABLE_SOUND](#fna_audio_disable_sound)
+- [FNA_KEYBOARD_USE_SCANCODES](#fna_keyboard_use_scancodes)
 - [FNA_GAMEPAD_NUM_GAMEPADS](#fna_gamepad_num_gamepads)
 - [FNA_WORKAROUND_WINDOW_RESIZABLE](#fna_workaround_window_resizable)
 - [FNA_WORKAROUND_INVERT_YAXIS](#fna_workaround_invert_yaxis)
@@ -19,6 +20,17 @@ Additionally, you may wish to use this environment variable if you intend to use
 To use the NullDevice for sound, run this line somewhere before initializing your Game:
 
 `Environment.SetEnvironmentVariable("FNA_AUDIO_DISABLE_SOUND", "1");`
+
+### FNA_KEYBOARD_USE_SCANCODES
+XNA keys are based on keycodes, rather than scancodes.
+
+With SDL2, for example, you can actually pick between SDL_Keycode and SDL_Scancode, but scancodes will not be accurate to XNA4. The benefit is that scancodes will ignore "foreign" keyboard layouts, making default keyboard layouts work out of the box everywhere (unless the actual symbol for the keys matters in your game).
+
+While FNA provides the [GetKeyFromScancodeEXT](https://github.com/FNA-XNA/FNA/wiki/5:-FNA-Extensions#getkeyfromscancodeext) extension and developers are encouraged to use it, this is not a required function and users may benefit from this environment variable in the event that layouts are not checked in-game.
+
+In either case, [TextInputEXT](https://github.com/FNA-XNA/FNA/wiki/5:-FNA-Extensions#textinputext) will still read the actual chars correctly, so you can (mostly) have your cake and eat it too if you don't care about your bindings menu not making a lot of sense on foreign layouts.
+
+To use scancodes instead of keycodes, set this variable to "1" before starting the game.
 
 ### FNA_GAMEPAD_NUM_GAMEPADS
 XNA4 supports four controllers, per XInput's limitations. However, SDL2 gives us the ability to support more controllers when available. You can either edit PlayerIndex.cs to add more index names and thus hardcode a different default value, or you can set this environment variable on/before program startup to set a controller count without modifying FNA.
