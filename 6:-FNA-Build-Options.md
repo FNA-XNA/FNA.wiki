@@ -10,6 +10,7 @@ FNA's implementation of certain features may be configurable at build time - tha
 
 ### BASIC_PROFILER
 **Affected file: src/Game.cs**
+
 Sometimes you need a really quick way to determine if performance is either CPU- or GPU-bound. For XNA games, the fastest generic way is to just time the Update() and Draw() functions, respectively. This is not to say that each function can only have problems for either the CPU or GPU, but the graph can say a lot about one of the two processes if either is notably slower than the other one.
 
 This option will draw a rectangle on the right side of the screen. The two colors indicate a rough percentage of time spent in both Update() and Draw(). Blue is Update(), Red is Draw(). There may be time spent in other parts of the frame (usually GraphicsDevice.Present if you're faster than the display's refresh rate), but compares to these two functions, the time spent is likely marginal in comparison.
