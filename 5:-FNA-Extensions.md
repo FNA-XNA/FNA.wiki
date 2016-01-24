@@ -126,12 +126,12 @@ private void OnTextInput(char c)
 public void StartTextInput()
 {
 	TextInputEXT.TextInput += OnTextInput;
-	SDL.SDL_StartTextInput();
+	TextInputEXT.StartTextInput();
 }
 
 public void StopTextInput()
 {
-	SDL.SDL_StopTextInput();
+	TextInputEXT.StopTextInput();
 	TextInputEXT.TextInput -= OnTextInput;
 }
 ```
