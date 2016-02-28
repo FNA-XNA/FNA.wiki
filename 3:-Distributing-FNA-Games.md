@@ -30,7 +30,7 @@ What you're going to do is put the native libraries used by your game into an `o
 
 These files you're looking at are a highly compacted Mono runtime that will be executing the C# assemblies, just as .NET would on Windows. The upside is, there are no system dependencies - the whole runtime is in this one folder, and all the native dependencies are in the lib folder. Convenient!
 
-However, note that not every single DLL in the C# standard library exists in this folder. Libs like System.Xml.Linq and System.Web.Services are not provided by default to save disk space, but if you need these you can just grab these from any Mono runtime and we'll recognize it. Be sure to use the .NET 4 version, typically found in the lib/mono/4.0/ folder.
+However, note that not every single DLL in the C# standard library exists in this folder. Libs like System.Web.Services are not provided by default to save disk space, but if you need these you can just grab these from any Mono runtime and we'll recognize it. These libs are typically found in the lib/mono/4.x/ folder (the precompiled folder uses 4.5).
 
 `Kick` and `kick.bin.osx` are going to be renamed to the name of your main EXE file. For example:
 
@@ -131,7 +131,7 @@ What you're going to do is put the native libraries used by your game into `lib/
 
 These files you're looking at are a highly compacted Mono runtime that will be executing the C# assemblies, just as .NET would on Windows. The upside is, there are no system dependencies - the whole runtime is in this one folder, and all the native dependencies are in the lib folder. Convenient!
 
-However, note that not every single DLL in the C# standard library exists in this folder. Libs like System.Xml.Linq and System.Web.Services are not provided by default to save disk space, but if you need these you can just grab these from any Mono runtime and we'll recognize it. Be sure to use the .NET 4 version, typically found in the lib/mono/4.0/ folder.
+However, note that not every single DLL in the C# standard library exists in this folder. Libs like System.Web.Services are not provided by default to save disk space, but if you need these you can just grab these from any Mono runtime and we'll recognize it. These libs are typically found in the lib/mono/4.x/ folder (the precompiled folder uses 4.5).
 
 `Kick`, `kick.bin.x86` and `kick.bin.x86_64` are going to be renamed to the name of your main EXE file. For example:
 
