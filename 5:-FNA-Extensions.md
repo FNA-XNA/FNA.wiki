@@ -135,15 +135,6 @@ public void AssignDefaultKeys()
 ### TextInputEXT
 `public static class Microsoft.Xna.Framework.TextInputEXT` is a new class that partially abstracts text input event handling.
 
-In addition to text, TextInputEXT also supports the following control keys:
-
-- Home (2)
-- End (3)
-- Backspace (8)
-- Enter/Return (13)
-- Delete (127)
-- Ctrl+V/Paste (22)
-
 To use the TextInputEXT extension:
 ```
 using Microsoft.Xna.Framework.Input;
@@ -170,9 +161,12 @@ public void StopTextInput()
 In addition to standard text input, the TextInput event can push one of a series of symbols to represent various text input actions:
 
 ```
+(char) 2 - Home
+(char) 3 - End
 (char) 8 - Backspace
 (char) 9 - Tab
 (char) 13 - Enter
+(char) 127 - Delete
 (char) 22 - Control+V (Paste operator)
 ```
 
