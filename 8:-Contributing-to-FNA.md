@@ -1,5 +1,12 @@
 This is a rough guide for contributing to FNA. This should NOT be considered the be-all-end-all rulebook for FNA development, but it contains some basic examples of how the project is written and developed. In general, Rule #0 is simply to use your best judgement based on existing traditions in the code and its libraries.
 
+## Forks
+GitHub makes forking as easy as clicking a button. Here's when to click that button:
+
+- When you're about to commit a patch
+
+Do NOT clutter up the [network](https://github.com/FNA-XNA/FNA/network) with pointless forks! Either write something or just use our repository. We promise that the clone that you never update locally on your machine will never be forcibly updated by us unless you explicitly type `git pull`, and we will always have stable releases [archived](http://fna.flibitijibibo.com/archive/). The network graph is critical for tracking developers' changes, if too many forks exist then the feature is forcibly turned off by GitHub!
+
 ## Code Style
 * Line Endings: Unix newlines ('\n'), NOT Win32 newlines ('\r\n')!
 * Tabs: Actual '\t' tabs, NOT SPACES!
