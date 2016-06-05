@@ -5,7 +5,6 @@ FNA's implementation of certain features may be configurable at build time - tha
 - [DISABLE_THREADING](#disable_threading)
 - [VERBOSE_AL_DEBUGGING](#verbose_al_debugging)
 - [WIIU_GAMEPAD](#wiiu_gamepad)
-- [NO_STREAM_THREAD](#no_stream_thread)
 
 ### BASIC_PROFILER
 **Affected file: src/Game.cs**
@@ -49,10 +48,3 @@ This is something flibit added for himself, because he is a complete goof.
 You should NEVER enable this in your shipping build.
 
 Let your hacker customers self-build FNA, they'll know what to do.
-
-### NO_STREAM_THREAD
-**Affected file: src/Media/Xiph/Song.cs**
-
-We use a thread to stream Songs specifically, because if the game hangs, the Song needs to keep playing, as Windows Media Player would in XNA4.
-
-If you know that won't happen and want to cut out a thread, or you want to use this with XNA4 somehow, you can uncomment this define.
