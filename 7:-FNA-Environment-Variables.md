@@ -4,6 +4,7 @@ FNA will check for certain environment variables to perform certain tasks in a n
 - [FNA_AUDIO_DISABLE_SOUND](#fna_audio_disable_sound)
 - [FNA_KEYBOARD_USE_SCANCODES](#fna_keyboard_use_scancodes)
 - [FNA_GAMEPAD_NUM_GAMEPADS](#fna_gamepad_num_gamepads)
+- [FNA_SONG_DISABLE_THREADS](#fna_song_disable_threads)
 - [FNA_WORKAROUND_WINDOW_RESIZABLE](#fna_workaround_window_resizable)
 - [FNA_WORKAROUND_INVERT_YAXIS](#fna_workaround_invert_yaxis)
 - [FNA_OPENGL_FORCE_CORE_PROFILE](#fna_opengl_force_core_profile)
@@ -35,8 +36,15 @@ To use scancodes instead of keycodes, set this variable to "1" before starting t
 ### FNA_GAMEPAD_NUM_GAMEPADS
 XNA4 supports four controllers, per XInput's limitations. However, SDL2 gives us the ability to support more controllers when available. You can either edit PlayerIndex.cs to add more index names and thus hardcode a different default value, or you can set this environment variable on/before program startup to set a controller count without modifying FNA.
 
+### FNA_SONG_DISABLE_THREADS
+We use a thread to stream Songs specifically, because if the game hangs, the Song needs to keep playing, as Windows Media Player would in XNA4.
+
+If you know that won't happen and want to cut out a thread, simply set this to "1" on startup.
+
 ### FNA_WORKAROUND_WINDOW_RESIZABLE
 SDL2 does not provide a means of enabling/disabling window resizability after the window has been created, so we check for this variable before window creation to determine whether or not to create the window with the SDL_WINDOW_RESIZABLE flag. Note that this still does not allow toggling AllowUserResizing!
+
+**UPDATE:** As of June 2016 we now have code to make AllowUserResizing work, but you MUST use the fnalibs.tar.bz2 version of SDL2! When SDL 2.0.5 is released and the relevant code is merged, this variable will be removed.
 
 To make your FNA window resizable, simply add this line before initializing your Game:
 
