@@ -16,7 +16,7 @@ This option will draw a rectangle on the right side of the screen. The two color
 If you want _real_ profile data, use a _real_ profiler!
 
 ### THREADED_GL
-**Affected file: src/Graphics/OpenGLDevice.cs**
+**Affected file: src/FNAPlatform/OpenGLDevice.cs**
 
 Ah, so I see you've run into some issues with threaded GL...
 
@@ -25,7 +25,7 @@ This class is designed to handle rendering coming from multiple threads, but if 
 Basically, if you have to enable this, you should feel very bad.
 
 ### DISABLE_THREADING
-**Affected file: src/Graphics/OpenGLDevice.cs**
+**Affected file: src/FNAPlatform/OpenGLDevice.cs**
 
 Perhaps you read the above option and thought to yourself: "Wow, only an idiot would need threads for their graphics code!"
 
@@ -34,7 +34,7 @@ For those of you who are particularly well-behaved with your renderer and don't 
 Enjoy the boost, you've earned it.
 
 ### VERBOSE_AL_DEBUGGING
-**Affected file: src/Audio/OpenALDevice.cs**
+**Affected file: src/FNAPlatform/OpenALDevice.cs**
 
 OpenAL does not have a function similar to ARB_debug_output. Because of this, we only have alGetError to debug. In DEBUG, we call this once per frame.
 
