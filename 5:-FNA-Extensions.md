@@ -142,6 +142,10 @@ using SDL2;
 
 private void OnTextInput(char c)
 {
+	if (c == (char) 22)
+	{
+		System.Console.WriteLine("PASTED: " + SDL.SDL_GetClipboardText());
+	}
 	System.Console.WriteLine("TEXT ENTERED: " + c.ToString());
 }
 
