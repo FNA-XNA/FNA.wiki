@@ -20,7 +20,7 @@ To use the FNALoggerEXT extension:
 ```
 static void Main(string[] args)
 {
-    // We recommend setting this before touching anything XNA-related!
+    /* We recommend setting this before touching anything XNA-related! */
     FNALoggerEXT.LogInfo = (msg) => MyLogger.Log("FNA", "INFORMATION", msg);
     FNALoggerEXT.LogWarn = (msg) => MyLogger.Log("FNA", "WARNING", msg);
     FNALoggerEXT.LogError = (msg) => MyLogger.Log("FNA", "ERROR", msg);
