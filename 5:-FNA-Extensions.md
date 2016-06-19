@@ -2,7 +2,7 @@ FNA, in rare cases, will provide extensions to the XNA 4.0 Refresh specification
 
 This is the full list of extensions found in FNA and how they should be used:
 
-- [LogHookEXT](#loghookext)
+- [FNALoggerEXT](#fnaloggerext)
 - [IsBorderlessEXT](#isborderlessext)
 - [GetGUIDEXT](#getguidext)
 - [SetLightBarEXT](#setlightbarext)
@@ -12,24 +12,18 @@ This is the full list of extensions found in FNA and how they should be used:
 - [SubmitFloatBufferEXT](#submitfloatbufferext)
 - [TextureDataFromStreamEXT](#texturedatafromstreamext)
 
-### LogHookEXT
-`public static void LogHookEXT(Action<string> logFunc)` is a new method in `Game` that gives you the ability to override FNA's internal logging system to use your own logging system.
+### FNALoggerEXT
+`public static class Microsoft.Xna.Framework.FNALoggerEXT` is a new class that exposes FNA's internal logging system. Simply assign the Log functions inside to use your own logging system, if desired.
 
-To use the LogHookEXT extension:
+To use the FNALoggerEXT extension:
 
 ```
-private static void FNALog(string message)
-{
-    MyLogger.Log("FNA", message);
-}
-
 static void Main(string[] args)
 {
-    // This can be done before anything else, if you like.
-    Game.LogHookEXT(FNALog);
-
-    // You can also unhook with 'null' to go back to FNA's logging system.
-    Game.LogHookEXT(null);
+    // We recommend setting this before touching anything XNA-related!
+    FNALoggerEXT.LogInfo = (msg) => MyLogger.Log("FNA", "INFORMATION", msg);
+    FNALoggerEXT.LogWarn = (msg) => MyLogger.Log("FNA", "WARNING", msg);
+    FNALoggerEXT.LogError = (msg) => MyLogger.Log("FNA", "ERROR", msg);
 }
 ```
 
