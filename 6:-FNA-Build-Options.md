@@ -4,6 +4,7 @@ FNA's implementation of certain features may be configurable at build time - tha
 - [THREADED_GL](#threaded_gl)
 - [DISABLE_THREADING](#disable_threading)
 - [VERBOSE_AL_DEBUGGING](#verbose_al_debugging)
+- [CASE_SENSITIVITY_HACK](#case_sensitivity_hack)
 - [WIIU_GAMEPAD](#wiiu_gamepad)
 
 ### BASIC_PROFILER
@@ -39,6 +40,13 @@ Enjoy the boost, you've earned it.
 OpenAL does not have a function similar to ARB_debug_output. Because of this, we only have alGetError to debug. In DEBUG, we call this once per frame.
 
 If you enable this define, we call this after every single AL operation, and throw an Exception when any errors show up. This makes finding problems a lot easier, but calling alGetError so often can slow things down.
+
+### CASE_SENSITIVITY_HACK
+**Affected file: src/TitleContainer.cs**
+
+On Linux, the file system is case sensitive. This means that unless you really focused on it, there's a good chance that your filenames are not actually accurate! The result: File/DirectoryNotFound.
+
+This is a quick alternative to MONO_IOMAP=all, but the point is that you should NOT depend on either of these two things. PLEASE fix your paths!
 
 ### WIIU_GAMEPAD
 **Affected file: src/Graphics/GraphicsDevice.cs**
