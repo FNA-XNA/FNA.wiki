@@ -11,6 +11,7 @@ This is the full list of extensions found in FNA and how they should be used:
 - [TextInputEXT](#textinputext)
 - [SubmitFloatBufferEXT](#submitfloatbufferext)
 - [TextureDataFromStreamEXT](#texturedatafromstreamext)
+- [PointListEXT](#pointlistext)
 
 ### FNALoggerEXT
 `public static class Microsoft.Xna.Framework.FNALoggerEXT` is a new class that exposes FNA's internal logging system. Simply assign the Log functions inside to use your own logging system, if desired.
@@ -175,3 +176,6 @@ This function is used exactly as the official `SubmitBuffer` method is used in X
 
 ### TextureDataFromStreamEXT
 `public static void TextureDataFromStream(Stream stream, out int width, out int height, out byte[] pixels)` is a new method for Texture2D that functions similarly to `Texture2D.FromStream()`, except that it does not generate a Texture2D instance. This is a convenience function that will only decode the image data for you.
+
+### PointListEXT
+`PointListEXT` is an additional enum value for PrimitiveType that allows for point rendering.
