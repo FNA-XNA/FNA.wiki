@@ -2,6 +2,7 @@ FNA will check for certain environment variables to perform certain tasks in a n
 
 - [FNA_AUDIO_DEVICE_NAME](#fna_audio_device_name)
 - [FNA_AUDIO_DISABLE_SOUND](#fna_audio_disable_sound)
+- [FNA_GRAPHICS_ENABLE_HIGHDPI](#fna_graphics_enable_highdpi)
 - [FNA_KEYBOARD_USE_SCANCODES](#fna_keyboard_use_scancodes)
 - [FNA_GAMEPAD_NUM_GAMEPADS](#fna_gamepad_num_gamepads)
 - [FNA_SONG_DISABLE_THREADS](#fna_song_disable_threads)
@@ -21,6 +22,42 @@ Additionally, you may wish to use this environment variable if you intend to use
 To use the NullDevice for sound, run this line somewhere before initializing your Game:
 
 `Environment.SetEnvironmentVariable("FNA_AUDIO_DISABLE_SOUND", "1");`
+
+### FNA_GRAPHICS_ENABLE_HIGHDPI
+While many modern displays are capable of much higher DPIs (such as "Retina" displays on macOS), XNA does not have any mechanism for supporting high-DPI rendering.
+
+While it is possible for us to create windows with high-DPI drawing space, we cannot fully automate the GL side of things, because XNA has a habit of coupling the window size with the GraphicsDevice backbuffer size. For both FNA and the application using FNA, it's easier to simply say "we've made the window, now you're on your own."
+
+Enabling this feature is as simple as setting this before creating your Game:
+
+`Environment.SetEnvironmentVariable("FNA_GRAPHICS_ENABLE_HIGHDPI", "1");`
+
+After calling your Game constructor, you can then check to see if high-DPI creation was successful:
+
+`Settings.HighDPI = Environment.GetEnvironmentVariable("FNA_GRAPHICS_ENABLE_HIGHDPI") == "1";`
+
+The tricky part is then adding an extra GraphicsDevice reset to use a properly-sized backbuffer _after_ calling ApplyChanges, so that the window size is correct while having the correct backbuffer size:
+
+```
+void ApplyVideoSettings(int width, int height, bool fullscreen)
+{
+    graphicsDeviceManager.PreferredBackBufferWidth = width;
+    graphicsDeviceManager.PreferredBackBufferHeight = height;
+    graphicsDeviceManager.IsFullScreen = fullscreen;
+    graphicsDeviceManager.ApplyChanges();
+
+    if (Settings.HighDPI && graphicsDeviceManager.IsFullScreen)
+    {
+        // FNA's faux-backbuffer will handle the fullscreen case!
+        PresentationParameters pp = graphicsDeviceManager.GraphicsDevice.PresentationParameters.Clone();
+        pp.BackBufferWidth = width * 2;
+        pp.BackBufferHeight = height * 2;
+        graphicsDeviceManager.GraphicsDevice.Reset(pp);
+    }
+}
+```
+
+After that, high DPI should fully function in windowed and fullscreen modes. Be sure that your RenderTargets and Viewports match the backbuffer size and NOT the window size!
 
 ### FNA_KEYBOARD_USE_SCANCODES
 XNA keys are based on keycodes, rather than scancodes.
