@@ -36,7 +36,9 @@ After calling your Game constructor, you can then check to see if high-DPI creat
 
 While it is possible for us to create windows with high-DPI drawing space, we cannot guarantee that it will be available at all times. Worse, we can only acquire this feature on startup, so toggling high-DPI mode will require restarting your game.
 
-When this is enabled, the drawable size will take priority over the window size. So, when running at 1920x1080 in windowed mode, the _drawable_ size will be 1920x1080, but the _window_ size will be 960x540. In fullscreen mode we will continue to run at the desktop resolution with a faux-backbuffer for non-native resolutions, but in high-DPI mode the native resolution will now be the _actual_ native resolution rather than the _simulated_ resolution. As always, be sure that your RenderTargets and Viewports match the backbuffer size and NOT the window size!
+When this is enabled, the drawable size will take priority over the window size. So, when running at 1920x1080 in windowed mode, the _drawable_ size will be 1920x1080, but the _window_ size will be 960x540. This allows users to set the game resolution to the maximum resolution allowed by the OS while having the appropriate window size.
+
+In fullscreen mode we will continue to run at the desktop resolution with a faux-backbuffer for non-native resolutions, but in high-DPI mode the native resolution will now be the _actual_ native resolution rather than the _simulated_ resolution. As always, be sure that your RenderTargets and Viewports match the backbuffer size and NOT the window size!
 
 ### FNA_KEYBOARD_USE_SCANCODES
 XNA keys are based on keycodes, rather than scancodes.
