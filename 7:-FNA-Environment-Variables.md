@@ -42,6 +42,12 @@ In fullscreen mode we will continue to run at the desktop resolution with a faux
 
 As always, be sure that your RenderTargets and Viewports match the backbuffer size and NOT the window size!
 
+Lastly, when packaging for macOS, be sure this is in your app bundle's Info.plist:
+```
+	<key>NSHighResolutionCapable</key>
+	<string>True</string>
+```
+
 ### FNA_KEYBOARD_USE_SCANCODES
 XNA keys are based on keycodes, rather than scancodes.
 
