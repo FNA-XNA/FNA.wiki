@@ -94,6 +94,8 @@ As for `Info.plist` and the `.icns` file, you'll need to make these as well. Her
 	<string>Copyright © 2014 MagicalTimeBean. All rights reserved.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>NSHighResolutionCapable</key>
+	<string>True</string>
 </dict>
 </plist>
 ```
