@@ -60,7 +60,9 @@ In either case, [TextInputEXT](https://github.com/FNA-XNA/FNA/wiki/5:-FNA-Extens
 To use scancodes instead of keycodes, set this variable to "1" before starting the game.
 
 ### FNA_GAMEPAD_NUM_GAMEPADS
-XNA4 supports four controllers, per XInput's limitations. However, SDL2 gives us the ability to support more controllers when available. You can either edit PlayerIndex.cs to add more index names and thus hardcode a different default value, or you can set this environment variable on/before program startup to set a controller count without modifying FNA.
+XNA4 supports four controllers, per XInput's limitations. However, SDL2 gives us the ability to support more controllers when available. You can set this environment variable on/before program startup to set a controller count without modifying FNA:
+
+`Environment.SetEnvironmentVariable("FNA_GAMEPAD_NUM_GAMEPADS", "8");
 
 ### FNA_SONG_DISABLE_THREADS
 We use a thread to stream Songs specifically, because if the game hangs, the Song needs to keep playing, as Windows Media Player would in XNA4.
