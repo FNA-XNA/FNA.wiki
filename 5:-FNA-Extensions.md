@@ -12,6 +12,7 @@ This is the full list of extensions found in FNA and how they should be used:
 - [SubmitFloatBufferEXT](#submitfloatbufferext)
 - [TextureDataFromStreamEXT](#texturedatafromstreamext)
 - [PointListEXT](#pointlistext)
+- [ColorBgraEXT](#colorbgraext)
 
 ### FNALoggerEXT
 `public static class Microsoft.Xna.Framework.FNALoggerEXT` is a new class that exposes FNA's internal logging system. Simply assign the Log functions inside to use your own logging system, if desired.
@@ -179,3 +180,6 @@ This function is used exactly as the official `SubmitBuffer` method is used in X
 
 ### PointListEXT
 `PointListEXT` is an additional enum value for PrimitiveType that allows for point rendering.
+
+### ColorBgraEXT
+`ColorBgraEXT` is an additional enum value for SurfaceFormat that allows the use of BGRA8 texture data, rather than SurfaceFormat.Color's RGBA8 format. This is likely only useful if you are preserving data packed by the XNA 3.1 content pipeline.
