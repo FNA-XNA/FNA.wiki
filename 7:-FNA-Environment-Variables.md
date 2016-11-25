@@ -76,5 +76,5 @@ A mailing list thread for this SDL issue can be found [here](http://lists.libsdl
 ### FNA_OPENGL_FORCE_CORE_PROFILE
 FNA currently aims for OpenGL 2.1 with a handful of ARB extensions for features like multisampling, hardware instancing, and so on. However, we are also capable of targeting the OpenGL 3.2 Core Profile, with a small handful of mostly-harmless changes. Some graphics debugging tools may require this profile, so enable this if you would like to force-enable it. Note that this is probably useless in every other situation.
 
-### FNA_OPENGL_FORCE_ES2
+### FNA_OPENGL_FORCE_ES3
 FNA currently does not have support for OpenGL ES. However, we have provided a basis for porting FNA's OpenGL renderer to ES, and those that would like to try to port to ES platforms (ANGLE, Emscripten, Android, etc.) without having to deploy to those platforms can force enabling an ES context on desktop platforms. More information about this can be found [here](https://plus.google.com/+flibitijibibo/posts/A4MWDGYdCtn).
