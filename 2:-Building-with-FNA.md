@@ -30,7 +30,7 @@ XNA uses Windows Media Player for the `Song` and the `VideoPlayer` implementatio
 XACT for Windows supports a codec called [xWMA](http://wiki.multimedia.cx/index.php?title=Microsoft_xWMA) for highly-compressed audio streams, rather than the XMA codec typically used on the 360. Like WMA support we do not have support for either of these, but you can still compress your WaveBanks with ADPCM. The file size will likely be larger, but the functionality of your XACT code/content should be exactly the same, and no changes are required if you do not use xWMA or XMA.
 
 ### 3. Window Icons
-Typically a Windows application will use the embedded .ico image for both the window icon and the icon used in other parts of the OS, such as the taskbar. This actually turns out to be unusable on other platforms, so we instead use a separate bitmap file to set the process icon.
+Typically a Windows application will use the embedded .ico image for both the window icon and the icon used in other parts of the OS, such as the taskbar. While this does work on Windows, it actually turns out to be unusable on other platforms, so we instead use a separate bitmap file to set the process icon.
 
 For OSX you don't have to worry about this; the icns file that is discussed in the "[Distributing](https://github.com/FNA-XNA/FNA/wiki/3:-Distributing-FNA-Games#mac-os-x)" section will cover everything there.
 
