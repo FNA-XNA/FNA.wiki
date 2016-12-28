@@ -69,9 +69,9 @@ We use a thread to stream Songs specifically, because if the game hangs, the Son
 If you know that won't happen and want to cut out a thread, simply set this to "1" on startup.
 
 ### FNA_WORKAROUND_INVERT_YAXIS
-SDL_GameController does not provide a method of inverting controller inputs, which can make compatibility with certain hardware (read: Nintendo controllers) more difficult than it should be. This environment variable allows users to invert the Y axis value for the left/right stick values on FNA's end. Simply set this variable to "1" and all controllers will have their Y axes inverted.
+As of SDL 2.0.5, SDL_GameController does not provide a method of inverting controller inputs, which can make compatibility with certain hardware (read: Nintendo controllers) more difficult than it should be. This environment variable allows users to invert the Y axis value for the left/right stick values on FNA's end. Simply set this variable to "1" and all controllers will have their Y axes inverted.
 
-A mailing list thread for this SDL issue can be found [here](http://lists.libsdl.org/pipermail/sdl-libsdl.org/2015-May/000410.html).
+*UPDATE:* As of December 2016, input inversion is now available in SDL. When SDL 2.0.6 is released, this will be removed.
 
 ### FNA_OPENGL_FORCE_CORE_PROFILE
 FNA currently aims for OpenGL 2.1 with a handful of ARB extensions for features like multisampling, hardware instancing, and so on. However, we are also capable of targeting the OpenGL 3.2 Core Profile, with a small handful of mostly-harmless changes. Some graphics debugging tools may require this profile, so enable this if you would like to force-enable it. Note that this is probably useless in every other situation.
