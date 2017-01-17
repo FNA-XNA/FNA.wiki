@@ -75,7 +75,7 @@ As of SDL 2.0.5, SDL_GameController does not provide a method of inverting contr
 *UPDATE:* As of December 2016, input inversion is now available in SDL. When SDL 2.0.6 is released, this will be removed.
 
 ### FNA_OPENGL_BACKBUFFER_SCALE_NEAREST
-When using the faux-backbuffer, we use a linear filter to blit to the window's backbuffer. However, some games may prefer to use a point/nearest-neighbor filter to scale instead (such as pixel art games). To use that filter instead, set this variable to "1" before running the game.
+When using the faux-backbuffer, we use a linear filter to blit to the window's backbuffer. However, some games may prefer to use a point/nearest-neighbor filter to scale in specific scenarios (such as pixel art games running in multiples of the desktop resolution). To use that filter instead, set this variable to "1" before running the game.
 
 ### FNA_OPENGL_FORCE_CORE_PROFILE
 FNA currently aims for OpenGL 2.1 with a handful of ARB extensions for features like multisampling, hardware instancing, and so on. However, we are also capable of targeting the OpenGL 3.2 Core Profile, with a small handful of mostly-harmless changes. Some graphics debugging tools may require this profile, so enable this if you would like to force-enable it. Note that this is probably useless in every other situation.
