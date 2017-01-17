@@ -7,6 +7,7 @@ FNA will check for certain environment variables to perform certain tasks in a n
 - [FNA_GAMEPAD_NUM_GAMEPADS](#fna_gamepad_num_gamepads)
 - [FNA_SONG_DISABLE_THREADS](#fna_song_disable_threads)
 - [FNA_WORKAROUND_INVERT_YAXIS](#fna_workaround_invert_yaxis)
+- [FNA_OPENGL_BACKBUFFER_SCALE_NEAREST](#fna_opengl_backbuffer_scale_nearest)
 - [FNA_OPENGL_FORCE_CORE_PROFILE](#fna_opengl_force_core_profile)
 - [FNA_OPENGL_FORCE_ES3](#fna_opengl_force_es3)
 
@@ -72,6 +73,9 @@ If you know that won't happen and want to cut out a thread, simply set this to "
 As of SDL 2.0.5, SDL_GameController does not provide a method of inverting controller inputs, which can make compatibility with certain hardware (read: Nintendo controllers) more difficult than it should be. This environment variable allows users to invert the Y axis value for the left/right stick values on FNA's end. Simply set this variable to "1" and all controllers will have their Y axes inverted.
 
 *UPDATE:* As of December 2016, input inversion is now available in SDL. When SDL 2.0.6 is released, this will be removed.
+
+### FNA_OPENGL_BACKBUFFER_SCALE_NEAREST
+When using the faux-backbuffer, we use a linear filter to blit to the window's backbuffer. However, some games may prefer to use a point/nearest-neighbor filter to scale instead (such as pixel art games). To use that filter instead, set this variable to "1" before running the game.
 
 ### FNA_OPENGL_FORCE_CORE_PROFILE
 FNA currently aims for OpenGL 2.1 with a handful of ARB extensions for features like multisampling, hardware instancing, and so on. However, we are also capable of targeting the OpenGL 3.2 Core Profile, with a small handful of mostly-harmless changes. Some graphics debugging tools may require this profile, so enable this if you would like to force-enable it. Note that this is probably useless in every other situation.
