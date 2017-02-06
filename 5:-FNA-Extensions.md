@@ -9,6 +9,7 @@ This is the full list of extensions found in FNA and how they should be used:
 - [SetStringMarkerEXT](#setstringmarkerext)
 - [GetKeyFromScancodeEXT](#getkeyfromscancodeext)
 - [TextInputEXT](#textinputext)
+- [IsRelativeMouseModeEXT](#isrelativemousemodeext)
 - [SubmitFloatBufferEXT](#submitfloatbufferext)
 - [TextureDataFromStreamEXT](#texturedatafromstreamext)
 - [PointListEXT](#pointlistext)
@@ -168,6 +169,35 @@ In addition to standard text input, the TextInput event can push one of a series
 (char) 13 - Enter
 (char) 127 - Delete
 (char) 22 - Control+V (Paste operator)
+```
+
+### IsRelativeMouseModeEXT
+`public static bool IsRelativeMouseModeEXT` is a new property for `Mouse` that allows you to change the behavior of `Mouse.GetState()` to get relative (rather than absolute) X/Y coordinates. As part of this, it also automatically locks the mouse to the window. This is particularly helpful for first-person games, where you would otherwise have to constantly call `Mouse.SetPosition()` to keep the mouse in place.
+
+To use the IsRelativeMouseModeEXT extension:
+```
+public static bool EnableMouseCapture()
+{
+    // PSA: Please make mouse capture an option in your settings menu if it's not required!
+    IsRelativeMouseModeEXT = true;
+}
+
+public static void UpdateMouseInput()
+{
+    Vector2 cursorChange;
+    CurrentMouseState = Mouse.GetState();
+#if FNA
+    // Yup, that's it!
+    cursorChange = new Vector2(CurrentMouseState.X, CurrentMouseState.Y);
+#else
+    // I don't feel so good...
+    cursorChange = new Vector2(
+        CurrentMouseState.X - screenCenter.X,
+        CurrentMouseState.Y - screenCenter.Y
+    );
+    Mouse.SetPosition(screenCenter.X, screenCenter.Y); // BARF
+#endif
+}
 ```
 
 ### SubmitFloatBufferEXT
