@@ -178,7 +178,9 @@ To use the IsRelativeMouseModeEXT extension:
 ```
 public static bool EnableMouseCapture()
 {
-    // PSA: Please make mouse capture an option in your settings menu if it's not required!
+    /* PSA: Please make mouse capture an option
+     * in your settings menu if it's not required!
+     */
     IsRelativeMouseModeEXT = true;
 }
 
