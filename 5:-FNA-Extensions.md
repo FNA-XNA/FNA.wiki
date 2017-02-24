@@ -180,8 +180,9 @@ public static bool EnableMouseCapture()
 {
     /* PSA: Please make mouse capture an option
      * in your settings menu if it's not required!
+     * Also, maybe disable this when !IsActive.
      */
-    IsRelativeMouseModeEXT = true;
+    Mouse.IsRelativeMouseModeEXT = true;
 }
 
 public static void UpdateMouseInput()
