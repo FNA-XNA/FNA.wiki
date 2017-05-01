@@ -2,7 +2,7 @@ While we have set out to make our XNA reimplementation as portable as possible, 
 
 Here are some common things we've seen that will get in the way of making your game 100% portable:
 
-- [64-bit support](#64-bit-support)
+- [64-bit Support](#64-bit-support)
 - [File Paths](#file-paths)
 - [Environment.SpecialFolder](#environmentspecialfolder)
 - [User32, Kernel32, etc.](#user32-kernel32-etc)
