@@ -8,9 +8,7 @@ At some point you will likely want to _ship_ your FNA game to customers, so here
 Because you're no longer shipping with XNA, you no longer need to provide the XNA4 redist package. However, we strongly recommend shipping with the following redist packages:
 
 * .NET 4.0: Probably not news to you.
-* VC++ 2010: Recommended for compatibility with the native libraries.
-
-In rare cases the DirectX redistributable may be required, but currently this would only be needed for XInput/DirectInput support, if the client machine does not have these available.
+* DirectX: In rare cases this may be required, but currently this would only be needed for XInput/DirectInput support, if the client machine does not have these available.
 
 ### Mac OS X
 Download the latest version of MonoKickstart:
