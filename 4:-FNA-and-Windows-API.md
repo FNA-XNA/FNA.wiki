@@ -2,6 +2,7 @@ While we have set out to make our XNA reimplementation as portable as possible, 
 
 Here are some common things we've seen that will get in the way of making your game 100% portable:
 
+- [64-bit support](#64-bit-support)
 - [File Paths](#file-paths)
 - [Environment.SpecialFolder](#environmentspecialfolder)
 - [User32, Kernel32, etc.](#user32-kernel32-etc)
@@ -10,6 +11,36 @@ Here are some common things we've seen that will get in the way of making your g
 - [System.Windows.Forms](#systemwindowsforms)
  - [Using the FNA GameWindow in System.Windows.Forms](#using-the-fna-gamewindow-in-systemwindowsforms)
 - [C++/CLI Assemblies](#ccli-assemblies)
+
+### 64-bit Support
+Unlike XNA, FNA supports both 64-bit and AnyCPU configurations. On Linux and macOS this does not really matter, as the Mono CLR does not care what the architecture is for managed binaries and MonoKickstart automatically picks the right library folder, but on Windows each target architecture needs its own version. To get around this, you should consider using the AnyCPU configuration with this code added to the start of your Main function:
+
+```
+if (Environment.OSVersion.Platform == PlatformID.Win32NT)
+{
+	string dllPath;
+	if (IntPtr.Size == 8)
+	{
+		dllPath = "x64";
+	}
+	else
+	{
+		dllPath = "x86";
+	}
+	Environment.SetEnvironmentVariable(
+		"PATH",
+		(
+			Environment.GetEnvironmentVariable("PATH") +
+			";" +
+			System.IO.Path.Combine(
+				AppDomain.CurrentDomain.BaseDirectory,
+				dllPath
+			)
+		)
+	);
+}
+```
+With this you can keep the C# binaries at the top level, and the native libraries can be in `x86` and `x64` separately (we do this for you already in fnalibs.tar.bz2).
 
 ### File Paths
 Here are three things you may get hit by when running an FNA title on Linux and Mac OS X:
