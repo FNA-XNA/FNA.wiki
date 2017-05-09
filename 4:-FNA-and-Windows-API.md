@@ -16,28 +16,35 @@ Here are some common things we've seen that will get in the way of making your g
 Unlike XNA, FNA supports both 64-bit and AnyCPU configurations. On Linux and macOS this does not really matter, as the Mono CLR does not care what the architecture is for managed binaries and MonoKickstart automatically picks the right library folder, but on Windows each target architecture needs its own version. To get around this, you should consider using the AnyCPU configuration with this code added to the start of your Main function:
 
 ```
-if (Environment.OSVersion.Platform == PlatformID.Win32NT)
+using System;
+using System.IO;
+using System.Runtime.InteropServices;
+
+...
+
+[DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+[return: MarshalAs(UnmanagedType.Bool)]
+static extern bool SetDllDirectory(string lpPathName);
+
+...
+
+static void Main(string[] args)
 {
-	string dllPath;
-	if (IntPtr.Size == 8)
+	if (Environment.OSVersion.Platform == PlatformID.Win32NT)
 	{
-		dllPath = "x64";
+		string dllPath;
+		if (IntPtr.Size == 8)
+		{
+			dllPath = "x64";
+		}
+		else
+		{
+			dllPath = "x86";
+		}
+		SetDllDirectory(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, dllPath));
 	}
-	else
-	{
-		dllPath = "x86";
-	}
-	Environment.SetEnvironmentVariable(
-		"PATH",
-		(
-			Environment.GetEnvironmentVariable("PATH") +
-			";" +
-			System.IO.Path.Combine(
-				AppDomain.CurrentDomain.BaseDirectory,
-				dllPath
-			)
-		)
-	);
+
+	...
 }
 ```
 With this you can keep the C# binaries at the top level, and the native libraries can be in `x86` and `x64` separately (we do this for you already in fnalibs.tar.bz2).
