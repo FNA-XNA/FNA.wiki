@@ -33,7 +33,7 @@ static void Main(string[] args)
 	if (Environment.OSVersion.Platform == PlatformID.Win32NT)
 	{
 		string dllPath;
-		if (IntPtr.Size == 8)
+		if (Environment.Is64BitProcess)
 		{
 			dllPath = "x64";
 		}
