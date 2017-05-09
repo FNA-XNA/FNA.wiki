@@ -32,16 +32,10 @@ static void Main(string[] args)
 {
 	if (Environment.OSVersion.Platform == PlatformID.Win32NT)
 	{
-		string dllPath;
-		if (Environment.Is64BitProcess)
-		{
-			dllPath = "x64";
-		}
-		else
-		{
-			dllPath = "x86";
-		}
-		SetDllDirectory(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, dllPath));
+		SetDllDirectory(Path.Combine(
+			AppDomain.CurrentDomain.BaseDirectory,
+			Environment.Is64BitProcess ? "x64" : "x86"
+		));
 	}
 
 	...
