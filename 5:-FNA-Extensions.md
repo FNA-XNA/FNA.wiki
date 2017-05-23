@@ -111,6 +111,8 @@ public void DrawStuff()
 ### GetKeyFromScancodeEXT
 `public static Keys GetKeyFromScancodeEXT(Keys scancode)` is a new method for `Keyboard` that translates a `Keys` value, interpreted as a scancode, into the actual `Keys` value based on the current keyboard layout. For example, on an AZERTY keyboard, GetKeyFromScancode(Keys.Q) will return Keys.A.
 
+If [FNA_KEYBOARD_USE_SCANCODES](https://github.com/FNA-XNA/FNA/wiki/7:-FNA-Environment-Variables#fna_keyboard_use_scancodes) is enabled, the return value will always be the same as the input value.
+
 To use the GetKeyFromScancodeEXT extension:
 ```
 private Keys PlayerForward;
