@@ -1,7 +1,7 @@
 At some point you will likely want to _ship_ your FNA game to customers, so here's a guide to shipping your game in a way that is hassle-free for players:
 
 - [Windows](#windows)
-- [Mac OS X](#mac-os-x)
+- [macOS](#macos)
 - [GNU/Linux](#gnulinux)
 
 ### Windows
@@ -10,7 +10,7 @@ Because you're no longer shipping with XNA, you no longer need to provide the XN
 * .NET 4.0: Probably not news to you.
 * DirectX: In rare cases this may be required, but currently this would only be needed for XInput/DirectInput support, if the client machine does not have these available.
 
-### Mac OS X
+### macOS
 Download the latest version of MonoKickstart:
 
 https://github.com/flibitijibibo/MonoKickstart
@@ -20,7 +20,7 @@ You only need the latest revision; it is actually _not_ recommended to download 
 In the precompiled/ folder you will notice the following:
 
 * `Kick`, `monoconfig`, `kick.bin.osx`, `kick.bin.x86`, `kick.bin.x86_64`
-	* For OSX, you only care about `Kick`, `monoconfig`, and `kick.bin.osx`
+	* For macOS, you only care about `Kick`, `monoconfig`, and `kick.bin.osx`
 * Lots and lots of DLL files.
 	* If you don't know which ones you need, just use them all.
 
@@ -40,7 +40,7 @@ flibitGame.bin.osx
 
 Open up `Kick` (or whatever you've named it) with a text editor, and you'll notice numerous references to `kick.bin.osx`, for example. Just rename these to the new bin names, and the script should now execute the correct binary, and your game should now boot.
 
-OSX has an additional gotcha with regard to how the game folder is laid out. You can't just ship this by itself; on the Mac, programs are organized into "app bundles", which is actually just a folder that OSX will execute. This is what your layout will probably look like:
+macOS has an additional gotcha with regard to how the game folder is laid out. You can't just ship this by itself; on the Mac, programs are organized into "app bundles", which is actually just a folder that macOS will execute. This is what your layout will probably look like:
 
 ```
 flibitGame.app/
@@ -87,7 +87,7 @@ As for `Info.plist` and the `.icns` file, you'll need to make these as well. Her
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.games</string>
 	<key>LSMinimumSystemVersion</key>
-	<string>10.6</string>
+	<string>10.7</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Copyright © 2014 MagicalTimeBean. All rights reserved.</string>
 	<key>NSPrincipalClass</key>
@@ -106,7 +106,7 @@ It is _strongly_ recommended that you use an image that is at least 512x512 in s
 
 Once you've compiled all of this together, you should have a working app bundle!
 
-To package your game, you should use Disk Utility, found in OS X. Place your app bundle and any other items you want to include with your game into a folder, then package it with Disk Utility. As of Yosemite, the process is as follows:
+To package your game, you should use Disk Utility, found in macOS. Place your app bundle and any other items you want to include with your game into a folder, then package it with Disk Utility. As of Yosemite, the process is as follows:
 
 `File -> New -> Disk Image From Folder...`
 

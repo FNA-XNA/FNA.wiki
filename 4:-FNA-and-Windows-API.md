@@ -44,11 +44,11 @@ static void Main(string[] args)
 With this you can keep the C# binaries at the top level, and the native libraries can be in `x86` and `x64` separately (we do this for you already in fnalibs.tar.bz2).
 
 ### File Paths
-Here are three things you may get hit by when running an FNA title on Linux and Mac OS X:
+Here are three things you may get hit by when running an FNA title on Linux and macOS:
 
 * Paths are separated with `/`, NOT with `\`! We do what we can to accommodate this in FNA, but _you should not depend on us saving you here!_
 * On Linux, filenames are case-sensitive! For example, `fileName` is NOT the same as `Filename`!
-* There are no drive letters on Unix-like operating systems. For example, while a user folder on Windows is typically `C:\Users\flibitijibibo\`, on Linux it's typically `/home/flibitijibibo/`, and on Mac OS X it's `/Users/flibitijibibo/`.
+* There are no drive letters on Unix-like operating systems. For example, while a user folder on Windows is typically `C:\Users\flibitijibibo\`, on Linux it's typically `/home/flibitijibibo/`, and on macOS it's `/Users/flibitijibibo/`.
 
 There exists an environment variable called MONO_IOMAP that can attempt to resolve these for you, but you should not depend on this feature, as it is neither guaranteed to work nor is it performant! Your I/O performance can get hit by this!
 
@@ -57,14 +57,14 @@ The solution is to just check your code to be sure that you do not depend on any
 Common helpful features in C# are `Path.DirectorySeparatorChar` and `Path.Combine()`, found in `System.IO`.
 
 ### Environment.SpecialFolder
-For the most part, these simply don't work correctly on Linux or Mac OS X.
+For the most part, these simply don't work correctly on Linux or macOS.
 
 If you use StorageDevice for all your file I/O, don't worry - we take care of this for you.
 
 * For Linux, save directories are meant to go in the location specified by the XDG specification.
 	* Config files should go in $XDG_CONFIG_HOME, or `~/.config/YourApp/`.
 	* Save data should go in $XDG_DATA_HOME, or `~/.local/share/YourApp/`.
-* For OSX, save directories are meant to go in the location required by Apple for certification.
+* For macOS, save directories are meant to go in the location required by Apple for certification.
 	* All user data should go in `~/Library/Application Support/YourApp/`.
 
 It is _strongly_ recommended that you try to determine these locations at runtime, rather than with platform defs. You want to be able to leverage our single-assembly portability!
@@ -138,14 +138,14 @@ https://wiki.libsdl.org/APIByCategory
 Most (if not all) Win32 functions can be replaced with an equivalent SDL call.
 
 ### DirectInput Support
-If you have a specialized DirectInput path for your XNA game, go ahead and take it out of your FNA build. FNA uses SDL_GameController for its GamePad implementation, which supports both XInput and DirectInput on Windows (and for Linux/Mac, we support the standard joystick input interfaces). Even for non-XInput controllers you can expect them to map to the 360 layout provided by GamePad; SDL_GameController pulls in configurations from its own internal database as well as the Steam Big Picture Mode database to automap any known joystick to the 360 layout. Additionally, FNA checks for [gamecontrollerdb.txt](https://github.com/gabomdq/SDL_GameControllerDB/) in the game's root folder so that developers and customers without access to the other databases may add their own configurations as well.
+If you have a specialized DirectInput path for your XNA game, go ahead and take it out of your FNA build. FNA uses SDL_GameController for its GamePad implementation, which supports both XInput and DirectInput on Windows (and for Linux/macOS, we support the standard joystick input interfaces). Even for non-XInput controllers you can expect them to map to the 360 layout provided by GamePad; SDL_GameController pulls in configurations from its own internal database as well as the Steam Big Picture Mode database to automap any known joystick to the 360 layout. Additionally, FNA checks for [gamecontrollerdb.txt](https://github.com/gabomdq/SDL_GameControllerDB/) in the game's root folder so that developers and customers without access to the other databases may add their own configurations as well.
 
 For more information, see the [SDL_GameController documentation](https://wiki.libsdl.org/CategoryGameController).
 
 ### System.Drawing
 For the most part this is a harmless namespace, unless you make a call that depends on GDI+. `System.Drawing.Imaging` is particularly painful in this respect.
 
-The problem is that on Linux and Mac OS X, you will need libgdiplus, which has an _insane_ amount of dependencies, absolutely none of which you want.
+The problem is that on Linux and macOS, you will need libgdiplus, which has an _insane_ amount of dependencies, absolutely none of which you want.
 
 Sometimes you can simply replace this code with values or constants that replace the GDI-dependent values, but sometimes you may need a real replacement for things like software surface manipulation. In this case, you can use the SDL_Surface API:
 

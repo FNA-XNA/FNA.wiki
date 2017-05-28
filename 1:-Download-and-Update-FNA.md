@@ -33,7 +33,7 @@ Currently, you can find the libraries precompiled here:
 
 http://fna.flibitijibibo.com/archive/fnalibs.tar.bz2
 
-This archive contains all of the native libraries for Windows, Mac, and Linux.
+This archive contains all of the native libraries for Windows, macOS, and Linux.
 
 ### 3. Update FNA
 To update FNA, simply enter the FNA directory and run `git pull`. This will update to the latest FNA version, assuming you have not made local changes that conflict with the upstream changes. If you do have local changes, store them elsewhere and update, or revert your changes. (By the way, if you really do have local changes, please let us know! We want working code in upstream, and it will make your life easier, we promise!)
