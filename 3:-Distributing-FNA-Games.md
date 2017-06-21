@@ -10,6 +10,8 @@ Because you're no longer shipping with XNA, you no longer need to provide the XN
 * .NET 4.0: Probably not news to you.
 * DirectX: In rare cases this may be required, but currently this would only be needed for XInput/DirectInput support, if the client machine does not have these available.
 
+The native libraries needed by FNA are in the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA#2-download-native-libraries) under the `x86/` folder. The `x64/` folder will only apply if you add [64-bit support](https://github.com/FNA-XNA/FNA/wiki/4:-FNA-and-Windows-API#64-bit-support) to your Windows version.
+
 ### macOS
 Download the latest version of MonoKickstart:
 
@@ -19,12 +21,12 @@ You only need the latest revision; it is actually _not_ recommended to download 
 
 In the precompiled/ folder you will notice the following:
 
-* `Kick`, `monoconfig`, `kick.bin.osx`, `kick.bin.x86`, `kick.bin.x86_64`
-	* For macOS, you only care about `Kick`, `monoconfig`, and `kick.bin.osx`
+* `Kick`, `monoconfig`, `monomachineconfig`, `kick.bin.osx`, `kick.bin.x86`, `kick.bin.x86_64`
+	* For macOS, you only care about `Kick`, `monoconfig`, `monomachineconfig`, and `kick.bin.osx`
 * Lots and lots of DLL files.
 	* If you don't know which ones you need, just use them all.
 
-What you're going to do is put the native libraries used by your game into an `osx/` folder (if you're using fnalibs.tar.bz2, use that folder!), and you're going to place the game itself into the same folder as the Kick/DLL files.
+What you're going to do is place the game itself into the same folder as these Kick/DLL files, and you're also going to put the `osx/` folder from the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA#2-download-native-libraries) into this folder. Any other native libraries you have will go in the `osx/` folder.
 
 These files you're looking at are a highly compacted Mono runtime that will be executing the C# assemblies, just as .NET would on Windows. The upside is, there are no system dependencies - the whole runtime is in this one folder, and all the native dependencies are in the lib folder. Convenient!
 
@@ -49,6 +51,7 @@ flibitGame.app/
 		MacOS/
 			flibitGame
 			flibitGame.bin.osx
+			osx/
 			Content/
 			etc.
 		Resources/
@@ -122,12 +125,13 @@ You only need the latest revision; it is actually _not_ recommended to download 
 
 In the precompiled/ folder you will notice the following:
 
-* `Kick`, `monoconfig`, `kick.bin.osx`, `kick.bin.x86`, `kick.bin.x86_64`
-	* For Linux, you only care about `Kick`, `monoconfig`, `kick.bin.x86`, and `kick.bin.x86_64`
+* `Kick`, `monoconfig`, `monomachineconfig`, `kick.bin.osx`, `kick.bin.x86`, `kick.bin.x86_64`
+	* For Linux, you only care about `Kick`, `monoconfig`, `monomachineconfig`, `kick.bin.x86`, and `kick.bin.x86_64`
 * Lots and lots of DLL files.
 	* If you don't know which ones you need, just use them all.
 
-What you're going to do is put the native libraries used by your game into `lib/` and `lib64/` folders (if you're using fnalibs.tar.bz2, use those folders!), and you're going to place the game itself into the same folder as the Kick/DLL files.
+
+What you're going to do is place the game itself into the same folder as these Kick/DLL files, and you're also going to put the `lib/` and `lib64/` folders from the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA#2-download-native-libraries) into this folder. Any other native libaries you have will go into the `lib/` and `lib64/` folders.
 
 These files you're looking at are a highly compacted Mono runtime that will be executing the C# assemblies, just as .NET would on Windows. The upside is, there are no system dependencies - the whole runtime is in this one folder, and all the native dependencies are in the lib folder. Convenient!
 
