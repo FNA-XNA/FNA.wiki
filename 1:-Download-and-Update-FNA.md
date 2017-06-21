@@ -27,7 +27,7 @@ Here's what we use and why:
 	* Your game uses raw images (rather than XNB) for Texture2D content.
 	* You wish to use a PNG rather than a BMP file for your window icon.
 * Vorbisfile, Ogg, Vorbis: Only required if you use Song.
-* TheoraPlay, Ogg, Vorbis, Theora: Only required if you use the VideoPlayer.
+* Theorafile, Ogg, Vorbis, Theora: Only required if you use the VideoPlayer.
 
 Currently, you can find the libraries precompiled here:
 
