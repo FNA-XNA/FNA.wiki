@@ -26,7 +26,7 @@ In the precompiled/ folder you will notice the following:
 * Lots and lots of DLL files.
 	* If you don't know which ones you need, just use them all.
 
-What you're going to do is place the game itself into the same folder as these Kick/DLL files, and you're also going to put the `osx/` folder from the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA#2-download-native-libraries) into this folder. Any other native libraries you have will go in the `osx/` folder.
+What you're going to do is place the game itself into the same folder as these Kick/DLL files, and you're also going to put the `osx/` folder from the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA#2-download-native-libraries) into this folder. Any other native libraries you have will go in the `osx/` folder (for example, if you're using Steamworks.NET, you would put libCSteamworks.dylib and libsteam_api.dylib in that folder).
 
 These files you're looking at are a highly compacted Mono runtime that will be executing the C# assemblies, just as .NET would on Windows. The upside is, there are no system dependencies - the whole runtime is in this one folder, and all the native dependencies are in the lib folder. Convenient!
 
@@ -131,7 +131,7 @@ In the precompiled/ folder you will notice the following:
 	* If you don't know which ones you need, just use them all.
 
 
-What you're going to do is place the game itself into the same folder as these Kick/DLL files, and you're also going to put the `lib/` and `lib64/` folders from the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA#2-download-native-libraries) into this folder. Any other native libaries you have will go into the `lib/` and `lib64/` folders.
+What you're going to do is place the game itself into the same folder as these Kick/DLL files, and you're also going to put the `lib/` and `lib64/` folders from the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA#2-download-native-libraries) into this folder. Any other native libaries you have will go into the `lib/` and `lib64/` folders (for example, if you're using Steamworks.NET, you would put libCSteamworks.so and libsteam_api.so in those folders, for each architecture).
 
 These files you're looking at are a highly compacted Mono runtime that will be executing the C# assemblies, just as .NET would on Windows. The upside is, there are no system dependencies - the whole runtime is in this one folder, and all the native dependencies are in the lib folder. Convenient!
 
