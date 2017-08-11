@@ -7,6 +7,7 @@ FNA will check for certain environment variables to perform certain tasks in a n
 - [FNA_GAMEPAD_NUM_GAMEPADS](#fna_gamepad_num_gamepads)
 - [FNA_SONG_DISABLE_THREADS](#fna_song_disable_threads)
 - [FNA_WORKAROUND_INVERT_YAXIS](#fna_workaround_invert_yaxis)
+- [FNA_OPENGL_DISABLE_LATESWAPTEAR](#fna_opengl_disable_lateswaptear)
 - [FNA_OPENGL_BACKBUFFER_SCALE_NEAREST](#fna_opengl_backbuffer_scale_nearest)
 - [FNA_OPENGL_FORCE_CORE_PROFILE](#fna_opengl_force_core_profile)
 - [FNA_OPENGL_FORCE_ES3](#fna_opengl_force_es3)
@@ -73,6 +74,11 @@ If you know that won't happen and want to cut out a thread, simply set this to "
 As of SDL 2.0.5, SDL_GameController does not provide a method of inverting controller inputs, which can make compatibility with certain hardware (read: Nintendo controllers) more difficult than it should be. This environment variable allows users to invert the Y axis value for the left/right stick values on FNA's end. Simply set this variable to "1" and all controllers will have their Y axes inverted.
 
 *UPDATE:* As of December 2016, input inversion is now available in SDL. When SDL 2.0.6 is released, this will be removed.
+
+### FNA_OPENGL_DISABLE_LATESWAPTEAR
+By default FNA attempts to use EXT_swap_control_tear VSync to improve performance when games temporarily perform below the display's refresh rate. Some may prefer traditional VSync, however, and some games may actually require it (FMV games, for example). Additionally, some graphics drivers (read: AMD Windows) will lie about supporting EXT_swap_control_tear and crash on startup as a result.
+
+To fall back to traditional VSync, set this variable to "1" on startup or before calling ApplyChanges.
 
 ### FNA_OPENGL_BACKBUFFER_SCALE_NEAREST
 When using the faux-backbuffer, we use a linear filter to blit to the window's backbuffer. However, some games may prefer to use a point/nearest-neighbor filter to scale in specific scenarios (such as pixel art games running in multiples of the desktop resolution). To use that filter instead, set this variable to "1" before running the game.
