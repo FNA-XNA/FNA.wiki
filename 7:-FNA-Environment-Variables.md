@@ -91,4 +91,4 @@ While this does enable Core Profile features, note that we still do what your en
 Note that this is probably useless in every situation other than accommodating graphics debuggers.
 
 ### FNA_OPENGL_FORCE_ES3
-FNA currently does not have support for OpenGL ES. However, we have provided a basis for porting FNA's OpenGL renderer to ES, and those that would like to try to port to ES platforms (ANGLE, Emscripten, Android, etc.) without having to deploy to those platforms can force enabling an ES context on desktop platforms. More information about this can be found [here](https://plus.google.com/+flibitijibibo/posts/A4MWDGYdCtn).
+FNA currently has unofficial support for OpenGL ES 3.0. Currently it is only known to work with Google's ANGLE project (D3D11 only) and, to some extent, some Android hardware. In addition to those looking to add Direct3D support to their game, this may also be useful to those that would like to try to port to new ES platforms (WebAssembly, Android, iOS, etc.). Simply set this to "1" on startup and an ES context will be used instead of a desktop context.
