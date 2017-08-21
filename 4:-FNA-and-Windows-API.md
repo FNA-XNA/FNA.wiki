@@ -3,10 +3,11 @@ While we have set out to make our XNA reimplementation as portable as possible, 
 Here are some common things we've seen that will get in the way of making your game 100% portable:
 
 - [64-bit Support](#64-bit-support)
+- [Direct3D Support](#direct3d-support)
+- [DirectInput Support](#directinput-support)
 - [File Paths](#file-paths)
 - [Environment.SpecialFolder](#environmentspecialfolder)
 - [User32, Kernel32, etc.](#user32-kernel32-etc)
-- [DirectInput Support](#directinput-support)
 - [System.Drawing](#systemdrawing)
 - [System.Windows.Forms](#systemwindowsforms)
  - [Using the FNA GameWindow in System.Windows.Forms](#using-the-fna-gamewindow-in-systemwindowsforms)
@@ -42,6 +43,30 @@ static void Main(string[] args)
 }
 ```
 With this you can keep the C# binaries at the top level, and the native libraries can be in `x86` and `x64` separately (we do this for you already in fnalibs.tar.bz2).
+
+### Direct3D Support
+FNA uses OpenGL and OpenGL ES for the Graphics subsystem. While compatibility is relatively close to the XNA Reach profile, there may be lower-end machines that have poor graphics driver support and require D3D11 to compensate. To account for this, FNA supports Direct3D via the [ANGLE](https://en.wikipedia.org/wiki/ANGLE_(software)) project. To use this feature, ship your game with a copy of `libGLESv2.dll` and `libEGL.dll` from the CEF Sample Application downloads for Win32/Win64:
+
+http://opensource.spotify.com/cefbuilds/index.html
+
+To enable D3D11 rendering, add this to your Main function:
+
+```
+// Maybe have a better args check than this, but you get it...
+if (args[0] == "-d3d11")
+{
+	if (Environment.OSVersion.Platform == PlatformID.Win32NT)
+	{
+		Environment.SetEnvironmentVariable("FNA_OPENGL_FORCE_ES3", "1");
+		Environment.SetEnvironmentVariable("SDL_OPENGL_ES_DRIVER", "1");
+	}
+}
+```
+
+### DirectInput Support
+If you have a specialized DirectInput path for your XNA game, go ahead and take it out of your FNA build. FNA uses SDL_GameController for its GamePad implementation, which supports both XInput and DirectInput on Windows (and for Linux/macOS, we support the standard joystick input interfaces). Even for non-XInput controllers you can expect them to map to the 360 layout provided by GamePad; SDL_GameController pulls in configurations from its own internal database as well as the Steam Big Picture Mode database to automap any known joystick to the 360 layout. Additionally, FNA checks for [gamecontrollerdb.txt](https://github.com/gabomdq/SDL_GameControllerDB/) in the game's root folder so that developers and customers without access to the other databases may add their own configurations as well.
+
+For more information, see the [SDL_GameController documentation](https://wiki.libsdl.org/CategoryGameController).
 
 ### File Paths
 Here are three things you may get hit by when running an FNA title on Linux and macOS:
@@ -136,11 +161,6 @@ For a more complete guide to the SDL API, see the SDL wiki:
 https://wiki.libsdl.org/APIByCategory
 
 Most (if not all) Win32 functions can be replaced with an equivalent SDL call.
-
-### DirectInput Support
-If you have a specialized DirectInput path for your XNA game, go ahead and take it out of your FNA build. FNA uses SDL_GameController for its GamePad implementation, which supports both XInput and DirectInput on Windows (and for Linux/macOS, we support the standard joystick input interfaces). Even for non-XInput controllers you can expect them to map to the 360 layout provided by GamePad; SDL_GameController pulls in configurations from its own internal database as well as the Steam Big Picture Mode database to automap any known joystick to the 360 layout. Additionally, FNA checks for [gamecontrollerdb.txt](https://github.com/gabomdq/SDL_GameControllerDB/) in the game's root folder so that developers and customers without access to the other databases may add their own configurations as well.
-
-For more information, see the [SDL_GameController documentation](https://wiki.libsdl.org/CategoryGameController).
 
 ### System.Drawing
 For the most part this is a harmless namespace, unless you make a call that depends on GDI+. `System.Drawing.Imaging` is particularly painful in this respect.
