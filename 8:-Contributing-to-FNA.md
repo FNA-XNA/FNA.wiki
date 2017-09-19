@@ -25,12 +25,12 @@ As noted in the [download documentation](https://github.com/FNA-XNA/FNA/wiki/1:-
 
 A major rule for FNA is that we do NOT fork external libraries! Anything we change must be submitted to upstream, and must be of high enough quality to be merged. FNA's role is solely to reimplement XNA, nothing further. Any issue exhibited by the libraries _must be fixed in the library_ for the benefit of the greater software ecosystem.
 
-The repositories can be found here:
+The sources can be found here:
 
 - [SDL2, SDL2_image](http://hg.libsdl.org/)
     - FNA hosts its own staging repository for SDL [here](https://github.com/FNA-XNA/SDL-mirror).
 - [OpenAL Soft](https://github.com/kcat/openal-soft)
 - [MojoShader](https://hg.icculus.org/icculus/mojoshader/)
     - Ethan hosts his own staging repository for MojoShader [here](https://github.com/flibitijibibo/MojoShader).
-- [Ogg, Vorbis, Vorbisfile, Theora](https://www.xiph.org/svn/)
+- [Ogg, Vorbis, Vorbisfile, Theora](https://www.xiph.org/downloads/)
 - [Theorafile](https://github.com/FNA-XNA/Theorafile)
