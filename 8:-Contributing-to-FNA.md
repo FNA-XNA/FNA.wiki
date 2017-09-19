@@ -28,7 +28,6 @@ A major rule for FNA is that we do NOT fork external libraries! Anything we chan
 The sources can be found here:
 
 - [SDL2, SDL2_image](http://hg.libsdl.org/)
-    - FNA hosts its own staging repository for SDL [here](https://github.com/FNA-XNA/SDL-mirror).
 - [OpenAL Soft](https://github.com/kcat/openal-soft)
 - [MojoShader](https://hg.icculus.org/icculus/mojoshader/)
     - Ethan hosts his own staging repository for MojoShader [here](https://github.com/flibitijibibo/MojoShader).
