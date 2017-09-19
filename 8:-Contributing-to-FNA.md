@@ -28,10 +28,9 @@ A major rule for FNA is that we do NOT fork external libraries! Anything we chan
 The repositories can be found here:
 
 - [SDL2, SDL2_image](http://hg.libsdl.org/)
- - FNA hosts its own staging repository for SDL [here](https://github.com/FNA-XNA/SDL-mirror).
+    - FNA hosts its own staging repository for SDL [here](https://github.com/FNA-XNA/SDL-mirror).
 - [OpenAL Soft](https://github.com/kcat/openal-soft)
 - [MojoShader](https://hg.icculus.org/icculus/mojoshader/)
- - Ethan hosts his own staging repository for MojoShader [here](https://github.com/flibitijibibo/MojoShader).
+    - Ethan hosts his own staging repository for MojoShader [here](https://github.com/flibitijibibo/MojoShader).
 - [Ogg, Vorbis, Vorbisfile, Theora](https://www.xiph.org/svn/)
-- [TheoraPlay](https://hg.icculus.org/icculus/theoraplay/)
- - Ethan hosts TheoraPlay as part of [TheoraPlay#](https://github.com/flibitijibibo/TheoraPlay-CS).
+- [Theorafile](https://github.com/FNA-XNA/Theorafile)
