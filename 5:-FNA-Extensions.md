@@ -213,7 +213,7 @@ private void OnClicked(int button)
 
 This should be combined with the standard XNA Mouse API to get a fully accurate mouse button state:
 
-|    OnClickedEXT    |      GetState      |    Final State    |
+|     ClickedEXT     |      GetState      |    Final State    |
 |:------------------:|:------------------:|:-----------------:|
 | :heavy_check_mark: | :heavy_check_mark: | Clicked, Pressing |
 |         :x:        |         :x:        |      Released     |
