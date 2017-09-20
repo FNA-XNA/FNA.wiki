@@ -9,6 +9,7 @@ This is the full list of extensions found in FNA and how they should be used:
 - [SetStringMarkerEXT](#setstringmarkerext)
 - [GetKeyFromScancodeEXT](#getkeyfromscancodeext)
 - [TextInputEXT](#textinputext)
+- [ClickedEXT](#clickedext)
 - [IsRelativeMouseModeEXT](#isrelativemousemodeext)
 - [SubmitFloatBufferEXT](#submitfloatbufferext)
 - [TextureDataFromStreamEXT](#texturedatafromstreamext)
@@ -172,6 +173,97 @@ In addition to standard text input, the TextInput event can push one of a series
 (char) 127 - Delete
 (char) 22 - Control+V (Paste operator)
 ```
+
+### ClickedEXT
+`public static Action<int> ClickedEXT` is a new event for Mouse that allows you to receive notifications when a mouse button is clicked. One of the main flaws of the XNA Mouse API is that you are only able to get the "current" state of the mouse buttons, but mouse button input is unique due to the various ways input events can be sent. Consider the following code:
+
+```
+// Accessible by the rest of the engine
+public bool ButtonDown { get; private set; }
+
+// Somewhere in the event loop...
+if (evt.type == MOUSEBUTTONDOWN)
+{
+    ButtonDown = true;
+}
+else if (evt.type == MOUSEBUTTONUP)
+{
+    ButtonDown = false;
+}
+
+// Somewhere in the game...
+if (Input.ButtonDown)
+{
+    // Stuff!
+}
+```
+
+For mouse input in particular it is surprisingly common for both a button down and a button up event to show up in a single frame, so when you poll for the "current" state, you miss out on at least one input change, leading to dropped input. This is far more noticeable when using a mouse that uses tap/touch events to send mouse buttons, rather than a physical button (for example, laptop trackpads).
+
+ClickedEXT will send a button index each time a mouse button is clicked:
+
+```
+// Reset this array at the end of each frame!
+private ButtonState[] mouseClicks = new ButtonState[5];
+private void OnClicked(int button)
+{
+    mouseClicks[button] = ButtonState.Pressed;
+}
+```
+
+This should be combined with the standard XNA Mouse API to get a fully accurate mouse button state:
+
+|    OnClickedEXT    |      GetState      |    Final State    |
+|:------------------:|:------------------:|:-----------------:|
+| :heavy_check_mark: | :heavy_check_mark: | Clicked, Pressing |
+|         :x:        |         :x:        |      Released     |
+| :heavy_check_mark: |         :x:        | Clicked, Released |
+|         :x:        | :heavy_check_mark: |      Pressing     |
+
+The following is a basic example of ClickedEXT combined with GetState:
+
+```
+// Using the code above...
+
+// ButtonState doesn't tell us enough, let's make our own!
+public enum InputState
+{
+    Released,
+    Pressing,
+    Clicked
+}
+public InputState LeftMouseButton { get; private set; }
+
+// GetState storage
+MouseState mPrevState, mState = new MouseState();
+
+public void UpdateInput()
+{
+    mPrevState = mState;
+    mState = Mouse.GetState();
+
+    // Easiest route is to 'or' the click with the current state
+    ButtonState leftButton = mState.LeftButton | mouseClicks[0];
+
+    if (leftButton == ButtonState.Released)
+    {
+        LeftMouseButton = InputState.Released;
+    }
+    else if (mPrevState.LeftButton == ButtonState.Released)
+    {
+        LeftMouseButton = InputState.Clicked;
+    }
+    else
+    {
+        LeftMouseButton = InputState.Pressing;
+    }
+
+    // Remember to clear your click storage each frame!
+    mouseClicks[0] = ButtonState.Released;
+}
+```
+
+Note that ClickedEXT can send multiple clicks for a single button if it is in fact clicked multiple times (for example, if the game hitches briefly and gives the user time to click repeatedly in one frame).
 
 ### IsRelativeMouseModeEXT
 `public static bool IsRelativeMouseModeEXT` is a new property for `Mouse` that allows you to change the behavior of `Mouse.GetState()` to get relative (rather than absolute) X/Y coordinates. As part of this, it also automatically locks the mouse to the window. This is particularly helpful for first-person games, where you would otherwise have to constantly call `Mouse.SetPosition()` to keep the mouse in place.
