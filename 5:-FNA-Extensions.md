@@ -307,7 +307,7 @@ This function is used exactly as the official `SubmitBuffer` method is used in X
 `public static void TextureDataFromStreamEXT(Stream stream, out int width, out int height, out byte[] pixels)` is a new method for Texture2D that functions similarly to `Texture2D.FromStream()`, except that it does not generate a Texture2D instance. This is a convenience function that will only decode the image data for you.
 
 ### DDSFromStreamEXT
-`public static Texture2D DDSFromStreamEXT(GraphicsDevice graphicsDevice, Stream stream)` is a new method for Texture2D that functions similarly to `Texture2D.FromStream()`, but is specialized for loading of DDS texture files. Currently this extension supports Dxt1, Dxt3, Dxt5, and ColorBgraEXT formats.
+`public static Texture2D DDSFromStreamEXT(GraphicsDevice graphicsDevice, Stream stream)` is a new method for Texture2D that functions similarly to `Texture2D.FromStream()`, but is specialized for loading DDS texture files. Currently this extension supports Dxt1, Dxt3, Dxt5, and ColorBgraEXT formats.
 
 This extension also allows loading DDS image files via the `Content.Load<Texture2D>()` method.
 
