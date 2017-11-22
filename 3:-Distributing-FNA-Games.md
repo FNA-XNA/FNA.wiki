@@ -115,6 +115,12 @@ To package your game, you should use Disk Utility, found in macOS. Place your ap
 
 The result should be a redistributable .dmg file containing your game!
 
+_**NOTE FOR HIGH SIERRA USERS:**_ If you package your game with High Sierra, the image will default to APFS rather than HFS+, which will break compatibility with ALL macOS versions before 10.13. The fix is to package your game using the terminal instead:
+
+```
+hdiutil create -fs HFS+ -srcfolder MyGame MyGame-mmddyyyy.dmg
+```
+
 ### GNU/Linux
 
 Download the latest version of MonoKickstart:
