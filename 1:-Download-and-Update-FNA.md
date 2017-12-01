@@ -23,7 +23,7 @@ Here's what we use and why:
 
 **OPTIONAL:**
 * SDL2_image: Only required under the following conditions:
-	* Your game uses Texture2D.FromStream() or Texture2D.SaveAsPng().
+	* Your game uses Texture2D.FromStream(), Texture2D.SaveAsPng, or Texture2D.SaveAsJpeg().
 	* Your game uses raw images (rather than XNB) for Texture2D content.
 	* You wish to use a PNG rather than a BMP file for your window icon.
 * Vorbisfile, Ogg, Vorbis: Only required if you use Song.
