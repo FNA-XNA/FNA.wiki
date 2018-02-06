@@ -40,7 +40,7 @@ flibitGame
 flibitGame.bin.osx
 ```
 
-Open up `Kick` (or whatever you've named it) with a text editor, and you'll notice numerous references to `kick.bin.osx`, for example. Just rename these to the new bin names, and the script should now execute the correct binary, and your game should now boot.
+Open up `Kick` (or whatever you've named it) with a text editor, and you'll notice numerous references to `kick.bin.osx`, for example. Just rename these to the new bin names, and the script should now execute the correct binary, and your game should now boot. Be sure the script still uses Unix line endings rather than Windows line endings when you're done! Use `dos2unix` if you need to fix it (it should be provided in the Git bash program).
 
 macOS has an additional gotcha with regard to how the game folder is laid out. You can't just ship this by itself; on the Mac, programs are organized into "app bundles", which is actually just a folder that macOS will execute. This is what your layout will probably look like:
 
@@ -152,7 +152,7 @@ flibitGame.bin.x86
 flibitGame.bin.x86_64
 ```
 
-Open up `Kick` (or whatever you've named it) with a text editor, and you'll notice numerous references to `kick.bin.x86_64`, for example. Just rename these to the new bin names, and the script should now execute the correct binary, and your game should now boot.
+Open up `Kick` (or whatever you've named it) with a text editor, and you'll notice numerous references to `kick.bin.x86_64`, for example. Just rename these to the new bin names, and the script should now execute the correct binary, and your game should now boot. Be sure the script still uses Unix line endings rather than Windows line endings when you're done! Use `dos2unix` if you need to fix it (it should be provided in the Git bash program).
 
 To package your game for Linux, download this MojoSetup packaging environment:
 
