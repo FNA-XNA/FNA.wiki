@@ -5,7 +5,7 @@ Here are some common things we've seen that will get in the way of making your g
 - [64-bit Support](#64-bit-support)
 - [Direct3D Support](#direct3d-support)
 - [DirectInput Support](#directinput-support)
-- [File Paths](#file-paths)
+- [Filesystem Portability](#filesystem-portability)
 - [Environment.SpecialFolder](#environmentspecialfolder)
 - [User32, Kernel32, etc.](#user32-kernel32-etc)
 - [System.Drawing](#systemdrawing)
@@ -68,7 +68,7 @@ If you have a specialized DirectInput path for your XNA game, go ahead and take 
 
 For more information, see the [SDL_GameController documentation](https://wiki.libsdl.org/CategoryGameController).
 
-### File Paths
+### Filesystem Portability
 Here are three things you may get hit by when running an FNA title on Linux and macOS:
 
 * Paths are separated with `/`, NOT with `\`! We do what we can to accommodate this in FNA, but _you should not depend on us saving you here!_
@@ -79,7 +79,7 @@ There exists an environment variable called MONO_IOMAP that can attempt to resol
 
 The solution is to just check your code to be sure that you do not depend on any Windows-specific behavior in your code. We recommend changing your code rather than your content's filenames, as that will retain consistency across all platforms without, say, having to worry about platform content folders X and Y when rebuilding your content. It's confusing and it probably won't work if you deploy from Windows anyway.
 
-Common helpful features in C# are `Path.DirectorySeparatorChar` and `Path.Combine()`, found in `System.IO`.
+The best thing you can do to make your file reading portable is to use `TitleContainer.OpenStream` instead of `File.OpenRead`, as this deals with both directory separators as well as special path requirements for platforms with unique filesystems (but this does NOT deal with case sensitivity!). Other helpful features in C# are `Path.DirectorySeparatorChar` and `Path.Combine()`, found in `System.IO`.
 
 ### Environment.SpecialFolder
 For the most part, these simply don't work correctly on Linux or macOS.
