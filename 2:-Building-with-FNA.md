@@ -19,7 +19,7 @@ Once all of the projects have been made and are linking to FNA, your solution sh
 While we do our best to support 100% of the XNA content available, there are a few notable exceptions due to both technical and legal obstacles.
 
 #### 2a. About Effect Support
-FNA uses MojoShader to parse and rebuild Effect shaders to non-D3D graphics APIs. This allows us to use the original XNB-packed Effects built by XNA and effect binaries built by [the DirectX SDK's Effect compiler](https://msdn.microsoft.com/en-us/library/windows/desktop/bb232919.aspx).
+FNA uses MojoShader to parse and rebuild Effect shaders to non-D3D graphics APIs. This allows us to use the original XNB-packed Effects built by XNA and `fx_2_0` effect binaries built by [the DirectX SDK's Effect compiler](https://msdn.microsoft.com/en-us/library/windows/desktop/bb232919.aspx).
 
 The only notable incompatibility is that we do not attempt to undo half-pixel offsets applied by the game or its shaders. If you don't know what this is, don't worry. If you do know what this is and have applied them in your engine, simply remove them from the FNA version of your game and it should visually match D3D without any problems.
 
