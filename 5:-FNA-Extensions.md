@@ -14,6 +14,7 @@ This is the full list of extensions found in FNA and how they should be used:
 - [SubmitFloatBufferEXT](#submitfloatbufferext)
 - [TextureDataFromStreamEXT](#texturedatafromstreamext)
 - [DDSFromStreamEXT](#ddsfromstreamext)
+- [SetDataPointerEXT](#setdatapointerext)
 - [PointListEXT](#pointlistext)
 - [ColorBgraEXT](#colorbgraext)
 
@@ -310,6 +311,11 @@ This function is used exactly as the official `SubmitBuffer` method is used in X
 `public static Texture2D DDSFromStreamEXT(GraphicsDevice graphicsDevice, Stream stream)` is a new method for Texture2D that functions similarly to `Texture2D.FromStream()`, but is specialized for loading DDS texture files. Currently this extension supports the Dxt1, Dxt3, Dxt5, and ColorBgraEXT formats.
 
 This extension also allows loading DDS image files via the `Content.Load<Texture2D>()` method.
+
+### SetDataPointerEXT
+`public void SetDataPointerEXT(...)` is a new method for DynamicVertexBuffer and DynamicIndexBuffer that lets you send buffer data directly via IntPtrs rather than arrays. This is ideal for scenarios where you know your input data is valid and want to skip all the managed validation/marshaling that happens with the normal SetData functions.
+
+Be warned: When I say this skips all the validation, I mean it! This will crash if you don't know what you're doing!
 
 ### PointListEXT
 `PointListEXT` is an additional enum value for PrimitiveType that allows for point rendering.
