@@ -8,8 +8,9 @@ FNA will check for certain environment variables to perform certain tasks in a n
 - [FNA_SONG_DISABLE_THREADS](#fna_song_disable_threads)
 - [FNA_OPENGL_DISABLE_LATESWAPTEAR](#fna_opengl_disable_lateswaptear)
 - [FNA_OPENGL_BACKBUFFER_SCALE_NEAREST](#fna_opengl_backbuffer_scale_nearest)
-- [FNA_OPENGL_FORCE_CORE_PROFILE](#fna_opengl_force_core_profile)
 - [FNA_OPENGL_FORCE_ES3](#fna_opengl_force_es3)
+- [FNA_OPENGL_FORCE_CORE_PROFILE](#fna_opengl_force_core_profile)
+- [FNA_OPENGL_FORCE_COMPATIBILITY_PROFILE](#fna_opengl_force_compatibility_profile)
 
 ### FNA_AUDIO_DEVICE_NAME
 This is an environment variable that can be used to select an audio device other than the default as determined by FNA's sound backend. For example, this name might be something like "SB X-Fi Analog Stereo" for OpenAL Soft on Linux. Simply set this variable to the appropriate device name before running/initializing the game and FNA will use that device for audio contexts.
@@ -77,6 +78,9 @@ To fall back to traditional VSync, set this variable to "1" on startup or before
 ### FNA_OPENGL_BACKBUFFER_SCALE_NEAREST
 When using the faux-backbuffer, we use a linear filter to blit to the window's backbuffer. However, some games may prefer to use a point/nearest-neighbor filter to scale in specific scenarios (such as pixel art games running in multiples of the desktop resolution). To use that filter instead, set this variable to "1" before running the game.
 
+### FNA_OPENGL_FORCE_ES3
+FNA currently has unofficial support for OpenGL ES 3.0. Currently it is only known to work with Google's ANGLE project (D3D11 only) and, to some extent, some Android hardware. In addition to those looking to add Direct3D support to their game, this may also be useful to those that would like to try to port to new ES platforms (WebAssembly, Android, iOS, etc.). Simply set this to "1" on startup and an ES context will be used instead of a desktop context.
+
 ### FNA_OPENGL_FORCE_CORE_PROFILE
 FNA currently aims for OpenGL 2.1 with a handful of ARB extensions for features like multisampling, hardware instancing, and so on. However, we are also capable of targeting the OpenGL 3.2 Core Profile, with a small handful of mostly-harmless changes. [RenderDoc](https://renderdoc.org/) requires this to capture frames; set this variable to "1" in the capture GUI before launching to successfully capture frames.
 
@@ -84,5 +88,5 @@ While this does enable Core Profile features, note that we still do what your en
 
 Note that this is probably useless in every situation other than accommodating graphics debuggers.
 
-### FNA_OPENGL_FORCE_ES3
-FNA currently has unofficial support for OpenGL ES 3.0. Currently it is only known to work with Google's ANGLE project (D3D11 only) and, to some extent, some Android hardware. In addition to those looking to add Direct3D support to their game, this may also be useful to those that would like to try to port to new ES platforms (WebAssembly, Android, iOS, etc.). Simply set this to "1" on startup and an ES context will be used instead of a desktop context.
+### FNA_OPENGL_FORCE_COMPATIBILITY_PROFILE
+Some devices (i.e. NVIDIA Tegra) will default to either an OpenGL ES context or a modern OpenGL context that is incompatible with certain legacy OpenGL features. However, sometimes those devices will support the context version that FNA tries to aim for, so this variable exists to let developers attempt a 2.1 Compatibility context for those situations. That said, if your device wants a context version that your data isn't compatible with, try fixing the data at some point!
