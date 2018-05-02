@@ -25,7 +25,12 @@ using System.Runtime.InteropServices;
 
 [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
 [return: MarshalAs(UnmanagedType.Bool)]
-static extern bool SetDllDirectory(string lpPathName);
+static extern bool SetDefaultDllDirectories(int directoryFlags);
+
+[DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+static extern void AddDllDirectory(string lpPathName);
+
+const int LOAD_LIBRARY_SEARCH_DEFAULT_DIRS = 0x00001000;
 
 ...
 
@@ -33,7 +38,8 @@ static void Main(string[] args)
 {
 	if (Environment.OSVersion.Platform == PlatformID.Win32NT)
 	{
-		SetDllDirectory(Path.Combine(
+		SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
+		AddDllDirectory(Path.Combine(
 			AppDomain.CurrentDomain.BaseDirectory,
 			Environment.Is64BitProcess ? "x64" : "x86"
 		));
