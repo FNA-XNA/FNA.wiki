@@ -9,6 +9,8 @@ We strongly recommend making a brand new solution for the FNA version. It's poss
 
 One thing you will NOT need to recreate is the content projects. When deploying to FNA, your content should already be complete and built. You can keep this in your solution if you like, but you will need to reference the XNA content pipeline here. You should not reference FNA in content projects!
 
+(As an aside, if you are creating _new_ content instead of porting existing content, you should not feel pressured to use processing tools like the XNA/MonoGame content pipeline tools! It is perfectly reasonable to develop your own content system that can be designed and optimized to work well with you and your development team, and in fact that is what we recommend doing.)
+
 Once you've remade your solution with all of your game's subprojects, add FNA.csproj into your solution. FNA, despite using many different C# wrappers, is just a single project file. This simplifies project generation and quickly gives you access to, for example, SDL2# if you need it in your game code.
 
 Your projects' references are going to be the same as they were in XNA4, except now you will reference FNA instead of the XNA libraries.
