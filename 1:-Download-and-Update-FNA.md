@@ -40,7 +40,11 @@ To update FNA, simply enter the FNA directory and run `git pull`. This will upda
 
 Sometimes, FNA will update one of its submodules. When this occurs, simply run `git submodule update` and the submodules will fully update. Again, this assumes that you have not made local changes to the submodules.
 
-### 4. Read FNA News Posts
+### 4. Template Projects
+
+If you are creating _new_ content instead of porting existing content, have a look at Andrew Russell's [FNA Template](https://github.com/AndrewRussellNet/FNA-Template). This template is a quick way to have a basic project running from scratch.
+
+### 5. Read FNA News Posts
 Aside from the commit log, a good place to keep an eye on major FNA changes is to follow Ethan Lee on Google+:
 
 https://plus.google.com/+flibitijibibo
