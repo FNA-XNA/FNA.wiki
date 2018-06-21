@@ -29,7 +29,6 @@ The sources can be found here:
 
 - [SDL2, SDL2_image](http://hg.libsdl.org/)
 - [OpenAL Soft](https://github.com/kcat/openal-soft)
-- [MojoShader](https://hg.icculus.org/icculus/mojoshader/)
-    - Ethan hosts his own staging repository for MojoShader [here](https://github.com/flibitijibibo/MojoShader).
+- [MojoShader](https://github.com/FNA-XNA/MojoShader)
 - [Ogg, Vorbis, Vorbisfile, Theora](https://www.xiph.org/downloads/)
 - [Theorafile](https://github.com/FNA-XNA/Theorafile)
