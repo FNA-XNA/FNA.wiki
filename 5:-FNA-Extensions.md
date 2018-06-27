@@ -313,7 +313,7 @@ This function is used exactly as the official `SubmitBuffer` method is used in X
 This extension also allows loading DDS image files via the `Content.Load<Texture2D>()` method.
 
 ### SetDataPointerEXT
-`public void SetDataPointerEXT(int offsetInBytes, IntPtr data, int dataLength, SetDataOptions options)` is a new method for VertexBuffer and IndexBuffer that lets you send buffer data directly via IntPtrs rather than arrays. This is ideal for scenarios where you know your input data is valid and want to skip all the managed validation/marshaling that happens with the normal SetData functions.
+`public void SetDataPointerEXT` is a new method for Buffer and Texture objects that lets you send data directly via IntPtrs rather than arrays. This is ideal for scenarios where you know your input data is valid and want to skip all the managed validation/marshaling that happens with the normal SetData functions.
 
 Be warned: When I say this skips all the validation, I mean it! This will crash if you don't know what you're doing!
 
