@@ -18,6 +18,7 @@ FNA should build exactly as it did before. The new part is FAudio - this will be
 Linux/macOS users can simply type `make` and have it build (provided SDL2 is installed on the system), and VS users can refer to these folders:
 
 [Windows](https://github.com/flibitijibibo/FACT/tree/master/visualc)
+
 [Xbox One](https://github.com/flibitijibibo/FACT/tree/master/visualc-winrt)
 
 Be sure to build with debug symbols and enable native debugging in your project settings!
