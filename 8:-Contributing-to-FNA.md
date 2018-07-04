@@ -28,7 +28,7 @@ A major rule for FNA is that we do NOT fork external libraries! Anything we chan
 The sources can be found here:
 
 - [SDL2, SDL2_image](http://hg.libsdl.org/)
-- [OpenAL Soft](https://github.com/kcat/openal-soft)
+- [FAudio](https://github.com/flibitijibibo/FACT)
 - [MojoShader](https://github.com/FNA-XNA/MojoShader)
 - [Ogg, Vorbis, Vorbisfile, Theora](https://www.xiph.org/downloads/)
 - [Theorafile](https://github.com/FNA-XNA/Theorafile)
