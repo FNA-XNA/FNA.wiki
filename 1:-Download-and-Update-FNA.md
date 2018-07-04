@@ -18,16 +18,16 @@ Here's what we use and why:
 
 **REQUIRED:**
 * SDL2: Used for window management, input, image I/O, etc.
-* OpenAL Soft: Used for the Audio and Media namespaces.
-* MojoShader: Used for the Graphics namespace and Effect support.
 
 **OPTIONAL:**
+* OpenAL Soft: Only required if you use the Audio or Media namespaces.
+* MojoShader: Only required if you use the Graphics namespace.
 * SDL2_image: Only required under the following conditions:
 	* Your game uses Texture2D.FromStream(), SaveAsPng(), or SaveAsJpeg().
 	* Your game uses raw images (rather than XNB) for Texture2D content.
 	* You wish to use a PNG rather than a BMP file for your window icon.
 * Vorbisfile, Ogg, Vorbis: Only required if you use Song.
-* Theorafile, Ogg, Vorbis, Theora: Only required if you use the VideoPlayer.
+* Theorafile, Ogg, Vorbis, Theora: Only required if you use VideoPlayer.
 
 Currently, you can find the libraries precompiled here:
 
