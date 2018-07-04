@@ -3,7 +3,6 @@ FNA's implementation of certain features may be configurable at build time - tha
 - [BASIC_PROFILER](#basic_profiler)
 - [THREADED_GL](#threaded_gl)
 - [DISABLE_THREADING](#disable_threading)
-- [VERBOSE_AL_DEBUGGING](#verbose_al_debugging)
 - [CASE_SENSITIVITY_HACK](#case_sensitivity_hack)
 - [WIIU_GAMEPAD](#wiiu_gamepad)
 
