@@ -1,11 +1,8 @@
 FNA will check for certain environment variables to perform certain tasks in a non-default manner. For the most part these are meant to be used by both developers and customers, but there are also cases where we use environment variables as a means of working around a specific problem without requiring a build-time option/configuration.
 
-- [FNA_AUDIO_DEVICE_NAME](#fna_audio_device_name)
-- [FNA_AUDIO_DISABLE_SOUND](#fna_audio_disable_sound)
 - [FNA_GRAPHICS_ENABLE_HIGHDPI](#fna_graphics_enable_highdpi)
 - [FNA_KEYBOARD_USE_SCANCODES](#fna_keyboard_use_scancodes)
 - [FNA_GAMEPAD_NUM_GAMEPADS](#fna_gamepad_num_gamepads)
-- [FNA_SONG_DISABLE_THREADS](#fna_song_disable_threads)
 - [FNA_OPENGL_DISABLE_LATESWAPTEAR](#fna_opengl_disable_lateswaptear)
 - [FNA_OPENGL_BACKBUFFER_SCALE_NEAREST](#fna_opengl_backbuffer_scale_nearest)
 - [FNA_OPENGL_FORCE_ES3](#fna_opengl_force_es3)
