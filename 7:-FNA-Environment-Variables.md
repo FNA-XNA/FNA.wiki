@@ -9,18 +9,6 @@ FNA will check for certain environment variables to perform certain tasks in a n
 - [FNA_OPENGL_FORCE_CORE_PROFILE](#fna_opengl_force_core_profile)
 - [FNA_OPENGL_FORCE_COMPATIBILITY_PROFILE](#fna_opengl_force_compatibility_profile)
 
-### FNA_AUDIO_DEVICE_NAME
-This is an environment variable that can be used to select an audio device other than the default as determined by FNA's sound backend. For example, this name might be something like "SB X-Fi Analog Stereo" for OpenAL Soft on Linux. Simply set this variable to the appropriate device name before running/initializing the game and FNA will use that device for audio contexts.
-
-### FNA_AUDIO_DISABLE_SOUND
-XNA4's behavior upon not finding any audio devices is to throw a `NoAudioHardwareException` when the game attempts to use the Audio namespace. While we follow this behavior in FNA, there are certain cases where having no sound may be your only option. Ideally this would be handled in the game engine, but in case of emergency, you can use this to run a NullDevice that tries to no-op as much as possible. This device's behavior is undefined, however, so use with caution!
-
-Additionally, you may wish to use this environment variable if you intend to use a sound engine other than the XNA Audio/Media namespaces, such as Wwise, FMOD, etc.
-
-To use the NullDevice for sound, run this line somewhere before initializing your Game:
-
-`Environment.SetEnvironmentVariable("FNA_AUDIO_DISABLE_SOUND", "1");`
-
 ### FNA_GRAPHICS_ENABLE_HIGHDPI
 While many modern displays are capable of much higher DPIs (such as "Retina" displays on macOS), XNA does not have any mechanism for supporting high-DPI rendering.
 
@@ -61,16 +49,6 @@ To use scancodes instead of keycodes, set this variable to "1" before starting t
 XNA4 supports four controllers, per XInput's limitations. However, SDL2 gives us the ability to support more controllers when available. You can set this environment variable on/before program startup to set a controller count without modifying FNA:
 
 `Environment.SetEnvironmentVariable("FNA_GAMEPAD_NUM_GAMEPADS", "8");`
-
-### FNA_SONG_DISABLE_THREADS
-We use a thread to stream Songs specifically, because if the game hangs, the Song needs to keep playing, as Windows Media Player would in XNA4.
-
-If you know that won't happen and want to cut out a thread, simply set this to "1" on startup.
-
-### FNA_OPENGL_DISABLE_LATESWAPTEAR
-By default FNA attempts to use [EXT_swap_control_tear](https://www.khronos.org/registry/OpenGL/extensions/EXT/GLX_EXT_swap_control_tear.txt) VSync to improve performance when games temporarily perform below the display's refresh rate. Some may prefer traditional VSync, however, and some games may actually require it (FMV games, for example). Additionally, some graphics drivers (read: AMD Windows) will lie about supporting EXT_swap_control_tear and crash on startup as a result.
-
-To fall back to traditional VSync, set this variable to "1" on startup or before calling ApplyChanges.
 
 ### FNA_OPENGL_BACKBUFFER_SCALE_NEAREST
 When using the faux-backbuffer, we use a linear filter to blit to the window's backbuffer. However, some games may prefer to use a point/nearest-neighbor filter to scale in specific scenarios (such as pixel art games running in multiples of the desktop resolution). To use that filter instead, set this variable to "1" before running the game.
