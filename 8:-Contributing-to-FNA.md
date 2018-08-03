@@ -32,3 +32,9 @@ The sources can be found here:
 - [MojoShader](https://github.com/FNA-XNA/MojoShader)
 - [Ogg, Vorbis, Vorbisfile, Theora](https://www.xiph.org/downloads/)
 - [Theorafile](https://github.com/FNA-XNA/Theorafile)
+
+All libraries are built with the default settings, except for MojoShader which is built with the following CMake options:
+
+```
+-DMOJOSHADER_NO_VERSION_INCLUDE -DBUILD_SHARED=ON -DPROFILE_D3D=OFF -DPROFILE_BYTECODE=OFF -DPROFILE_ARB1=OFF -DPROFILE_ARB1_NV=OFF -DPROFILE_METAL=OFF -DCOMPILER_SUPPORT=OFF -DFLIP_VIEWPORT=ON -DDEPTH_CLIPPING=ON -DXNA4_VERTEXTEXTURE=ON
+```
