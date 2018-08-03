@@ -5,6 +5,7 @@ FNA will check for certain environment variables to perform certain tasks in a n
 - [FNA_GAMEPAD_NUM_GAMEPADS](#fna_gamepad_num_gamepads)
 - [FNA_OPENGL_DISABLE_LATESWAPTEAR](#fna_opengl_disable_lateswaptear)
 - [FNA_OPENGL_BACKBUFFER_SCALE_NEAREST](#fna_opengl_backbuffer_scale_nearest)
+- [FNA_OPENGL_WINDOW_DEPTHSTENCILFORMAT](#fna_opengl_window_depthstencilformat)
 - [FNA_OPENGL_FORCE_ES3](#fna_opengl_force_es3)
 - [FNA_OPENGL_FORCE_CORE_PROFILE](#fna_opengl_force_core_profile)
 - [FNA_OPENGL_FORCE_COMPATIBILITY_PROFILE](#fna_opengl_force_compatibility_profile)
@@ -52,6 +53,13 @@ XNA4 supports four controllers, per XInput's limitations. However, SDL2 gives us
 
 ### FNA_OPENGL_BACKBUFFER_SCALE_NEAREST
 When using the faux-backbuffer, we use a linear filter to blit to the window's backbuffer. However, some games may prefer to use a point/nearest-neighbor filter to scale in specific scenarios (such as pixel art games running in multiples of the desktop resolution). To use that filter instead, set this variable to "1" before running the game.
+
+### FNA_OPENGL_WINDOW_DEPTHSTENCILFORMAT
+OpenGL contexts are very clunky and require the RGB/Depth/Stencil sizes at window creation time rather than context creation time, and cannot be reset without destroying the window and GL context. By default we play it safe and create a window with a `Depth24Stencil8` backbuffer, but if you want to optimize on this you can set this environment variable to a `DepthFormat` enum value at program startup to override our settings. For example:
+
+`Environment.SetEnvironmentVariable("FNA_OPENGL_WINDOW_DEPTHSTENCILFORMAT", "None");`
+
+Note, however, that the OS may completely ignore your settings and pick whatever it wants for its window backbuffer format. (This is rare, but it's still a nonzero chance...)
 
 ### FNA_OPENGL_FORCE_ES3
 FNA currently has unofficial support for OpenGL ES 3.0. Currently it is only known to work with Google's ANGLE project (D3D11 only) and, to some extent, some Android hardware. In addition to those looking to add Direct3D support to their game, this may also be useful to those that would like to try to port to new ES platforms (WebAssembly, Android, iOS, etc.). Simply set this to "1" on startup and an ES context will be used instead of a desktop context.
