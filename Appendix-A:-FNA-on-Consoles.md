@@ -16,7 +16,7 @@ cmake -G "Visual Studio 15 2017" -DCMAKE_SYSTEM_NAME=WindowsStore -DCMAKE_SYSTEM
 ### Building ANGLE
 Build [this solution](https://github.com/FNA-XNA/angle/tree/fna/winrt/10/src), grab libEGL.dll and libGLESv2.dll, add them to your project.
 
-### Code differences
+### Code Differences
 Your code should be able to stay the same except for the Main function. You do not need a XAML app wrapper or whatever it is Microsoft is currently trying to make everyone use:
 
 ```
