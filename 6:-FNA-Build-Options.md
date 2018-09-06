@@ -1,19 +1,9 @@
 FNA's implementation of certain features may be configurable at build time - that is, parts of the implementation may be optional depending on how your game works. Additionally, there are ways in which functionality can be changed, potentially to the benefit of your game. These options are noted at the top of each file in the source tree, and the list of current options is as follows:
 
-- [BASIC_PROFILER](#basic_profiler)
 - [THREADED_GL](#threaded_gl)
 - [DISABLE_THREADING](#disable_threading)
 - [CASE_SENSITIVITY_HACK](#case_sensitivity_hack)
 - [WIIU_GAMEPAD](#wiiu_gamepad)
-
-### BASIC_PROFILER
-**Affected file: src/Game.cs**
-
-Sometimes you need a really quick way to determine if performance is either CPU- or GPU-bound. For XNA games, the fastest generic way is to just time the Update() and Draw() functions, respectively. This is not to say that each function can only have problems for either the CPU or GPU, but the graph can say a lot about one of the two processes if either is notably slower than the other one.
-
-This option will draw a rectangle on the right side of the screen. The two colors indicate a rough percentage of time spent in both Update() and Draw(). Blue is Update(), Red is Draw(). There may be time spent in other parts of the frame (usually GraphicsDevice.Present if you're faster than the display's refresh rate), but compared to these two functions, the time spent is likely marginal in comparison.
-
-If you want _real_ profile data, use a _real_ profiler!
 
 ### THREADED_GL
 **Affected file: src/FNAPlatform/OpenGLDevice.cs**
