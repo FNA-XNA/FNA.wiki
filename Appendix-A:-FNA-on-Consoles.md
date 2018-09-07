@@ -44,6 +44,12 @@ Your code should be able to stay the same except for the Main function. You do n
     }
 ```
 
+For added robustness, you may want to look at the `SDL_APP_*` events that are unique to platforms like iOS/Android/UWP:
+
+https://wiki.libsdl.org/SDL_EventType
+
+These events can be tracked with [SDL_AddEventWatch](https://wiki.libsdl.org/SDL_AddEventWatch).
+
 ## Nintendo Switch
 While there is no special code needed for Nintendo Switch support (100% of the platform code is in SDL and BRUTE, two separate projects), all consulting and documentation is private, per NDA requirements. If you are a licensed developer, please get in touch with [Ethan Lee](http://www.flibitijibibo.com) (for FNA consulting), [Ryan C. Gordon](http://www.icculus.org/) (for SDL), and [Tom Spilman](http://www.sickheadgames.com/) (for BRUTE). If you are NOT a licensed developer, you're on your own. None of us are able to get you hooked up, so please only get in touch AFTER you have Switch SDK access.
 
