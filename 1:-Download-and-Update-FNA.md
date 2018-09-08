@@ -3,7 +3,7 @@ We strongly recommend using Git to download and update FNA. This tutorial will g
 If you are using an official zipped release of FNA, you only need to worry about step 2.
 
 ### 1. Clone FNA
-FNA uses several Git submodules to access the source to additional C# libraries, such as SDL2# and OpenAL#. To fully download FNA, add the `--recursive` parameter to your `git clone` command:
+FNA uses several Git submodules to access the source to additional libraries, such as SDL2# and FAudio. To fully download FNA, add the `--recursive` parameter to your `git clone` command:
 
 ```
 git clone --recursive git://github.com/FNA-XNA/FNA.git
@@ -20,14 +20,13 @@ Here's what we use and why:
 * SDL2: Used for window management, input, image I/O, etc.
 
 **OPTIONAL:**
-* OpenAL Soft: Only required if you use the Audio or Media namespaces.
+* FAudio: Only required if you use the Audio or Media namespaces.
 * MojoShader: Only required if you use the Graphics namespace.
 * SDL2_image: Only required under the following conditions:
 	* Your game uses Texture2D.FromStream(), SaveAsPng(), or SaveAsJpeg().
 	* Your game uses raw images (rather than XNB) for Texture2D content.
 	* You wish to use a PNG rather than a BMP file for your window icon.
-* Vorbisfile, Ogg, Vorbis: Only required if you use Song.
-* Theorafile, Ogg, Vorbis, Theora: Only required if you use VideoPlayer.
+* Theorafile: Only required if you use VideoPlayer.
 
 Currently, you can find the libraries precompiled here:
 
