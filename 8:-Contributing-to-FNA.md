@@ -28,9 +28,8 @@ A major rule for FNA is that we do NOT fork external libraries! Anything we chan
 The sources can be found here:
 
 - [SDL2, SDL2_image](http://hg.libsdl.org/)
-- [FAudio](https://github.com/flibitijibibo/FACT)
+- [FAudio](https://github.com/FNA-XNA/FAudio)
 - [MojoShader](https://github.com/FNA-XNA/MojoShader)
-- [Ogg, Vorbis, Vorbisfile, Theora](https://www.xiph.org/downloads/)
 - [Theorafile](https://github.com/FNA-XNA/Theorafile)
 
 All libraries are built with the default settings, except for MojoShader which is built with the following CMake options:
