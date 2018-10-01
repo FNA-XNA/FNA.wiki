@@ -1,4 +1,4 @@
-As of FNA 18.10 (shipping October 1, 2018), FNA supports deploying to Xbox One (via UWP) and Nintendo Switch (via [BRUTE](http://brute.rocks/), currently private). FNA does not have any private branches for each platform; the public master branch of FNA is exactly what is used to ship for these targets. The platform code is contained entirely in SDL.
+As of FNA 18.10, FNA supports deploying to Xbox One (via UWP) and Nintendo Switch (via [BRUTE](http://brute.rocks/), currently private). FNA does not have any private branches for each platform; the public master branch of FNA is exactly what is used to ship for these targets. The platform code is contained entirely in SDL.
 
 ## Xbox One
 ### Building FNA
