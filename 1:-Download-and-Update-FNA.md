@@ -39,9 +39,11 @@ To update FNA, simply enter the FNA directory and run `git pull`. This will upda
 
 Sometimes, FNA will update one of its submodules. When this occurs, simply run `git submodule update` and the submodules will fully update. Again, this assumes that you have not made local changes to the submodules.
 
-### 4. Template Projects
+### 4. New Projects
 
 If you are creating _new_ content instead of porting existing content, have a look at Andrew Russell's [FNA Template](https://github.com/AndrewRussellNet/FNA-Template). This template is a quick way to have a basic project running from scratch.
+
+If you don’t want a template and would like to avoid installing anything else, there is a video tutorial series [here](https://youtube.com/watch?v=WQOebBVIB0I&index=2&list=PL3wErD7ZIp_DtsTKoouVCxu81UQkI9VZL).
 
 ### 5. Join the FNA Discord
 Aside from the commit log, a good place to keep an eye on major FNA changes is to join the [Discord server](https://discord.gg/2Gg8zju). This is where announcements and development discussion occur; in particular, there are channels allocated for general development, XNA preservation research, private console development, and experimental platform development.
