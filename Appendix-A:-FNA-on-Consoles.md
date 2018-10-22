@@ -5,7 +5,7 @@ As of FNA 18.10, FNA supports deploying to Xbox One (via UWP) and Nintendo Switc
 Reference FNA.Core when building a UWP-compatible version of your game. Your minimum version will be 10.0.16299.
 
 ### Building fnalibs
-SDL, FAudio, [SDL_image_compact](https://github.com/FNA-XNA/SDL_image_compact), and Theorafile all have VisualC-WinRT folders with UWP projects. Compile, grab the DLLs, add them to your project.
+[SDL Hg](https://hg.libsdl.org/SDL/), FAudio, [SDL_image_compact](https://github.com/FNA-XNA/SDL_image_compact), and Theorafile all have VisualC-WinRT folders with UWP projects. Compile, grab the DLLs, add them to your project.
 
 MojoShader uses CMake to generate project files. To generate the project:
 
