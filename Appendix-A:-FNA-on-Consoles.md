@@ -16,7 +16,7 @@ cmake -G "Visual Studio 15 2017 Win64" -DCMAKE_SYSTEM_NAME=WindowsStore -DCMAKE_
 SDL2 currently requires a patch to fix audio support, see [this bug](https://bugzilla.libsdl.org/show_bug.cgi?id=4224) for details.
 
 ### Building ANGLE
-Build [this solution](https://github.com/FNA-XNA/angle/tree/fna/winrt/10/src), grab libEGL.dll and libGLESv2.dll, add them to your project.
+Build [this solution](https://github.com/FNA-XNA/angle/tree/fna/winrt/10/src), grab libEGL.dll and libGLESv2.dll, add them to your project. Note that ANGLE requires Python [installed and in your $PATH](https://docs.python.org/3/using/windows.html) to generate the whole source.
 
 ### Code Differences
 Your code should be able to stay the same except for the Main function. You do not need a XAML app wrapper or whatever it is Microsoft is currently trying to make everyone use:
