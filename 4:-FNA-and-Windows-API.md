@@ -112,6 +112,8 @@ If you use StorageDevice for all your file I/O, don't worry - we take care of th
 	* Save data should go in $XDG_DATA_HOME, or `~/.local/share/YourApp/`.
 * For macOS, save directories are meant to go in the location required by Apple for certification.
 	* All user data should go in `~/Library/Application Support/YourApp/`.
+* Other platforms may have their own specific needs for savedata.
+	* For unspecified platforms, consider using `SDL_GetPrefPath`.
 
 It is _strongly_ recommended that you try to determine these locations at runtime, rather than with platform defs. You want to be able to leverage our single-assembly portability!
 
@@ -162,7 +164,10 @@ private static string GetSaveDirectory()
 		}
 		return Path.Combine(osConfigDir, GameName);
 	}
-	throw new Exception("SDL platform unhandled: " + platform);
+	else
+	{
+		return SDL.SDL_GetPrefPath(CompanyName, GameName);
+	}
 }
 
 ```
