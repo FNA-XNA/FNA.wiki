@@ -107,7 +107,7 @@ For the most part, these simply don't work correctly on Linux or macOS.
 
 If you use StorageDevice for all your file I/O, don't worry - we take care of this for you.
 
-* For Linux, save directories are meant to go in the location specified by the XDG specification.
+* For Linux/*BSD, save directories are meant to go in the location specified by the XDG specification.
 	* Config files should go in $XDG_CONFIG_HOME, or `~/.config/YourApp/`.
 	* Save data should go in $XDG_DATA_HOME, or `~/.local/share/YourApp/`.
 * For macOS, save directories are meant to go in the location required by Apple for certification.
@@ -150,7 +150,10 @@ private static string GetSaveDirectory()
 		osConfigDir += "/Library/Application Support";
 		return Path.Combine(osConfigDir, GameName);
 	}
-	else if (platform.Equals("Linux"))
+	else if (	platform.Equals("Linux") ||
+			platform.Equals("FreeBSD") ||
+			platform.Equals("OpenBSD") ||
+			platform.Equals("NetBSD")	)
 	{
 		string osConfigDir = Environment.GetEnvironmentVariable("XDG_DATA_HOME");
 		if (String.IsNullOrEmpty(osConfigDir))
