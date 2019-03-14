@@ -17,6 +17,7 @@ This is the full list of extensions found in FNA and how they should be used:
 - [SetDataPointerEXT](#setdatapointerext)
 - [PointListEXT](#pointlistext)
 - [ColorBgraEXT](#colorbgraext)
+- [FingerIdEXT](#FingerIdEXT)
 
 ### FNALoggerEXT
 `public static class Microsoft.Xna.Framework.FNALoggerEXT` is a new class that exposes FNA's internal logging system. Simply assign the Log functions inside to use your own logging system, if desired.
@@ -322,3 +323,32 @@ Be warned: When I say this skips all the validation, I mean it! This will crash 
 
 ### ColorBgraEXT
 `ColorBgraEXT` is an additional enum value for SurfaceFormat that allows the use of BGRA8 texture data, rather than SurfaceFormat.Color's RGBA8 format. This is likely only useful if you are preserving data packed by the XNA 3.1 content pipeline.
+
+### FingerIdEXT
+`public int GestureSample.FingerIdEXT` and `public int GestureSample.FingerId2EXT` are new properties for GestureSample that allow you to determine exactly which touch finger(s) were involved in the gesture. 
+
+Note that `FingerId2EXT` is only used for `Pinch` and `PinchComplete` gestures, and it will have a value of -1 for any other gesture type.
+
+The following is a basic example of using these properties:
+```
+// Keep track of which fingers were used for these gestures
+private int DragFinger = -1;
+private int PinchFinger1 = -1;
+private int PinchFinger2 = -1;
+
+// Somewhere later...
+
+while (TouchPanel.IsGestureAvailable)
+{
+    GestureSample gesture = TouchPanel.ReadGesture();
+    if (gesture.GestureType == GestureType.Drag)
+    {
+        DragFinger = gesture.FingerIdEXT;
+    }
+    else if (gesture.GestureType == GestureType.Pinch)
+    {
+        PinchFinger1 = gesture.FingerIdEXT;
+        PinchFinger2 = gesture.FingerId2EXT;
+    }
+}
+```
