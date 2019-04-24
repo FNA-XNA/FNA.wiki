@@ -2,6 +2,7 @@ FNA's implementation of certain features may be configurable at build time - tha
 
 - [THREADED_GL](#threaded_gl)
 - [DISABLE_THREADING](#disable_threading)
+- [VERBOSE_PIPELINECACHE](#verbose_pipelinecache)
 - [CASE_SENSITIVITY_HACK](#case_sensitivity_hack)
 - [WIIU_GAMEPAD](#wiiu_gamepad)
 
@@ -22,6 +23,11 @@ Perhaps you read the above option and thought to yourself: "Wow, only an idiot w
 For those of you who are particularly well-behaved with your renderer and don't ever call anything on a thread at all, you can enable this define and cut out a _ton_ of garbage generation that's caused by our attempt to force things to the main thread.
 
 Enjoy the boost, you've earned it.
+
+### VERBOSE_PIPELINECACHE
+**Affected file: src/Graphics/PipelineCache.cs**
+
+If you want to debug the PipelineCache to make sure it's interpreting your Effects' render state changes properly, you can enable this and get a bunch of messages logged to FNALoggerEXT.
 
 ### CASE_SENSITIVITY_HACK
 **Affected file: src/TitleContainer.cs**
