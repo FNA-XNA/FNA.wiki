@@ -50,6 +50,24 @@ https://wiki.libsdl.org/SDL_EventType
 
 These events can be tracked with [SDL_AddEventWatch](https://wiki.libsdl.org/SDL_AddEventWatch).
 
+### Additional Resources
+
+UWP requires special resources for certain features to work (the mouse, mainly). For C# projects, the process is as follows, from the "Developer Command Prompt":
+
+```
+# Assuming your put your SDL2 source folder in lib/...
+cd FNA\lib\SDL2\src\main\winrt
+rc SDL2-WinRTResources.rc
+```
+
+From there, copy `SDL2-WinRTResources.res` into your main project folder and add this by hand to the first `<PropertyGroup>` block in your main csproj (yes, they seriously expect you to do this):
+
+```
+<Win32Resource>SDL2-WinRTResources.res</Win32Resource>
+```
+
+Visual Studio may ask to install additional components, let it do its thing and then mouse support should be fully functional!
+
 ## Nintendo Switch
 While there is no special code needed for Nintendo Switch support (100% of the platform code is in SDL and BRUTE, two separate projects), all consulting and documentation is private, per NDA requirements. If you are a licensed developer, please get in touch with [Ethan Lee](http://www.flibitijibibo.com) (for FNA/SDL consulting) and [Tom Spilman](http://www.sickheadgames.com/) (for BRUTE). If you are NOT a licensed developer, you're on your own. None of us are able to get you hooked up, so please only get in touch AFTER you have Switch SDK access.
 
