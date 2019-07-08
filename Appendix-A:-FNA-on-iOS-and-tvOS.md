@@ -3,7 +3,7 @@ As of FNA 19.08 (pending), FNA supports deploying to iOS and tvOS. FNA does not 
 FNA for iOS/tvOS was developed and is maintained by [Caleb Cornett](https://github.com/TheSpydog).
 
 - [Getting Started](#getting-started)
-    - [Installing Xamarin.iOS](#installing-xamarin-ios)
+    - [Installing Xamarin.iOS](#installing-xamarinios)
     - [Building fnalibs](#building-fnalibs)
     - [Creating a Xamarin Project](#creating-a-xamarin-project)
     - [Code Changes](#code-changes)
