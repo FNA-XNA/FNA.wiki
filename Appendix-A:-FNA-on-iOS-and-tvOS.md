@@ -22,7 +22,7 @@ This is the basic guide to getting your game running in iOS. Once these steps ar
 
 ## Installing Xamarin.iOS
 
-iOS/tvOS are not like other platforms for various reasons. One difference is the build system; in addition to requiring a Mac to deploy (per Apple's requirements), you will also need to use the Xamarin.iOS development environment. To set up Xamarin.iOS, follow [this guide](https://docs.microsoft.com/en-us/xamarin/ios/get-started/installation/).
+iOS/tvOS are not like other platforms for various reasons. One difference is the build system; in addition to requiring a Mac and Xcode to deploy (per Apple's requirements), you will also need to use the Xamarin.iOS development environment. To set up Xamarin.iOS, follow [this guide](https://docs.microsoft.com/en-us/xamarin/ios/get-started/installation/).
 
 ## Building fnalibs
 
