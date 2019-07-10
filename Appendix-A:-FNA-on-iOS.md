@@ -1,6 +1,6 @@
-As of FNA 19.08 (pending), FNA supports deploying to iOS and tvOS. FNA does not have special branches or configurations for each platform; the public master branch of FNA and the configuration you're already used to is exactly what is used to ship for these targets. The platform code is contained entirely in SDL.
+As of FNA 19.08 (pending), FNA supports deploying to iOS. FNA does not have special branches or configurations for each platform; the public master branch of FNA and the configuration you're already used to is exactly what is used to ship for these targets. The platform code is contained entirely in SDL.
 
-FNA for iOS/tvOS was developed and is maintained by [Caleb Cornett](https://github.com/TheSpydog).
+FNA for iOS was developed and is maintained by [Caleb Cornett](https://github.com/TheSpydog).
 
 ***
 **NOTE: THIS SUPPORT IS NOT YET OFFICIAL!** Until we release this officially, you will need the latest [git version of FNA](https://github.com/FNA-XNA/FNA) and the work-in-progress SDL 2.0.10 update for [SDL2-CS](https://github.com/flibitijibibo/SDL2-CS/pull/157).
@@ -22,7 +22,7 @@ This is the basic guide to getting your game running in iOS. Once these steps ar
 
 ## Installing Xamarin.iOS
 
-iOS/tvOS are not like other platforms for various reasons. One difference is the build system; in addition to requiring a Mac and Xcode to deploy (per Apple's requirements), you will also need to use the Xamarin.iOS development environment. To set up Xamarin.iOS, follow [this guide](https://docs.microsoft.com/en-us/xamarin/ios/get-started/installation/).
+iOS is not like other platforms for various reasons. One difference is the build system; in addition to requiring a Mac and Xcode to deploy (per Apple's requirements), you will also need to use the Xamarin.iOS development environment. To set up Xamarin.iOS, follow [this guide](https://docs.microsoft.com/en-us/xamarin/ios/get-started/installation/).
 
 ## Building fnalibs
 
@@ -123,9 +123,9 @@ if (!IsActive)
 
 This is necessary to support older devices (such as iPhone 5S and iPhone 6) and it's a good idea in general to not waste cycles drawing things the user will never see.
 
-### tvOS User Storage
+### Heads Up: tvOS User Storage
 
-tvOS is unique in that it does NOT have local storage available. There is temporary storage but it can be wiped by the OS at any time, so standard filesystem code will NOT work (this unfortunately includes `Microsoft.Xna.Framework.Storage`). To support save data you will need to implement iCloud support, but on the bright side, this means iOS/tvOS can share that data. Xamarin's iCloud documentation can be found [here](https://docs.microsoft.com/en-us/xamarin/ios/data-cloud/introduction-to-icloud).
+tvOS is not yet supported, but if/when we add support, note that tvOS does NOT have local storage available. There is temporary storage but it can be wiped by the OS at any time, so standard filesystem code will NOT work (this unfortunately includes `Microsoft.Xna.Framework.Storage`). To support save data you will need to implement iCloud support, but on the bright side, this means iOS/tvOS can share that data. Xamarin's iCloud documentation can be found [here](https://docs.microsoft.com/en-us/xamarin/ios/data-cloud/introduction-to-icloud).
 
 ## Content Changes
 
@@ -133,7 +133,7 @@ All your game assets (e.g. your Content/ directory) must be placed inside the Re
 
 ### Texture Compression
 
-iOS and tvOS do NOT support DXT compression, so you will want to build uncompressed textures at compile time to avoid our fallback decompressor, which wastes lots of time and memory. We are open to considering other texture formats (namely, those supported by [Basis](https://github.com/BinomialLLC/basis_universal)) once we have active use cases to look at.
+iOS does NOT support DXT compression, so you will want to build uncompressed textures at compile time to avoid our fallback decompressor, which wastes lots of time and memory. We are open to considering other texture formats (namely, those supported by [Basis](https://github.com/BinomialLLC/basis_universal)) once we have active use cases to look at.
 
 # Simulator
 
