@@ -26,34 +26,7 @@ iOS is not like other platforms for various reasons. One difference is the build
 
 ## Building fnalibs
 
-### SDL
-
-[Clone the source code from the hg repository](https://hg.libsdl.org/SDL/).
-
-Inside the source directory, go to `Xcode-iOS/SDL` and open `SDL.xcodeproj`. Select the `libSDL-iOS` target. In the project's Build Settings > Preprocessor Macros, add: `IOS_DYLIB=1`.
-
-Choose your desired architecture (native or simulator), then build the archive!
-
-### MojoShader
-
-[Download the fna branch of MojoShader](https://github.com/FNA-XNA/MojoShader).
-
-Then download [this toolchain file](https://github.com/leetal/ios-cmake/blob/master/ios.toolchain.cmake) into the MojoShader directory.
-
-Run this CMake command to generate an Xcode project:
-```line-wrap
-cmake -GXcode -DCMAKE_TOOLCHAIN_FILE=ios.toolchain.cmake -DIOS_PLATFORM=OS64 -DPROFILE_D3D=OFF -DPROFILE_BYTECODE=OFF -DPROFILE_ARB1=OFF -DPROFILE_ARB1_NV=OFF -DPROFILE_METAL=OFF -DCOMPILER_SUPPORT=OFF -DFLIP_VIEWPORT=ON -DDEPTH_CLIPPING=ON -DXNA4_VERTEXTEXTURE=ON
-```
-Note that you can change the target architecture by changing the `IOS_PLATFORM` variable. Read the contents of ios.toolchain.cmake for more details.
-
-Finally, build the generated Xcode project!
-
-### SDL_image, FAudio, Theorafile
-Build the Xcode-iOS project for your desired platform and architecture, and grab the output archive!
-
-- [SDL_image](https://www.libsdl.org/projects/SDL_image/)
-- [FAudio](https://github.com/FNA-XNA/FAudio)
-- [Theorafile](https://github.com/FNA-XNA/Theorafile)
+The process of building all the fnalibs is normally very tedious, and everybody _loves_ how good Xcode is, so as an alternative to building each project by hand, we have a [build script](https://github.com/TheSpydog/fnalibs-ios-builder) that automatically pulls and builds all of the fnalibs at once. If you would like to see the process in detail, take a look at buildlibs.sh - the scripts are human-readable!
 
 ## Creating a Xamarin Project
 
