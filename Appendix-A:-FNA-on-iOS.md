@@ -68,7 +68,7 @@ All that should change is your `Main.cs`:
 	static string[] realArgs;
 
 	[ObjCRuntime.MonoPInvokeCallback(typeof(SDL2.SDL.SDL_main_func))]
-	static int FakeMain(int argc, IntPtr[] argv)
+	static int FakeMain(int argc, IntPtr argv)
 	{
 		RealMain(realArgs);
 		return 0;
