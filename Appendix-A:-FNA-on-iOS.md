@@ -43,7 +43,7 @@ Add a project reference to FNA.Core.csproj. You may need to run "Restore Project
 
 Add the native library files to the project. Make sure you don't add these as Native References, but rather as files in your project directory.
 
-In `Info.plist`, change Main Interface to `LaunchScreen`. This is also where you can specify your supported app orientations.
+In `Info.plist`, change Main Interface to `LaunchScreen` and set the Deployment Target to 11.0. This is also where you can specify your supported app orientations.
 
 In Project Options > iOS Build, copy-paste this into "Additional mtouch arguments":
 
