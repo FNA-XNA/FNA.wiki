@@ -61,6 +61,9 @@ All that should change is your `Main.cs`:
 	static void Main(string[] args)
 #if __IOS__
 	{
+		// Enable high DPI "Retina" support. Trust us, you'll want this.
+		Environment.SetEnvironmentVariable("FNA_GRAPHICS_ENABLE_HIGHDPI", "1");
+
 		realArgs = args;
 		SDL2.SDL.SDL_UIKitRunApp(0, IntPtr.Zero, FakeMain);
 	}
