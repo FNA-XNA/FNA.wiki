@@ -157,3 +157,5 @@ Note that you may need to change the path depending on the device and architectu
 # Troubleshooting
 
 * If Xamarin whines that it "Could not find any provisioning profiles for iOS", you need to create a dummy Xcode iOS project with the same name and organization identifier, which will create a provisioning profile. Then you shouldn't need to touch the Xcode project ever again.
+
+* If you're not getting any sound, flip the ringer switch on the side of the phone to be unmuted. When you set your phone to silent, it mutes all sound from games, unlike other app types (such as media players).
