@@ -99,6 +99,16 @@ if (!IsActive)
 
 This is necessary to support older devices (such as iPhone 5S and iPhone 6) and it's a good idea in general to not waste cycles drawing things the user will never see.
 
+
+### Retina Displays
+
+For your app to take full advantage of iPhone and iPad retina displays, you need to set your preferred backbuffer size to the full extent of the display. This should happen at the start of your game and in the `Window.OrientationChanged` event callback (if your app supports both portrait and landscape orientations).
+
+```
+graphics.PreferredBackBufferWidth = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Width;
+graphics.PreferredBackBufferHeight = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Height;
+```
+
 ### Heads Up: tvOS User Storage
 
 tvOS is not yet supported, but if/when we add support, note that tvOS does NOT have local storage available. There is temporary storage but it can be wiped by the OS at any time, so standard filesystem code will NOT work (this unfortunately includes `Microsoft.Xna.Framework.Storage`). To support save data you will need to implement iCloud support, but on the bright side, this means iOS/tvOS can share that data. Xamarin's iCloud documentation can be found [here](https://docs.microsoft.com/en-us/xamarin/ios/data-cloud/introduction-to-icloud).
