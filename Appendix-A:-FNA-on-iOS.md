@@ -53,6 +53,8 @@ In Project Options > iOS Build, copy-paste this into "Additional mtouch argument
 
 Note that you'll need to add `-l{your_library} -force_load ${ProjectDir}/lib{your_library}.a` for each additional native library you add to your project.
 
+Also in Project Options > iOS Build is a "Strip native debugging symbols" checkbox, be sure to this is NOT ticked for any configuration! Stripping those symbols mangles native library entry points and causes the game to crash immediately upon opening. If you're seeing a mysterious "Do you have fnalibs?" message, this might be the culprit.
+
 ## Code Changes
 
 All that should change is your `Main.cs`:
@@ -155,5 +157,3 @@ Note that you may need to change the path depending on the device and architectu
 # Troubleshooting
 
 * If Xamarin whines that it "Could not find any provisioning profiles for iOS", you need to create a dummy Xcode iOS project with the same name and organization identifier, which will create a provisioning profile. Then you shouldn't need to touch the Xcode project ever again.
-
-* When building in Release mode, make sure that Project Options > iOS Build > "Strip native debugging symbols" is **NOT ticked!** Stripping those symbols mangles native library entry points and causes the game to crash immediately upon opening. If you're seeing a mysterious "Do you have fnalibs?" message, this might be the culprit.
