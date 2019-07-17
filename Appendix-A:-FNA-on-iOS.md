@@ -113,7 +113,7 @@ graphics.PreferredBackBufferHeight = GraphicsAdapter.DefaultAdapter.CurrentDispl
 
 ### Heads Up: tvOS User Storage
 
-tvOS is not yet supported, but if/when we add support, note that tvOS does NOT have local storage available. There is temporary storage but it can be wiped by the OS at any time, so standard filesystem code will NOT work (this unfortunately includes `Microsoft.Xna.Framework.Storage`). To support save data you will need to implement iCloud support, but on the bright side, this means iOS/tvOS can share that data. Xamarin's iCloud documentation can be found [here](https://docs.microsoft.com/en-us/xamarin/ios/data-cloud/introduction-to-icloud).
+tvOS is not yet supported, but if/when we add support, note that tvOS does NOT have local storage available. There is temporary storage but it can be wiped by the OS at any time, so standard filesystem code will NOT work (this unfortunately includes `Microsoft.Xna.Framework.Storage`). To support save data you will need to implement CloudKit support, but on the bright side, this means iOS/tvOS can share that data. Xamarin's CloudKit documentation can be found [here](https://docs.microsoft.com/en-us/xamarin/ios/data-cloud/intro-to-cloudkit).
 
 ## Content Changes
 
