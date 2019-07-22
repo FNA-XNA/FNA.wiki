@@ -1,4 +1,4 @@
-As of FNA 19.08 (pending), FNA supports deploying to iOS. FNA does not have special branches or configurations for each platform; the public master branch of FNA and the configuration you're already used to is exactly what is used to ship for these targets. The platform code is contained entirely in SDL.
+As of FNA 19.09 (pending), FNA supports deploying to iOS. FNA does not have special branches or configurations for each platform; the public master branch of FNA and the configuration you're already used to is exactly what is used to ship for these targets. The platform code is contained entirely in SDL.
 
 FNA for iOS was developed and is maintained by [Caleb Cornett](https://github.com/TheSpydog).
 
