@@ -1,9 +1,9 @@
-As of FNA 19.09 (pending), FNA supports deploying to iOS. FNA does not have special branches or configurations for each platform; the public master branch of FNA and the configuration you're already used to is exactly what is used to ship for these targets. The platform code is contained entirely in SDL.
+As of FNA 19.08 (pending), FNA supports deploying to iOS. FNA does not have special branches or configurations for each platform; the public master branch of FNA and the configuration you're already used to is exactly what is used to ship for these targets. The platform code is contained entirely in SDL.
 
 FNA for iOS was developed and is maintained by [Caleb Cornett](https://github.com/TheSpydog).
 
 ***
-**NOTE: THIS SUPPORT IS NOT YET OFFICIAL!** Until we release this officially, you will need the latest [git version of FNA](https://github.com/FNA-XNA/FNA) and the work-in-progress SDL 2.0.10 update for [SDL2-CS](https://github.com/flibitijibibo/SDL2-CS/pull/157).
+**NOTE: THIS SUPPORT IS NOT YET OFFICIAL!** Until we release this officially, you will need the latest [git version of FNA](https://github.com/FNA-XNA/FNA).
 ***
 
 - [Getting Started](#getting-started)
@@ -113,7 +113,7 @@ graphics.PreferredBackBufferHeight = GraphicsAdapter.DefaultAdapter.CurrentDispl
 
 ### Heads Up: tvOS User Storage
 
-tvOS is not yet supported, but if/when we add support, note that tvOS does NOT have local storage available. There is temporary storage but it can be wiped by the OS at any time, so standard filesystem code will NOT work past a single instance of the program (this unfortunately includes `Microsoft.Xna.Framework.Storage`). To support save data you will need to implement CloudKit support, but on the bright side, this means iOS/tvOS can share that data. Xamarin's CloudKit documentation can be found [here](https://docs.microsoft.com/en-us/xamarin/ios/data-cloud/intro-to-cloudkit).
+Note that tvOS does NOT have local storage available. There is temporary storage but it can be wiped by the OS at any time, so standard filesystem code will NOT work past a single instance of the program (this unfortunately includes `Microsoft.Xna.Framework.Storage`). To support save data you will need to implement CloudKit support, but on the bright side, this means iOS/tvOS can share that data. Xamarin's CloudKit documentation can be found [here](https://docs.microsoft.com/en-us/xamarin/ios/data-cloud/intro-to-cloudkit).
 
 ## Content Changes
 
