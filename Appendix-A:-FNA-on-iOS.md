@@ -3,7 +3,7 @@ As of FNA 19.08 (pending), FNA supports deploying to iOS. FNA does not have spec
 FNA for iOS was developed and is maintained by [Caleb Cornett](https://github.com/TheSpydog).
 
 ***
-**NOTE: THIS SUPPORT IS NOT YET OFFICIAL!** Until we release this officially, you will need the [latest Git version of FNA](https://github.com/FNA-XNA/FNA).
+**NOTE: THIS SUPPORT IS NOT YET OFFICIAL!** Until we release this officially, you will need the [latest Git revision of FNA](https://github.com/FNA-XNA/FNA).
 ***
 
 - [Getting Started](#getting-started)
