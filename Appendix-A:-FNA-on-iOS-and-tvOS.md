@@ -117,7 +117,7 @@ graphics.PreferredBackBufferHeight = GraphicsAdapter.DefaultAdapter.CurrentDispl
 
 ### tvOS User Storage
 
-Note that tvOS does NOT have local storage available. There is temporary storage but it can be wiped by the OS at any time, so standard filesystem code will NOT work past a single instance of the program (this unfortunately includes `Microsoft.Xna.Framework.Storage`). To support save data you will need to implement some form of iCloud support, but on the bright side, this means iOS/tvOS can share that data. Our recommended solution for games with a total save data size of <1MB is to use [TinyKVS](https://github.com/TheSpydog/TinyKVS).
+Note that tvOS does NOT have local storage available. There is temporary storage but it can be wiped by the OS at any time, so standard filesystem code will NOT work past a single instance of the program (this unfortunately includes `Microsoft.Xna.Framework.Storage`). To support save data you will need to implement some form of iCloud support, but on the bright side, this means iOS/tvOS can share that data. Our recommended solution for games with a guaranteed total save data size of <1MB is to use [TinyKVS](https://github.com/TheSpydog/TinyKVS).
 
 ## Content Changes
 
