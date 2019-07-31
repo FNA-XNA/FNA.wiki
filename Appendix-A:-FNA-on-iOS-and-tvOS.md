@@ -26,7 +26,7 @@ The process of building all the fnalibs is normally very tedious, and everybody 
 
 ## Creating a Xamarin Project
 
-In Visual Studio, create a new Xamarin.iOS Single View App. Enter your app's name and information.
+In Visual Studio, create a new Xamarin.iOS (or tvOS) Single View App. Enter your app's name and information.
 
 Once the project has been created, remove the following items from the project:
 
@@ -43,13 +43,21 @@ In `Info.plist`, change Main Interface to `LaunchScreen` and set the Deployment 
 
 In Project Options > iOS Build, copy-paste this into "Additional mtouch arguments":
 
+**iOS:**
 ```line-wrap
 -cxx -gcc_flags "-L${ProjectDir} -lSDL2 -lmojoshader -lSDL2_image -lFAudio -ltheorafile -force_load ${ProjectDir}/libSDL2.a -force_load ${ProjectDir}/libmojoshader.a -force_load ${ProjectDir}/libSDL2_image.a -force_load ${ProjectDir}/libFAudio.a -force_load ${ProjectDir}/libtheorafile.a -framework AVFoundation -framework AudioToolbox -framework CoreGraphics -framework Metal -framework QuartzCore -framework OpenGLES -framework GameController -framework CoreMotion -framework CoreBluetooth -framework MobileCoreServices -framework ImageIO"
+```
+
+**tvOS:**
+```line-wrap
+-cxx -gcc_flags "-L${ProjectDir} -lSDL2 -lmojoshader -lSDL2_image -lFAudio -ltheorafile -force_load ${ProjectDir}/libSDL2.a -force_load ${ProjectDir}/libmojoshader.a -force_load ${ProjectDir}/libSDL2_image.a -force_load ${ProjectDir}/libFAudio.a -force_load ${ProjectDir}/libtheorafile.a -framework AVFoundation -framework AudioToolbox -framework CoreGraphics -framework Metal -framework QuartzCore -framework OpenGLES -framework GameController -framework CoreBluetooth -framework MobileCoreServices -framework ImageIO"
 ```
 
 Note that you'll need to add `-l{your_library} -force_load ${ProjectDir}/lib{your_library}.a` for each additional native library you add to your project.
 
 Also in Project Options > iOS Build is a "Strip native debugging symbols" checkbox, be sure to this is NOT ticked for any configuration! Stripping those symbols mangles native library entry points and causes the game to crash immediately upon opening. If you're seeing a mysterious "Do you have fnalibs?" message, this might be the culprit.
+
+For tvOS, one more step is required due to a [bug in Xamarin](https://github.com/xamarin/xamarin-macios/issues/6670). Make sure that Project Options > iOS Build > "Enable incremental builds" is NOT checked.
 
 ## Code Changes
 
@@ -57,7 +65,7 @@ All that should change is your `Main.cs`:
 
 ```
 	static void Main(string[] args)
-#if __IOS__
+#if __IOS__ || __TVOS__
 	{
 		// Enable high DPI "Retina" support. Trust us, you'll want this.
 		Environment.SetEnvironmentVariable("FNA_GRAPHICS_ENABLE_HIGHDPI", "1");
@@ -86,7 +94,7 @@ All that should change is your `Main.cs`:
 
 ### Background Safety
 
-To avoid potential crashes, freezes, or lag when your app returns from a background state, consider adding the following to your Game.Update method:
+To avoid potential crashes, freezes, or lag when your app returns from a background state, add the following to your Game.Update method:
 
 ```
 if (!IsActive)
@@ -95,7 +103,7 @@ if (!IsActive)
 }
 ```
 
-This is necessary to support older devices (such as iPhone 5S and iPhone 6) and it's a good idea in general to not waste cycles drawing things the user will never see.
+This is necessary to support certain devices (such as iPhone 5S, iPhone 6, and 4th gen Apple TV), and it's a good idea in general to not waste cycles drawing things the user will never see.
 
 
 ### Retina Displays
@@ -107,9 +115,9 @@ graphics.PreferredBackBufferWidth = GraphicsAdapter.DefaultAdapter.CurrentDispla
 graphics.PreferredBackBufferHeight = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Height;
 ```
 
-### Heads Up: tvOS User Storage
+### tvOS User Storage
 
-Note that tvOS does NOT have local storage available. There is temporary storage but it can be wiped by the OS at any time, so standard filesystem code will NOT work past a single instance of the program (this unfortunately includes `Microsoft.Xna.Framework.Storage`). To support save data you will need to implement CloudKit support, but on the bright side, this means iOS/tvOS can share that data. Xamarin's CloudKit documentation can be found [here](https://docs.microsoft.com/en-us/xamarin/ios/data-cloud/intro-to-cloudkit).
+Note that tvOS does NOT have local storage available. There is temporary storage but it can be wiped by the OS at any time, so standard filesystem code will NOT work past a single instance of the program (this unfortunately includes `Microsoft.Xna.Framework.Storage`). To support save data you will need to implement some form of iCloud support, but on the bright side, this means iOS/tvOS can share that data. Our recommended solution for games with a total save data size of <1MB is to use [TinyKVS](https://github.com/TheSpydog/TinyKVS).
 
 ## Content Changes
 
@@ -123,7 +131,7 @@ iOS/tvOS do NOT support DXT compression, so you will want to build uncompressed 
 
 If you want to run your app in the iOS simulator on your Mac, you'll need to do a couple extra things in addition to the above steps:
 
-1. Make sure you've included x86_64 builds of your native libraries. This is the only architecture that the simulator allows. (These are generated by the build scripts when run with "ios-sim" or "ios-fat".)
+1. Make sure you've included x86_64 builds of your native libraries. This is the only architecture that the simulator allows. (These are generated by the build scripts when run with "ios-sim" or "ios-fat" or their tvOS equivalents.)
 
 2. Copy-paste the following into the bottom of `FNA.dll.config`, just before `</configuration>`:
 
@@ -136,7 +144,7 @@ If you want to run your app in the iOS simulator on your Mac, you'll need to do 
 	<dllmap dll="libtheorafile" os="osx" target="__Internal"/>
 ```
 
-As the comment says, make darn sure to put this file back the way you found it when you're done. Otherwise, you might be in for a nasty surprise when you try to build for macOS or a physical iOS device.
+As the comment says, make darn sure to put this file back the way you found it when you're done. Otherwise, you might be in for a nasty surprise when you try to build for macOS.
 
 # Profiling
 
@@ -155,3 +163,7 @@ Note that you may need to change the path depending on the device and architectu
 * If Xamarin whines that it "Could not find any provisioning profiles for iOS", you need to create a dummy Xcode iOS project with the same name and organization identifier, which will create a provisioning profile. Then you shouldn't need to touch the Xcode project ever again.
 
 * If you're not getting any sound, flip the ringer switch on the side of the phone to be unmuted. When you set your phone to silent, it mutes all sound from games, unlike other app types (such as media players).
+
+* If a tvOS build fails because the linker complains about an "undefined symbol", that could mean one of two things...
+	1. You forgot to add a native library to the "Additional mtouch arguments", as described earlier.
+	2. There is an `extern` method somewhere in your code (or in the fnalibs) that refers to a function not defined for the tvOS platform. If it's a problem with one of the fnalibs, file an issue and we can take a look. If it's in your code, consider removing the extern declaration or wrapping it inside `#if !__TVOS__`.
