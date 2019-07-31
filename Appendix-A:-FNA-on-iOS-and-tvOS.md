@@ -1,10 +1,6 @@
-As of FNA 19.08 (pending), FNA supports deploying to iOS. FNA does not have special branches or configurations for each platform; the public master branch of FNA and the configuration you're already used to is exactly what is used to ship for these targets. The platform code is contained entirely in SDL.
+As of FNA 19.08, FNA supports deploying to iOS and tvOS. FNA does not have special branches or configurations for each platform; the public master branch of FNA and the configuration you're already used to is exactly what is used to ship for these targets. The platform code is contained entirely in SDL.
 
-FNA for iOS was developed and is maintained by [Caleb Cornett](https://github.com/TheSpydog).
-
-***
-**NOTE: THIS SUPPORT IS NOT YET OFFICIAL!** Until we release this officially, you will need the [latest Git revision of FNA](https://github.com/FNA-XNA/FNA).
-***
+FNA for iOS/tvOS was developed and is maintained by [Caleb Cornett](https://github.com/TheSpydog).
 
 - [Getting Started](#getting-started)
     - [Installing Xamarin.iOS](#installing-xamarinios)
@@ -121,7 +117,7 @@ All your game assets (e.g. your Content/ directory) must be placed inside the Re
 
 ### Texture Compression
 
-iOS does NOT support DXT compression, so you will want to build uncompressed textures at compile time to avoid our fallback decompressor, which wastes lots of time and memory. We are open to considering other texture formats (namely, those supported by [Basis](https://github.com/BinomialLLC/basis_universal)) once we have active use cases to look at.
+iOS/tvOS do NOT support DXT compression, so you will want to build uncompressed textures at compile time to avoid our fallback decompressor, which wastes lots of time and memory. We are open to considering other texture formats (namely, those supported by [Basis](https://github.com/BinomialLLC/basis_universal)) once we have active use cases to look at.
 
 # Simulator
 
