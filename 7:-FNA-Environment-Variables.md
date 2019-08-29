@@ -1,6 +1,7 @@
 FNA will check for certain environment variables to perform certain tasks in a non-default manner. For the most part these are meant to be used by both developers and customers, but there are also cases where we use environment variables as a means of working around a specific problem without requiring a build-time option/configuration.
 
 - [FNA_GRAPHICS_ENABLE_HIGHDPI](#fna_graphics_enable_highdpi)
+- [FNA_GRAPHICS_MOJOSHADER_PROFILE](#fna_graphics_mojoshader_profile)
 - [FNA_KEYBOARD_USE_SCANCODES](#fna_keyboard_use_scancodes)
 - [FNA_GAMEPAD_NUM_GAMEPADS](#fna_gamepad_num_gamepads)
 - [FNA_OPENGL_DISABLE_LATESWAPTEAR](#fna_opengl_disable_lateswaptear)
@@ -34,6 +35,11 @@ Lastly, when packaging for macOS, be sure this is in your app bundle's Info.plis
 	<key>NSHighResolutionCapable</key>
 	<string>True</string>
 ```
+
+### FNA_GRAPHICS_MOJOSHADER_PROFILE
+FNA uses [MojoShader](https://icculus.org/mojoshader/) to support XNA4 (D3D9) Effect shader binaries. One major benefit of MojoShader is that it supports multiple shader profiles, including GLSL, MSL, and SPIR-V. By default, each GLDevice picks the most appropriate shader profile by itself, but you can set this variable to forcibly use a specific profile.
+
+Unless you're a developer working on a new shader profile, this is probably useless to you.
 
 ### FNA_KEYBOARD_USE_SCANCODES
 XNA keys are based on keycodes, rather than scancodes.
