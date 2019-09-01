@@ -12,7 +12,7 @@ FNA will check for certain environment variables to perform certain tasks in a n
 - [FNA_OPENGL_FORCE_COMPATIBILITY_PROFILE](#fna_opengl_force_compatibility_profile)
 
 ### FNA_GRAPHICS_ENABLE_HIGHDPI
-While many modern displays are capable of much higher DPIs (such as "Retina" displays on macOS), XNA does not have any mechanism for supporting high-DPI rendering.
+While many modern displays are capable of much higher DPIs (such as "Retina" displays on macOS and iOS), XNA does not have any mechanism for supporting high-DPI rendering.
 
 Enabling this feature is as simple as setting this before creating your Game:
 
@@ -68,10 +68,10 @@ OpenGL contexts are very clunky and require the RGB/Depth/Stencil sizes at windo
 Note, however, that the OS may completely ignore your settings and pick whatever it wants for its window backbuffer format. (This is rare, but it's still a nonzero chance...)
 
 ### FNA_OPENGL_FORCE_ES3
-FNA currently has unofficial support for OpenGL ES 3.0. Currently it is only known to work with Google's ANGLE project (D3D11 only) and, to some extent, some Android hardware. In addition to those looking to add Direct3D support to their game, this may also be useful to those that would like to try to port to new ES platforms (WebAssembly, Android, iOS, etc.). Simply set this to "1" on startup and an ES context will be used instead of a desktop context.
+FNA has support for OpenGL ES 3.0. While it is officially used for iOS/tvOS, it is also known to work with Google's ANGLE project (D3D11 only) and, to some extent, some Android hardware. In addition to those looking to add Direct3D support to their game, this may also be useful to those that would like to try to port to new ES platforms (WebAssembly, Android, etc.). Simply set this to "1" on startup and an ES context will be used instead of a desktop context.
 
 ### FNA_OPENGL_FORCE_CORE_PROFILE
-FNA currently aims for OpenGL 2.1 with a handful of ARB extensions for features like multisampling, hardware instancing, and so on. However, we are also capable of targeting the OpenGL 3.2 Core Profile, with a small handful of mostly-harmless changes. [RenderDoc](https://renderdoc.org/) requires this to capture frames; set this variable to "1" in the capture GUI before launching to successfully capture frames.
+FNA currently aims for OpenGL 2.1 with a handful of ARB extensions for features like multisampling, hardware instancing, and so on. However, we are also capable of targeting the OpenGL 4.6 Core Profile, with a small handful of mostly-harmless changes. [RenderDoc](https://renderdoc.org/) requires this to capture frames; set this variable to "1" in the capture GUI before launching to successfully capture frames.
 
 While this does enable Core Profile features, note that we still do what your engine tells us to do. For example, even though client-side vertex/index data is forbidden, we still still attempt to render as such, and ARB_debug_output as well as the RenderDoc capturing system will throw errors (and possibly crash) because you are not using buffer objects.
 
