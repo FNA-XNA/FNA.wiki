@@ -4,6 +4,10 @@ As of FNA 19.11, if you can make a Linux version, you can make a Stadia version.
 
 FNA uses ANGLE's Vulkan renderer for graphics support on Stadia. This means that you will want your graphics data to be compliant with OpenGL ES 3.0 for the best result (for example, don't use ColorBgraEXT). It is also _strongly_ recommended that you avoid client-side arrays (DrawUser*Primitives) and transition to VertexBuffer/IndexBuffer, if you have not already done so.
 
+## Filesystem Portability (Again)
+
+As usual, be sure your loading/saving code is portable, [as described earlier](https://github.com/FNA-XNA/FNA/wiki/4:-FNA-and-Windows-API#filesystem-portability) in this documentation!
+
 ## Anything Else?
 
 Aside from Stadia being Linux with Vulkan, PulseAudio, and libc++, there's not much else that can be discussed here. If you are a licensed Stadia developer, please get in touch with the admins in the [FNA Discord server](https://discord.gg/2Gg8zju).
