@@ -10,4 +10,4 @@ As usual, be sure your loading/saving code is portable, [as described earlier](h
 
 ## Anything Else?
 
-Aside from Stadia being Linux with Vulkan, PulseAudio, and libc++, there's not much else that can be discussed here. If you are a licensed Stadia developer, please get in touch with the admins in the [FNA Discord server](https://discord.gg/2Gg8zju).
+Aside from Stadia being Linux with Vulkan, PulseAudio, glibc, and libc++, there's not much else that can be discussed here. If you are a licensed Stadia developer, please get in touch with the admins in the [FNA Discord server](https://discord.gg/2Gg8zju).
