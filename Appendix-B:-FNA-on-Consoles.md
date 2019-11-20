@@ -13,8 +13,8 @@ MojoShader uses CMake to generate project files. To generate the project:
 cmake -G "Visual Studio 15 2017 Win64" -DCMAKE_SYSTEM_NAME=WindowsStore -DCMAKE_SYSTEM_VERSION=10.0 -DBUILD_SHARED=ON -DPROFILE_D3D=OFF -DPROFILE_BYTECODE=OFF -DPROFILE_ARB1=OFF -DPROFILE_ARB1_NV=OFF -DPROFILE_METAL=OFF -DCOMPILER_SUPPORT=OFF -DFLIP_VIEWPORT=ON -DDEPTH_CLIPPING=ON -DXNA4_VERTEXTEXTURE=ON
 ```
 
-### Building ANGLE
-Build [this solution](https://github.com/FNA-XNA/angle/tree/fna/winrt/10/src), grab libEGL.dll and libGLESv2.dll, add them to your project. Note that ANGLE requires Python [installed and in your $PATH](https://docs.python.org/3/using/windows.html) to generate the whole source.
+### Download ANGLE
+ANGLE for UWP is automatically built by a GitHub Actions repo. You can find the builds [here](https://github.com/cybik/angle-bootstraps/actions?query=workflow%3A%22Matrixed+UWP+Build%22).
 
 ### Code Differences
 Your code should be able to stay the same except for the Main function. You do not need a XAML app wrapper or whatever it is Microsoft is currently trying to make everyone use:
