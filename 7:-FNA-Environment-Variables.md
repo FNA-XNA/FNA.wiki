@@ -2,10 +2,10 @@ FNA will check for certain environment variables to perform certain tasks in a n
 
 - [FNA_GRAPHICS_ENABLE_HIGHDPI](#fna_graphics_enable_highdpi)
 - [FNA_GRAPHICS_MOJOSHADER_PROFILE](#fna_graphics_mojoshader_profile)
+- [FNA_GRAPHICS_BACKBUFFER_SCALE_NEAREST](#fna_graphics_backbuffer_scale_nearest)
 - [FNA_KEYBOARD_USE_SCANCODES](#fna_keyboard_use_scancodes)
 - [FNA_GAMEPAD_NUM_GAMEPADS](#fna_gamepad_num_gamepads)
 - [FNA_OPENGL_DISABLE_LATESWAPTEAR](#fna_opengl_disable_lateswaptear)
-- [FNA_OPENGL_BACKBUFFER_SCALE_NEAREST](#fna_opengl_backbuffer_scale_nearest)
 - [FNA_OPENGL_WINDOW_DEPTHSTENCILFORMAT](#fna_opengl_window_depthstencilformat)
 - [FNA_OPENGL_FORCE_ES3](#fna_opengl_force_es3)
 - [FNA_OPENGL_FORCE_CORE_PROFILE](#fna_opengl_force_core_profile)
@@ -41,6 +41,9 @@ FNA uses [MojoShader](https://icculus.org/mojoshader/) to support XNA4 (D3D9) Ef
 
 Unless you're a developer working on a new shader profile, this is probably useless to you.
 
+### FNA_GRAPHICS_BACKBUFFER_SCALE_NEAREST
+When using the faux-backbuffer, we use a linear filter to blit to the window's backbuffer. However, some games may prefer to use a point/nearest-neighbor filter to scale in specific scenarios (such as pixel art games running in multiples of the desktop resolution). To use that filter instead, set this variable to "1" before running the game.
+
 ### FNA_KEYBOARD_USE_SCANCODES
 XNA keys are based on keycodes, rather than scancodes.
 
@@ -56,9 +59,6 @@ To use scancodes instead of keycodes, set this variable to "1" before starting t
 XNA4 supports four controllers, per XInput's limitations. However, SDL2 gives us the ability to support more controllers when available. You can set this environment variable on/before program startup to set a controller count without modifying FNA:
 
 `Environment.SetEnvironmentVariable("FNA_GAMEPAD_NUM_GAMEPADS", "8");`
-
-### FNA_OPENGL_BACKBUFFER_SCALE_NEAREST
-When using the faux-backbuffer, we use a linear filter to blit to the window's backbuffer. However, some games may prefer to use a point/nearest-neighbor filter to scale in specific scenarios (such as pixel art games running in multiples of the desktop resolution). To use that filter instead, set this variable to "1" before running the game.
 
 ### FNA_OPENGL_WINDOW_DEPTHSTENCILFORMAT
 OpenGL contexts are very clunky and require the RGB/Depth/Stencil sizes at window creation time rather than context creation time, and cannot be reset without destroying the window and GL context. By default we play it safe and create a window with a `Depth24Stencil8` backbuffer, but if you want to optimize on this you can set this environment variable to a `DepthFormat` enum value at program startup to override our settings. For example:
