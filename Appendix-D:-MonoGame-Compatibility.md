@@ -46,3 +46,25 @@ Note that FXC is usable with Wine, meaning shaders can be developed on Linux and
 Lennard Fonteijn has provided specialized code for MGCB that should allow for the use of MGCB with FNA, even for the formats listed above. You can find this code here:
 
 [OggSongProcessor and FxcEffectProcessor for FNA and MGCB](https://gist.github.com/LennardF1989/a5d7d54c89cb6cd0e6bc9551b6fa6a48)
+
+## Platform Compatibility
+
+As a reminder, while MonoGame targets each platform with a different project version, FNA supports all of its platforms with exactly one project with no special versions.
+
+| Platform           | FNA                 | MonoGame           |
+|:------------------:|:-------------------:|:------------------:|
+| Windows Direct3D   | :heavy_check_mark:[1] | :heavy_check_mark: |
+| Windows OpenGL     | :heavy_check_mark:  | :heavy_check_mark: |
+| Linux OpenGL       | :heavy_check_mark:  | :heavy_check_mark: |
+| macOS Metal        | In Progress         | :x:                |
+| macOS OpenGL       | :heavy_check_mark:  | :heavy_check_mark: |
+| iOS/tvOS Metal     | In Progress         | :x:                |
+| iOS/tvOS OpenGL    | :heavy_check_mark:  | :heavy_check_mark: |
+| Nintendo Switch    | :heavy_check_mark:  | :heavy_check_mark: |
+| Xbox One UWP       | :heavy_check_mark:  | :heavy_check_mark: |
+| Xbox One XDK       | :x:                 | :heavy_check_mark: |
+| PlayStation 4      | :x:                 | :heavy_check_mark: |
+| Android            | :x:                 | :heavy_check_mark: |
+| Google Stadia      | :heavy_check_mark:  | :x:                |
+
+1 - Direct3D 11 is available via [ANGLE](https://github.com/FNA-XNA/FNA/wiki/4:-FNA-and-Windows-API#direct3d-support).
