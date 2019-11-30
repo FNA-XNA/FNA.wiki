@@ -67,5 +67,5 @@ As a reminder, while MonoGame targets each platform with a different project ver
 | Android            | :x:[2]                | :heavy_check_mark: |
 | Google Stadia      | :heavy_check_mark:    | :x:                |
 
-1 - Direct3D 11 is available via [ANGLE](https://github.com/FNA-XNA/FNA/wiki/4:-FNA-and-Windows-API#direct3d-support).
-2 - Android FNA is unofficially supported via [FNADroid](https://github.com/0x0ade/FNADroid)
+1. Direct3D 11 is available via [ANGLE](https://github.com/FNA-XNA/FNA/wiki/4:-FNA-and-Windows-API#direct3d-support).
+2. Android FNA is unofficially supported via [FNADroid](https://github.com/0x0ade/FNADroid)
