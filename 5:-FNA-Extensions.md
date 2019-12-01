@@ -321,6 +321,8 @@ Be warned: When I say this skips all the validation, I mean it! This will crash 
 ### PointListEXT
 `PointListEXT` is an additional enum value for PrimitiveType that allows for point rendering.
 
+While FNA supports rendering point vertex data, note that the feature is very strict - we do not expose _any_ other aspect of point rendering that existed in XNA3 and older graphics APIs. Point sprites are always enabled, and you are expected to specify point size and manage min/max sizes either in your vertex data or vertex shader, whichever is more appropriate for your application.
+
 ### ColorBgraEXT
 `ColorBgraEXT` is an additional enum value for SurfaceFormat that allows the use of BGRA8 texture data, rather than SurfaceFormat.Color's RGBA8 format. This is likely only useful if you are preserving data packed by the XNA 3.1 content pipeline.
 
