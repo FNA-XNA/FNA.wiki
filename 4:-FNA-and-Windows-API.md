@@ -70,17 +70,13 @@ FNA uses OpenGL and OpenGL ES for the Graphics subsystem. While compatibility is
 
 http://opensource.spotify.com/cefbuilds/index.html
 
-To enable D3D11 rendering, add this to your Main function:
+To enable D3D11 rendering, you can either pass `/angle:1` as a launch option, or add this to an optional path in your Main function:
 
 ```
-// Maybe have a better args check than this, but you get it...
-if (args[0] == "-d3d11")
+if (Environment.OSVersion.Platform == PlatformID.Win32NT)
 {
-	if (Environment.OSVersion.Platform == PlatformID.Win32NT)
-	{
-		Environment.SetEnvironmentVariable("FNA_OPENGL_FORCE_ES3", "1");
-		Environment.SetEnvironmentVariable("SDL_OPENGL_ES_DRIVER", "1");
-	}
+	Environment.SetEnvironmentVariable("FNA_OPENGL_FORCE_ES3", "1");
+	Environment.SetEnvironmentVariable("SDL_OPENGL_ES_DRIVER", "1");
 }
 ```
 
