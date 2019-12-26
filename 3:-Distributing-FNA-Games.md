@@ -104,15 +104,7 @@ http://iconverticons.com/online/
 
 It is _strongly_ recommended that you use an image that is at least 512x512 in size. For certification, Apple actually requires a 4096x4096 image for your icon!
 
-Once you've compiled all of this together, you should have a working app bundle!
-
-To package your game, you should use Disk Utility, found in macOS. Place your app bundle and any other items you want to include with your game into a folder, then package it with Disk Utility. As of Yosemite, the process is as follows:
-
-`File -> New -> Disk Image From Folder...`
-
-The result should be a redistributable .dmg file containing your game!
-
-_**NOTE FOR HIGH SIERRA USERS:**_ If you package your game with High Sierra, the image will default to APFS rather than HFS+, which will break compatibility with ALL macOS versions before 10.13. The fix is to package your game using the terminal instead:
+Once you've compiled all of this together, you should have a working app bundle! Place your app bundle and any other items you want to include with your game into a folder, then package it with the terminal:
 
 ```
 hdiutil create -fs HFS+ -srcfolder MyGame MyGame-mmddyyyy.dmg
