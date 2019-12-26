@@ -21,26 +21,23 @@ You only need the latest revision; it is actually _not_ recommended to download 
 
 In the precompiled/ folder you will notice the following:
 
-* `Kick`, `monoconfig`, `monomachineconfig`, `kick.bin.osx`, `kick.bin.x86`, `kick.bin.x86_64`
-	* For macOS, you only care about `Kick`, `monoconfig`, `monomachineconfig`, and `kick.bin.osx`
+* `kick.bin.osx`, `kick.bin.x86_64`, `monoconfig`, `monomachineconfig`
+	* For macOS, you care about all of these except `kick.bin.x86_64`
 * Lots and lots of DLL files.
 	* If you don't know which ones you need, just use them all.
 
-What you're going to do is place the game itself into the same folder as these Kick/DLL files, and you're also going to put the `osx/` folder from the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA#2-download-native-libraries) into this folder. Any other native libraries you have will go in the `osx/` folder (for example, if you're using Steamworks.NET, you would put libCSteamworks.dylib and libsteam_api.dylib in that folder).
+What you're going to do is place the game itself into the same folder as these Kick/DLL files, and you're also going to put the `osx/` folder from the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA#2-download-native-libraries) into this folder. Any other native libraries you have will go in the `osx/` folder (for example, if you're using Steamworks.NET, you would put libsteam_api.dylib in that folder).
 
 These files you're looking at are a highly compacted Mono runtime that will be executing the C# assemblies, just as .NET would on Windows. The upside is, there are no system dependencies - the whole runtime is in this one folder, and all the native dependencies are in the lib folder. Convenient!
 
 However, note that not every single DLL in the C# standard library exists in this folder. Libs like System.Web.Services are not provided by default to save disk space, but if you need these you can just grab these from any Mono runtime and we'll recognize it. These libs are typically found in the lib/mono/4.x/ folder (the precompiled folder uses 4.5).
 
-`Kick` and `kick.bin.osx` are going to be renamed to the name of your main EXE file. For example:
+`kick.bin.osx` is going to be renamed to the name of your main EXE file. For example:
 
 ```
 flibitGame.exe
-flibitGame
 flibitGame.bin.osx
 ```
-
-Open up `Kick` (or whatever you've named it) with a text editor, and you'll notice numerous references to `kick.bin.osx`, for example. Just rename these to the new bin names, and the script should now execute the correct binary, and your game should now boot. Be sure the script still uses Unix line endings rather than Windows line endings when you're done! Use `dos2unix` if you need to fix it (it should be provided in the Git bash program).
 
 macOS has an additional gotcha with regard to how the game folder is laid out. You can't just ship this by itself; on the Mac, programs are organized into "app bundles", which is actually just a folder that macOS will execute. This is what your layout will probably look like:
 
@@ -49,7 +46,7 @@ flibitGame.app/
 	Contents/
 		Info.plist
 		MacOS/
-			flibitGame
+			flibitGame.exe
 			flibitGame.bin.osx
 			osx/
 			Content/
@@ -70,7 +67,7 @@ As for `Info.plist` and the `.icns` file, you'll need to make these as well. Her
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleExecutable</key>
-	<string>EscapeGoat2</string>
+	<string>EscapeGoat2.bin.osx</string>
 	<key>CFBundleIconFile</key>
 	<string>EscapeGoat2</string>
 	<key>CFBundleIdentifier</key>
@@ -131,28 +128,23 @@ You only need the latest revision; it is actually _not_ recommended to download 
 
 In the precompiled/ folder you will notice the following:
 
-* `Kick`, `monoconfig`, `monomachineconfig`, `kick.bin.osx`, `kick.bin.x86`, `kick.bin.x86_64`
-	* For Linux, you only care about `Kick`, `monoconfig`, `monomachineconfig`, `kick.bin.x86`, and `kick.bin.x86_64`
+* `kick.bin.x86_64`, `kick.bin.osx`, `monoconfig`, `monomachineconfig`
+	* For Linux, you care about all of these except `kick.bin.osx`
 * Lots and lots of DLL files.
 	* If you don't know which ones you need, just use them all.
 
-
-What you're going to do is place the game itself into the same folder as these Kick/DLL files, and you're also going to put the `lib/` and `lib64/` folders from the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA#2-download-native-libraries) into this folder. Any other native libaries you have will go into the `lib/` and `lib64/` folders (for example, if you're using Steamworks.NET, you would put libCSteamworks.so and libsteam_api.so in those folders, for each architecture).
+What you're going to do is place the game itself into the same folder as these Kick/DLL files, and you're also going to put the `lib64/` folder from the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA#2-download-native-libraries) into this folder. Any other native libaries you have will go into the `lib64/` folder (for example, if you're using Steamworks.NET, you would put libsteam_api.so in that folder).
 
 These files you're looking at are a highly compacted Mono runtime that will be executing the C# assemblies, just as .NET would on Windows. The upside is, there are no system dependencies - the whole runtime is in this one folder, and all the native dependencies are in the lib folder. Convenient!
 
 However, note that not every single DLL in the C# standard library exists in this folder. Libs like System.Web.Services are not provided by default to save disk space, but if you need these you can just grab these from any Mono runtime and we'll recognize it. These libs are typically found in the lib/mono/4.x/ folder (the precompiled folder uses 4.5).
 
-`Kick`, `kick.bin.x86` and `kick.bin.x86_64` are going to be renamed to the name of your main EXE file. For example:
+`kick.bin.x86_64` is going to be renamed to the name of your main EXE file. For example:
 
 ```
 flibitGame.exe
-flibitGame
-flibitGame.bin.x86
 flibitGame.bin.x86_64
 ```
-
-Open up `Kick` (or whatever you've named it) with a text editor, and you'll notice numerous references to `kick.bin.x86_64`, for example. Just rename these to the new bin names, and the script should now execute the correct binary, and your game should now boot. Be sure the script still uses Unix line endings rather than Windows line endings when you're done! Use `dos2unix` if you need to fix it (it should be provided in the Git bash program).
 
 To package your game for Linux, download this MojoSetup packaging environment:
 
