@@ -10,6 +10,7 @@ FNA will check for certain environment variables to perform certain tasks in a n
 - [FNA_OPENGL_FORCE_ES3](#fna_opengl_force_es3)
 - [FNA_OPENGL_FORCE_CORE_PROFILE](#fna_opengl_force_core_profile)
 - [FNA_OPENGL_FORCE_COMPATIBILITY_PROFILE](#fna_opengl_force_compatibility_profile)
+- [FNA_SDL2_FORCE_BASE_PATH](#fna_sdl2_force_base_path)
 
 ### FNA_GRAPHICS_ENABLE_HIGHDPI
 While many modern displays are capable of much higher DPIs (such as "Retina" displays on macOS and iOS), XNA does not have any mechanism for supporting high-DPI rendering.
@@ -93,3 +94,6 @@ This variable is accessible to users by passing `/glprofile:core` as a launch op
 Some devices (i.e. NVIDIA Tegra) will default to either an OpenGL ES context or a modern OpenGL context that is incompatible with certain legacy OpenGL features. However, sometimes those devices will support the context version that FNA tries to aim for, so this variable exists to let developers attempt a 2.1 Compatibility context for those situations. That said, if your device wants a context version that your data isn't compatible with, try fixing the data at some point!
 
 This variable is accessible to users by passing `/glprofile:compatibility` as a launch option.
+
+### FNA_SDL2_FORCE_BASE_PATH
+For the desktop, we use `AppDomain.CurrentDomain.BaseDirectory` as the root path, as this is more accurate on platforms where the "real" EXE path is the path of the CLR. However, there may be some scenarios even on desktop where SDL_GetBasePath() is more appropriate. If you want to override our defaults (for example, if you want to put your content in `Game.app/Contents/Resources/`), this variable can be set on startup.
