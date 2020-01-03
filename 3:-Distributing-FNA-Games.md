@@ -1,8 +1,8 @@
 At some point you will likely want to _ship_ your FNA game to customers, so here's a guide to shipping your game in a way that is hassle-free for players:
 
 - [Windows](#windows)
-- [macOS](#macos)
 - [GNU/Linux](#gnulinux)
+- [macOS](#macos)
 
 ### Windows
 Because you're no longer shipping with XNA, you no longer need to provide the XNA4 redist package. However, we strongly recommend shipping with the following redist packages:
@@ -11,104 +11,6 @@ Because you're no longer shipping with XNA, you no longer need to provide the XN
 * DirectX: This is needed for XInput support, if the client machine is on Windows 7 or older.
 
 The native libraries needed by FNA are in the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA#2-download-native-libraries) under the `x86/` folder. The `x64/` folder will only apply if you add [64-bit support](https://github.com/FNA-XNA/FNA/wiki/4:-FNA-and-Windows-API#64-bit-support) to your Windows version.
-
-### macOS
-Download the latest version of MonoKickstart:
-
-https://github.com/flibitijibibo/MonoKickstart
-
-You only need the latest revision; it is actually _not_ recommended to download using Git, as the repository is mostly binary blobs, so the download time will be much longer.
-
-In the precompiled/ folder you will notice the following:
-
-* `kick.bin.osx`, `kick.bin.x86_64`, `monoconfig`, `monomachineconfig`
-	* For macOS, you care about all of these except `kick.bin.x86_64`
-* Lots and lots of DLL files.
-	* If you don't know which ones you need, just use them all.
-
-What you're going to do is place the game itself into the same folder as these Kick/DLL files, and you're also going to put the `osx/` folder from the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA#2-download-native-libraries) into this folder. Any other native libraries you have will go in the `osx/` folder (for example, if you're using Steamworks.NET, you would put libsteam_api.dylib in that folder).
-
-These files you're looking at are a highly compacted Mono runtime that will be executing the C# assemblies, just as .NET would on Windows. The upside is, there are no system dependencies - the whole runtime is in this one folder, and all the native dependencies are in the lib folder. Convenient!
-
-However, note that not every single DLL in the C# standard library exists in this folder. Libs like System.Web.Services are not provided by default to save disk space, but if you need these you can just grab these from any Mono runtime and we'll recognize it. These libs are typically found in the lib/mono/4.x/ folder (the precompiled folder uses 4.5).
-
-`kick.bin.osx` is going to be renamed to the name of your main EXE file. For example:
-
-```
-flibitGame.exe
-flibitGame.bin.osx
-```
-
-macOS has an additional gotcha with regard to how the game folder is laid out. You can't just ship this by itself; on the Mac, programs are organized into "app bundles", which is actually just a folder that macOS will execute. This is what your layout will probably look like:
-
-```
-flibitGame.app/
-	Contents/
-		Info.plist
-		MacOS/
-			flibitGame.exe
-			flibitGame.bin.osx
-			osx/
-			Content/
-			etc.
-		Resources/
-			flibitGame.icns
-```
-
-So, as you can see, the `MacOS/` folder is basically just the game folder you've already made.
-
-As for `Info.plist` and the `.icns` file, you'll need to make these as well. Here's an example Info.plist file:
-
-```
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-	<key>CFBundleDevelopmentRegion</key>
-	<string>en</string>
-	<key>CFBundleExecutable</key>
-	<string>EscapeGoat2.bin.osx</string>
-	<key>CFBundleIconFile</key>
-	<string>EscapeGoat2</string>
-	<key>CFBundleIdentifier</key>
-	<string>com.magicaltimebean.Bastille2</string>
-	<key>CFBundleInfoDictionaryVersion</key>
-	<string>6.0</string>
-	<key>CFBundleName</key>
-	<string>Escape Goat 2</string>
-	<key>CFBundlePackageType</key>
-	<string>APPL</string>
-	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
-	<key>CFBundleSignature</key>
-	<string>GOAT</string>
-	<key>CFBundleVersion</key>
-	<string>1</string>
-	<key>LSApplicationCategoryType</key>
-	<string>public.app-category.games</string>
-	<key>LSMinimumSystemVersion</key>
-	<string>10.7</string>
-	<key>NSHumanReadableCopyright</key>
-	<string>Copyright © 2014 MagicalTimeBean. All rights reserved.</string>
-	<key>NSPrincipalClass</key>
-	<string>NSApplication</string>
-	<key>NSHighResolutionCapable</key>
-	<string>True</string>
-</dict>
-</plist>
-```
-
-An icns file can be generated with any image using this website:
-
-http://iconverticons.com/online/
-
-It is _strongly_ recommended that you use an image that is at least 512x512 in size. For certification, Apple actually requires a 4096x4096 image for your icon!
-
-Once you've compiled all of this together, you should have a working app bundle! Place your app bundle and any other items you want to include with your game into a folder, then package it with the terminal:
-
-```
-hdiutil create -fs HFS+ -srcfolder MyGame MyGame-mmddyyyy.dmg
-```
 
 ### GNU/Linux
 
@@ -138,6 +40,8 @@ flibitGame.exe
 flibitGame.bin.x86_64
 ```
 
+You can optionally name it just `flibitGame` with no extension, if you prefer that for whatever reason.
+
 To package your game for Linux, download this MojoSetup packaging environment:
 
 http://www.flibitijibibo.com/flibitMojoSetup.tar.bz2
@@ -147,3 +51,168 @@ Inside, you will find an `examplegame/` folder. My recommendation is to just rip
 MojoSetup packages are self-extracting zipfiles that provide a user interface to install the game to any location the user wants. It also provides an uninstall script, found in the game folder after installing. Users that don't want to install anything can simply `unzip` the package and get the game out of the `data/` folder.
 
 Note that when a user downloads a MojoSetup package via http, they'll likely need to add executable permissions to the file in order to run the installer. Running `chmod +x examplegame-installer` after downloading should resolve this.
+
+### macOS
+Download the latest version of MonoKickstart:
+
+https://github.com/flibitijibibo/MonoKickstart
+
+You only need the latest revision; it is actually _not_ recommended to download using Git, as the repository is mostly binary blobs, so the download time will be much longer.
+
+In the precompiled/ folder you will notice the following:
+
+* `kick.bin.osx`, `kick.bin.x86_64`, `monoconfig`, `monomachineconfig`
+	* For macOS, you care about all of these except `kick.bin.x86_64`
+* Lots and lots of DLL files.
+	* If you don't know which ones you need, just use them all.
+
+What follows is really convoluted and annoying, because that's the Apple Way:
+
+You'll start by making a series of seemingly-arbitrary folders that will look something like this:
+
+```
+flibitGame.app/
+	Contents/
+		MacOS/
+		Resources/
+```
+
+Next, you will put `kick.bin.osx` into the `MacOS/` folder and rename it to the name of your main EXE. For example, for `flibitGame.exe` you will name it `flibitGame`, no extension. Next to that you will put the `osx/` folder from the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA#2-download-native-libraries). Any other native libraries you have will go in the `osx/` folder (for example, if you're using Steamworks.NET, you would put libsteam_api.dylib in the `osx/` folder). Lastly, if you're shipping on Steam, you will put your `steam_appid.txt` file in this folder.
+
+So now your bundle should look like this:
+
+```
+flibitGame.app/
+	Contents/
+		MacOS/
+			flibitGame
+			osx/
+			steam_appid.txt
+		Resources/
+```
+
+Now, onto the `Resources/` folder. You will put `monoconfig`, `monomachineconfig`, and the DLL files into this folder.
+
+Those DLL files, config files, and `kick.bin.osx` are actually a highly compacted Mono runtime that will be executing the C# assemblies, just as .NET would on Windows. The upside is, there are no system dependencies - the whole runtime is in this one folder, and all the native dependencies are in the lib folder. Convenient!
+
+However, note that not every single DLL in the C# standard library exists in this folder. Libs like System.Web.Services are not provided by default to save disk space, but if you need these you can just grab these from any Mono runtime and we'll recognize it. These libs are typically found in the lib/mono/4.x/ folder (the precompiled folder uses 4.5).
+
+Finally, you will put _your whole game_ into the `Resources/` folder. After that, the bundle should look like this:
+
+```
+flibitGame.app/
+	Contents/
+		MacOS/
+			flibitGame
+			osx/
+			steam_appid.txt
+		Resources/
+			monoconfig
+			monomachineconfig
+			mscorlib.dll, System.dll, blah blah
+			flibitGame.exe
+			Content/
+			etc...
+```
+
+At this point, we're now ready for the Mac-specific data. No, seriously, we haven't even gotten to that part yet.
+
+First, you will need to put a `.icns` file in the `Resources/` folder. An icns file can be generated with any image using this website:
+
+http://iconverticons.com/online/
+
+It is _strongly_ recommended that you use an image that is at least 512x512 in size. For certification, Apple actually requires a 4096x4096 image for your icon!
+
+The very last file that will be made before your bundle is done is an `Info.plist` file, which will go in the `Contents/` folder. Here's an example Info.plist file:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleExecutable</key>
+	<string>EscapeGoat2</string>
+	<key>CFBundleIconFile</key>
+	<string>EscapeGoat2</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.magicaltimebean.Bastille2</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Escape Goat 2</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleSignature</key>
+	<string>GOAT</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.games</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>10.9</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright © 2014 MagicalTimeBean. All rights reserved.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSHighResolutionCapable</key>
+	<string>True</string>
+</dict>
+</plist>
+```
+
+With that, the final look of the bundle:
+
+```
+flibitGame.app/
+	Contents/
+		Info.plist
+		MacOS/
+			flibitGame
+			osx/
+			steam_appid.txt
+		Resources/
+			monoconfig
+			monomachineconfig
+			mscorlib.dll, System.dll, blah blah
+			flibitGame.exe
+			flibitGame.icns
+			Content/
+			etc...
+```
+
+Once you've compiled all of this together, you should have a working app bundle! FINALLY! Place your app bundle and any other items you want to include with your game into a folder, then package it with the terminal:
+
+```
+hdiutil create -fs HFS+ -srcfolder MyGame MyGame-mmddyyyy.dmg
+```
+
+One extra note: If for some reason you want to codesign your app (**this is optional**), you will want to have this in an `entitlements.plist` file when signing:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.automation.apple-events</key>
+	<true/>
+	<key>com.apple.security.cs.allow-dyld-environment-variables</key>
+	<true/>
+	<key>com.apple.security.cs.allow-jit</key>
+	<true/>
+	<key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+	<true/>
+	<key>com.apple.security.cs.disable-executable-page-protection</key>
+	<true/>
+	<key>com.apple.security.cs.disable-library-validation</key>
+	<true/>
+	<key>com.apple.security.device.usb</key>
+	<true/>
+</dict>
+</plist>
+```
