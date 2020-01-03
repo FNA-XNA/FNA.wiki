@@ -44,7 +44,7 @@ FNA uses [MojoShader](https://icculus.org/mojoshader/) to support XNA4 (D3D9) Ef
 
 Unless you're a developer working on a new shader profile, this is probably useless to you.
 
-This variable is accessible to users by passing `/mojoshaderprofile:1` as a launch option.
+This variable is accessible to users by passing `/mojoshaderprofile:%s` as a launch option, where `%s` can be `glsl120`, `glspirv`, or `metal`, depending on the GLDevice in use.
 
 ### FNA_GRAPHICS_BACKBUFFER_SCALE_NEAREST
 When using the faux-backbuffer, we use a linear filter to blit to the window's backbuffer. However, some games may prefer to use a point/nearest-neighbor filter to scale in specific scenarios (such as pixel art games running in multiples of the desktop resolution). To use that filter instead, set this variable to "1" before running the game.
