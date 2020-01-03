@@ -1,8 +1,20 @@
 At some point you will likely want to _ship_ your FNA game to customers, so here's a guide to shipping your game in a way that is hassle-free for players:
 
+- [Overall System Requirements](#overallsystemrequirements)
 - [Windows](#windows)
 - [GNU/Linux](#gnulinux)
 - [macOS](#macos)
+
+### Overall System Requirements
+While we can't automatically determine CPU/RAM/Storage requirements (that's up to you!), we can provide a reasonably accurate requirement list for the following specs:
+
+```
+OS (Windows): Windows 7 and newer
+OS (Linux): glibc 2.17+, 64-bit only
+OS (macOS): 10.9 Mavericks or newer
+Graphics: OpenGL 3.0+ support (2.1 with ARB extensions acceptable)
+Other: SDL_GameController devices fully supported
+```
 
 ### Windows
 Because you're no longer shipping with XNA, you no longer need to provide the XNA4 redist package. However, we strongly recommend shipping with the following redist packages:
