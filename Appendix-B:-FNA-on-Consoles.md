@@ -14,7 +14,7 @@ cmake -G "Visual Studio 15 2017 Win64" -DCMAKE_SYSTEM_NAME=WindowsStore -DCMAKE_
 ```
 
 ### Download ANGLE
-ANGLE for UWP is automatically built by a GitHub Actions repo. You can find the builds [here](https://github.com/cybik/angle-bootstraps/actions?query=workflow%3A%22Matrixed+UWP+Build%22).
+ANGLE for UWP is automatically built by a GitHub Actions repo. You can find the builds in this [commit log](https://github.com/cybik/angle-bootstraps/commits/master), click the check mark to go to the UWP builds.
 
 ### Code Differences
 Your code should be able to stay the same except for the Main function. You do not need a XAML app wrapper or whatever it is Microsoft is currently trying to make everyone use:
