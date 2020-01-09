@@ -2,7 +2,7 @@ As of FNA 19.12, if you can make a Linux version, you can make a Stadia version.
 
 ## Graphics Support
 
-FNA uses ANGLE's Vulkan renderer for graphics support on Stadia. This means that you will want your graphics data to be compliant with OpenGL ES 3.0 for the best result (for example, don't use ColorBgraEXT). It is also _strongly_ recommended that you avoid client-side arrays (DrawUser*Primitives) and transition to DynamicVertexBuffer/DynamicIndexBuffer with Discard/NoOverwrite behavior, if you have not already done so.
+FNA uses ANGLE's Vulkan renderer for graphics support on Stadia. This means that you will want your graphics data to be compliant with OpenGL ES 3.0 for the best result (for example, don't use ColorBgraEXT).
 
 ## Filesystem Portability (Again)
 
