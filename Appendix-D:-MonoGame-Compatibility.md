@@ -54,7 +54,7 @@ As a reminder, while MonoGame targets each platform with a different project ver
 | Platform           | FNA                 | MonoGame           |
 |:------------------:|:-------------------:|:------------------:|
 | Windows Direct3D   | :heavy_check_mark:[1] | :heavy_check_mark: |
-| Windows Vulkan     | :heavy_check_mark:[2] | :heavy_check_mark: |
+| Windows Vulkan     | :heavy_check_mark:[2] | :x:                |
 | Windows OpenGL     | :heavy_check_mark:    | :heavy_check_mark: |
 | Linux Vulkan       | :heavy_check_mark:[2] | :x:                |
 | Linux OpenGL       | :heavy_check_mark:    | :heavy_check_mark: |
