@@ -54,12 +54,13 @@ As a reminder, while MonoGame targets each platform with a different project ver
 | Platform           | FNA                 | MonoGame           |
 |:------------------:|:-------------------:|:------------------:|
 | Windows Direct3D   | :heavy_check_mark:[1] | :heavy_check_mark: |
+| Windows Vulkan     | :heavy_check_mark:[2] | :heavy_check_mark: |
 | Windows OpenGL     | :heavy_check_mark:    | :heavy_check_mark: |
 | Linux Vulkan       | :heavy_check_mark:[2] | :x:                |
 | Linux OpenGL       | :heavy_check_mark:    | :heavy_check_mark: |
-| macOS Metal        | In Progress           | :x:                |
+| macOS Metal        | :heavy_check_mark:    | :x:                |
 | macOS OpenGL       | :heavy_check_mark:    | :heavy_check_mark: |
-| iOS/tvOS Metal     | In Progress           | :x:                |
+| iOS/tvOS Metal     | :heavy_check_mark:    | :x:                |
 | iOS/tvOS OpenGL    | :heavy_check_mark:    | :heavy_check_mark: |
 | Nintendo Switch    | :heavy_check_mark:    | :heavy_check_mark: |
 | Xbox One UWP       | :heavy_check_mark:    | :heavy_check_mark: |
