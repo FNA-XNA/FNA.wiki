@@ -41,9 +41,7 @@ Sometimes, FNA will update one of its submodules. When this occurs, simply run `
 
 ### 4. New Projects
 
-If you are creating _new_ content instead of porting existing content, have a look at Andrew Russell's [FNA Template](https://github.com/AndrewRussellNet/FNA-Template). This template is a quick way to have a basic project running from scratch.
-
-If you don’t want a template and would like to avoid installing anything else, there is a video tutorial series [here](https://youtube.com/watch?v=WQOebBVIB0I&index=2&list=PL3wErD7ZIp_DtsTKoouVCxu81UQkI9VZL).
+If you're interested in building brand new games with FNA, we are developing a new [tutorial series](https://gist.github.com/flibitijibibo/1ce4b7899b3cf1805a420330f0d2faf3) that may be useful. It's still in progress, so if you find yourself getting stuck, let us know in the Discord!
 
 ### 5. Join the FNA Discord
 Aside from the commit log, a good place to keep an eye on major FNA changes is to join the [Discord server](https://discord.gg/2Gg8zju). This is where announcements and development discussion occur; in particular, there are channels allocated for general development, XNA preservation research, private console development, and experimental platform development.
