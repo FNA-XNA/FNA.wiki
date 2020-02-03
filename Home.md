@@ -17,3 +17,5 @@ This wiki is designed to be a step-by-step guide to getting your XNA game runnin
 - The final page is a rough guide on how you can contribute to FNA's development.
 
 It is strongly suggested that you read the documentation in the order provided, and that you read the documentation _in full_, as every page is meant to be useful to any developer working with FNA. You might be surprised by what you can really do with this library!
+
+**NEW:** If you're interested in building brand new games with FNA, we are developing a new [tutorial series](https://gist.github.com/flibitijibibo/1ce4b7899b3cf1805a420330f0d2faf3) that may be useful. It's still in progress, so if you find yourself getting stuck, let us know in the Discord!
