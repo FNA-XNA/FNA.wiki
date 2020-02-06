@@ -102,8 +102,13 @@ This is actually kind of wrong; even in fullscreen mode it is possible for the o
 public MyGame() : base()
 {
     graphics = new GraphicsDeviceManager(this);
-    graphics.DeviceCreated += OnDeviceReset;
+    graphics.DeviceCreated += OnDeviceCreated;
     graphics.DeviceReset += OnDeviceReset;
+}
+
+private void OnDeviceCreated(object sender, EventArgs e)
+{
+    // A bunch of engine size stuff before Initialize()
 }
 
 private void OnDeviceReset(object sender, EventArgs e)
