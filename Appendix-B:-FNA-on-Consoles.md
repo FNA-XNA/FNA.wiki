@@ -102,6 +102,7 @@ This is actually kind of wrong; even in fullscreen mode it is possible for the o
 public MyGame() : base()
 {
     graphics = new GraphicsDeviceManager(this);
+    graphics.DeviceCreated += OnDeviceReset;
     graphics.DeviceReset += OnDeviceReset;
 }
 
