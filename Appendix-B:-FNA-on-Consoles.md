@@ -26,12 +26,12 @@ Your code should be able to stay the same except for the Main function. You do n
     {
         realArgs = args;
         SDL2.SDL.SDL_SetHint("SDL_WINRT_HANDLE_BACK_BUTTON", "1");
-        SDL2.SDL.SDL_WinRT_mainFunction mainFunction = FakeMain;
+        SDL2.SDL.SDL_main_func mainFunction = FakeMain;
         SDL2.SDL.SDL_WinRTRunApp(mainFunction, IntPtr.Zero);
     }
 
     static string[] realArgs;
-    static int FakeMain(int argc, IntPtr[] argv)
+    static int FakeMain(int argc, IntPtr argv)
     {
         RealMain(realArgs);
         return 0;
