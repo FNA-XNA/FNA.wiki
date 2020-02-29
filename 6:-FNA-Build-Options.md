@@ -1,4 +1,15 @@
-FNA's implementation of certain features may be configurable at build time - that is, parts of the implementation may be optional depending on how your game works. Additionally, there are ways in which functionality can be changed, potentially to the benefit of your game. These options are noted at the top of each file in the source tree, and the list of current options is as follows:
+FNA's implementation of certain features may be configurable at build time - that is, parts of the implementation may be optional depending on how your game works. Additionally, there are ways in which functionality can be changed, potentially to the benefit of your game. To enable these options, create a file next to your .sln file called `FNA.Settings.props`, which will look something like this:
+
+```
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+        <PropertyGroup>
+                <DefineConstants>DISABLE_THREADING;$(DefineConstants)</DefineConstants>
+        </PropertyGroup>
+</Project>
+```
+
+The supported build options are listed below!
 
 - [THREADED_GL](#threaded_gl)
 - [DISABLE_THREADING](#disable_threading)
