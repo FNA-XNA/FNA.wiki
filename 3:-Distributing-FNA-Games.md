@@ -54,7 +54,7 @@ flibitGame.bin.x86_64
 
 You can optionally name it just `flibitGame` with no extension, if you prefer that for whatever reason.
 
-To package your game for Linux, download this MojoSetup packaging environment:
+To package your non-Steam version for Linux, download this MojoSetup packaging environment:
 
 http://www.flibitijibibo.com/flibitMojoSetup.tar.bz2
 
@@ -196,7 +196,7 @@ flibitGame.app/
 			etc...
 ```
 
-Once you've compiled all of this together, you should have a working app bundle! FINALLY! Place your app bundle and any other items you want to include with your game into a folder, then package it with the terminal:
+Once you've compiled all of this together, you should have a working app bundle! FINALLY! Place your app bundle and any other items you want to include with your game into a folder, then package your non-Steam versions with the terminal:
 
 ```
 hdiutil create -fs HFS+ -srcfolder MyGame MyGame-mmddyyyy.dmg
