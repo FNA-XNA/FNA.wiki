@@ -4,6 +4,7 @@ To use FNA3D, you will probably want to make a fresh clone of everything, for si
 
 ```
 git clone --recursive git://github.com/FNA-XNA/FNA.git -b fna3d
+cd FNA/lib/
 git clone --recursive git://github.com/FNA-XNA/FNA3D.git
 ```
 
