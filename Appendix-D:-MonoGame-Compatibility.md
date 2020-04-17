@@ -69,6 +69,6 @@ As a reminder, while MonoGame targets each platform with a different project ver
 | Android            | :x:[3]                | :heavy_check_mark: |
 | Google Stadia      | :heavy_check_mark:[2] | :heavy_check_mark: |
 
-1. Direct3D 11 is available via [ANGLE](https://github.com/FNA-XNA/FNA/wiki/4:-FNA-and-Windows-API#direct3d-support).
-2. Vulkan is available via [ANGLE](https://github.com/cybik/angle-bootstraps). A VulkanDevice for Windows, Linux, Switch, Stadia, and MoltenVK (macOS/iOS/tvOS) is [under investigation](https://github.com/FNA-XNA/FNA/issues/11).
+1. Direct3D 11 is available via [ANGLE](https://github.com/FNA-XNA/FNA/wiki/4:-FNA-and-Windows-API#direct3d-support). A D3D11 driver for Windows and Xbox is [under investigation](https://github.com/FNA-XNA/FNA3D/issues/18).
+2. Vulkan is available via [ANGLE](https://github.com/cybik/angle-bootstraps). A VulkanDevice for Windows, Linux, Switch, Stadia, and MoltenVK (macOS/iOS/tvOS) is [under investigation](https://github.com/FNA-XNA/FNA3D/issues/17).
 3. Android FNA is unofficially supported via [FNADroid](https://github.com/0x0ade/FNADroid)
