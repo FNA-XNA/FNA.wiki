@@ -53,22 +53,21 @@ As a reminder, while MonoGame targets each platform with a different project ver
 
 | Platform           | FNA                 | MonoGame           |
 |:------------------:|:-------------------:|:------------------:|
-| Windows Direct3D   | :heavy_check_mark:[1] | :heavy_check_mark: |
-| Windows Vulkan     | :heavy_check_mark:[2] | :x:                |
+| Windows Direct3D   | :heavy_check_mark:    | :heavy_check_mark: |
+| Windows Vulkan     | :heavy_check_mark:[1] | :x:                |
 | Windows OpenGL     | :heavy_check_mark:    | :heavy_check_mark: |
-| Linux Vulkan       | :heavy_check_mark:[2] | :x:                |
+| Linux Vulkan       | :heavy_check_mark:[1] | :x:                |
 | Linux OpenGL       | :heavy_check_mark:    | :heavy_check_mark: |
 | macOS Metal        | :heavy_check_mark:    | :x:                |
 | macOS OpenGL       | :heavy_check_mark:    | :heavy_check_mark: |
 | iOS/tvOS Metal     | :heavy_check_mark:    | :x:                |
 | iOS/tvOS OpenGL    | :heavy_check_mark:    | :heavy_check_mark: |
 | Nintendo Switch    | :heavy_check_mark:    | :heavy_check_mark: |
-| Xbox One UWP       | :heavy_check_mark:[1] | :heavy_check_mark: |
+| Xbox One UWP       | :heavy_check_mark:    | :heavy_check_mark: |
 | Xbox One XDK       | :x:                   | :heavy_check_mark: |
 | PlayStation 4      | :x:                   | :heavy_check_mark: |
-| Android            | :x:[3]                | :heavy_check_mark: |
-| Google Stadia      | :heavy_check_mark:[2] | :heavy_check_mark: |
+| Android            | :x:[2]                | :heavy_check_mark: |
+| Google Stadia      | :heavy_check_mark:[1] | :heavy_check_mark: |
 
-1. Direct3D 11 is available via [ANGLE](https://github.com/FNA-XNA/FNA/wiki/4:-FNA-and-Windows-API#direct3d-support). A D3D11 driver for Windows and Xbox is [under investigation](https://github.com/FNA-XNA/FNA3D/issues/18).
-2. Vulkan is available via [ANGLE](https://github.com/cybik/angle-bootstraps). A VulkanDevice for Windows, Linux, Switch, Stadia, and MoltenVK (macOS/iOS/tvOS) is [under investigation](https://github.com/FNA-XNA/FNA3D/issues/17).
-3. Android FNA is unofficially supported via [FNADroid](https://github.com/0x0ade/FNADroid)
+1. Vulkan is available via [ANGLE](https://github.com/cybik/angle-bootstraps). A VulkanDevice for Windows, Linux, Switch, Stadia, and MoltenVK (macOS/iOS/tvOS) is [under investigation](https://github.com/FNA-XNA/FNA3D/issues/17).
+2. Android FNA is unofficially supported via [FNADroid](https://github.com/0x0ade/FNADroid)
