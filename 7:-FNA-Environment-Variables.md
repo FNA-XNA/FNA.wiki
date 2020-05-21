@@ -68,6 +68,10 @@ This variable is accessible to users by passing `/usescancodes:1` as a launch op
 XNA4 supports four controllers, per XInput's limitations. However, SDL2 gives us the ability to support more controllers when available. You can set this environment variable on/before program startup to set a controller count without modifying FNA:
 
 `Environment.SetEnvironmentVariable("FNA_GAMEPAD_NUM_GAMEPADS", "8");`
+### FNA_OPENGL_DISABLE_LATESWAPTEAR
+By default FNA attempts to use [EXT_swap_control_tear](https://www.khronos.org/registry/OpenGL/extensions/EXT/GLX_EXT_swap_control_tear.txt) VSync to improve performance when games temporarily perform below the display's refresh rate. Some may prefer traditional VSync, however, and some games may actually require it (FMV games, for example). Additionally, some graphics drivers (read: AMD Windows) will lie about supporting EXT_swap_control_tear and crash on startup as a result.
+
+To fall back to traditional VSync, set this variable to "1" on startup or before calling ApplyChanges.
 
 ### FNA_OPENGL_WINDOW_DEPTHSTENCILFORMAT
 OpenGL contexts are very clunky and require the RGB/Depth/Stencil sizes at window creation time rather than context creation time, and cannot be reset without destroying the window and GL context. By default we play it safe and create a window with a `Depth24Stencil8` backbuffer, but if you want to optimize on this you can set this environment variable to a `DepthFormat` enum value at program startup to override our settings. For example:
