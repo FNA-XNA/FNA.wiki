@@ -14,6 +14,8 @@ Note that shader support and image I/O are built into FNA3D, so you will no long
 
 Bugs should be reported in #help at the FNA Discord.
 
+Changes to the wiki are stored [here](https://gist.github.com/flibitijibibo/7f7a567864b2b10db72d7809b90e3e29).
+
 ### Changelog
 
 New Features:
