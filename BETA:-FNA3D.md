@@ -20,7 +20,7 @@ New Features:
 - IGLDevice has been replaced with [FNA3D](https://github.com/FNA-XNA/FNA3D), the new graphics library for FNA!
     - Direct3D 11 rendering is now supported
     - Metal is now the default for Apple platforms
-    - ModernGL and ThreadedGL have been removed entirely
+    - ModernGL and ThreadedGL have been removed
     - MojoShader is now statically linked directly into FNA3D
     - SDL2_image has been replaced with FNA3D_Image, which is built into FNA3D
 
