@@ -13,3 +13,32 @@ While we encourage building FNA3D from source for debugging purposes, you can al
 Note that shader support and image I/O are built into FNA3D, so you will no longer need MojoShader.dll or SDL2_image.dll! We're adding a new library but removing two others in the process!
 
 Bugs should be reported in #help at the FNA Discord.
+
+### Changelog
+
+New Features:
+- IGLDevice has been replaced with [FNA3D](https://github.com/FNA-XNA/FNA3D), the new graphics library for FNA!
+    - Direct3D 11 rendering is now supported
+    - Metal is now the default for Apple platforms
+    - ModernGL and ThreadedGL have been removed entirely
+    - SDL2_image has been replaced with FNA3D_Image, which is built into FNA3D
+
+Modified Features:
+- The following environment variables have been renamed:
+    - FNA_GRAPHICS_FORCE_GLDEVICE
+    - FNA_GRAPHICS_MOJOSHADER_PROFILE
+    - FNA_GRAPHICS_BACKBUFFER_SCALE_NEAREST
+    - FNA_OPENGL_DISABLE_LATESWAPTEAR
+    - FNA_OPENGL_WINDOW_DEPTHSTENCILFORMAT
+    - FNA_OPENGL_FORCE_ES3
+    - FNA_OPENGL_FORCE_CORE_PROFILE
+    - FNA_OPENGL_FORCE_COMPATIBILITY_PROFILE
+- The above variables are now under the FNA3D namespace:
+    - FNA3D_FORCE_DRIVER
+    - FNA3D_MOJOSHADER_PROFILE
+    - FNA3D_BACKBUFFER_SCALE_NEAREST
+    - FNA3D_OPENGL_DISABLE_LATESWAPTEAR
+    - FNA3D_OPENGL_WINDOW_DEPTHSTENCILFORMAT
+    - FNA3D_OPENGL_FORCE_ES3
+    - FNA3D_OPENGL_FORCE_CORE_PROFILE
+    - FNA3D_OPENGL_FORCE_COMPATIBILITY_PROFILE
