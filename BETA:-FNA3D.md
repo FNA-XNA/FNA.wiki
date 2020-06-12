@@ -46,3 +46,6 @@ Modified Features:
     - `FNA3D_OPENGL_FORCE_ES3`
     - `FNA3D_OPENGL_FORCE_CORE_PROFILE`
     - `FNA3D_OPENGL_FORCE_COMPATIBILITY_PROFILE`
+
+Removed Features:
+- Removed `WIIU_GAMEPAD` build option
