@@ -68,6 +68,7 @@ This variable is accessible to users by passing `/usescancodes:1` as a launch op
 XNA4 supports four controllers, per XInput's limitations. However, SDL2 gives us the ability to support more controllers when available. You can set this environment variable on/before program startup to set a controller count without modifying FNA:
 
 `Environment.SetEnvironmentVariable("FNA_GAMEPAD_NUM_GAMEPADS", "8");`
+
 ### FNA_OPENGL_DISABLE_LATESWAPTEAR
 By default FNA attempts to use [EXT_swap_control_tear](https://www.khronos.org/registry/OpenGL/extensions/EXT/GLX_EXT_swap_control_tear.txt) VSync to improve performance when games temporarily perform below the display's refresh rate. Some may prefer traditional VSync, however, and some games may actually require it (FMV games, for example). Additionally, some graphics drivers (read: AMD Windows) will lie about supporting EXT_swap_control_tear and crash on startup as a result.
 
@@ -100,4 +101,4 @@ Some devices (i.e. NVIDIA Tegra) will default to either an OpenGL ES context or 
 This variable is accessible to users by passing `/glprofile:compatibility` as a launch option.
 
 ### FNA_SDL2_FORCE_BASE_PATH
-For the desktop, we use `AppDomain.CurrentDomain.BaseDirectory` as the root path, as this is more accurate on platforms where the "real" EXE path is the path of the CLR. However, there may be some scenarios even on desktop where SDL_GetBasePath() is more appropriate. If you want to override our defaults (for example, if you want to put your content in `Game.app/Contents/Resources/`), this variable can be set on startup.
+For the desktop, we use `AppDomain.CurrentDomain.BaseDirectory` as the root path, as this is more accurate on platforms where the "real" EXE path is the path of the CLR. However, there may be some scenarios even on desktop where SDL_GetBasePath() is more appropriate. If you want to override our defaults, this variable can be set on startup.
