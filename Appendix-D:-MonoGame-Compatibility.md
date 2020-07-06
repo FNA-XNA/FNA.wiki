@@ -69,5 +69,5 @@ As a reminder, while MonoGame targets each platform with a different project ver
 | Android            | :x:[2]                | :heavy_check_mark: |
 | Google Stadia      | :heavy_check_mark:[1] | :heavy_check_mark: |
 
-1. Vulkan is available via [ANGLE](https://github.com/cybik/angle-bootstraps). A VulkanDevice for Windows, Linux, Switch, Stadia, and MoltenVK (macOS/iOS/tvOS) is [under investigation](https://github.com/FNA-XNA/FNA3D/issues/17).
+1. Vulkan is available via [ANGLE](https://github.com/cybik/angle-bootstraps). Native Vulkan support for Windows, Linux, Switch, Stadia, and MoltenVK (macOS/iOS/tvOS) is [now in Alpha](https://github.com/FNA-XNA/FNA3D/issues/17).
 2. Android FNA is unofficially supported via [FNADroid](https://github.com/0x0ade/FNADroid)
