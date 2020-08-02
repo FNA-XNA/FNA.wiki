@@ -29,6 +29,7 @@ New Features:
     - SDL2_image has been replaced with FNA3D_Image, which is built into FNA3D
 
 Modified Features:
+- SetStringMarkerEXT is now always present, you no longer need to wrap it in a try block
 - The following environment variables have been renamed:
     - `FNA_GRAPHICS_FORCE_GLDEVICE`
     - `FNA_GRAPHICS_MOJOSHADER_PROFILE`
