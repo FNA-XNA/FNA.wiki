@@ -4,8 +4,6 @@ To use FNA3D, you will probably want to make a fresh clone of everything, for si
 
 ```
 git clone --recursive git://github.com/FNA-XNA/FNA.git -b fna3d
-cd FNA/lib/
-git clone --recursive git://github.com/FNA-XNA/FNA3D.git
 ```
 
 While we encourage building FNA3D from source for debugging purposes, you can also download prebuilds [here](http://fna.flibitijibibo.com/archive/fna3d_beta.tar.bz2). Updated iOS/tvOS build scripts can be found [here](https://github.com/TheSpydog/fnalibs-ios-builder/tree/fna3d). NDA project files can be found at their respective repos.
