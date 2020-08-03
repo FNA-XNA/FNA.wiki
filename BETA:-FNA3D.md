@@ -18,7 +18,7 @@ Changes to the wiki are stored [here](https://gist.github.com/flibitijibibo/7f7a
 
 New Features:
 - IGLDevice has been replaced with [FNA3D](https://github.com/FNA-XNA/FNA3D), the new graphics library for FNA!
-    - Direct3D 11 rendering is now supported
+    - Direct3D 11 rendering is now supported and is the default for Windows/Xbox
     - Vulkan rendering is now available as an experimental backend
     - Metal is now the default for Apple platforms
     - ModernGL and ThreadedGL have been removed
