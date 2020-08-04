@@ -1,16 +1,19 @@
 FNA will check for certain environment variables to perform certain tasks in a non-default manner. For the most part these are meant to be used by both developers and customers, but there are also cases where we use environment variables as a means of working around a specific problem without requiring a build-time option/configuration.
 
+FNA:
 - [FNA_GRAPHICS_ENABLE_HIGHDPI](#fna_graphics_enable_highdpi)
-- [FNA_GRAPHICS_MOJOSHADER_PROFILE](#fna_graphics_mojoshader_profile)
-- [FNA_GRAPHICS_BACKBUFFER_SCALE_NEAREST](#fna_graphics_backbuffer_scale_nearest)
 - [FNA_KEYBOARD_USE_SCANCODES](#fna_keyboard_use_scancodes)
 - [FNA_GAMEPAD_NUM_GAMEPADS](#fna_gamepad_num_gamepads)
-- [FNA_OPENGL_DISABLE_LATESWAPTEAR](#fna_opengl_disable_lateswaptear)
-- [FNA_OPENGL_WINDOW_DEPTHSTENCILFORMAT](#fna_opengl_window_depthstencilformat)
-- [FNA_OPENGL_FORCE_ES3](#fna_opengl_force_es3)
-- [FNA_OPENGL_FORCE_CORE_PROFILE](#fna_opengl_force_core_profile)
-- [FNA_OPENGL_FORCE_COMPATIBILITY_PROFILE](#fna_opengl_force_compatibility_profile)
 - [FNA_SDL2_FORCE_BASE_PATH](#fna_sdl2_force_base_path)
+
+FNA3D:
+- [FNA3D_DISABLE_LATESWAPTEAR](#fna3d_disable_lateswaptear)
+- [FNA3D_MOJOSHADER_PROFILE](#fna3d_mojoshader_profile)
+- [FNA3D_BACKBUFFER_SCALE_NEAREST](#fna3d_backbuffer_scale_nearest)
+- [FNA3D_OPENGL_WINDOW_DEPTHSTENCILFORMAT](#fna3d_opengl_window_depthstencilformat)
+- [FNA3D_OPENGL_FORCE_ES3](#fna3d_opengl_force_es3)
+- [FNA3D_OPENGL_FORCE_CORE_PROFILE](#fna3d_opengl_force_core_profile)
+- [FNA3D_OPENGL_FORCE_COMPATIBILITY_PROFILE](#fna3d_opengl_force_compatibility_profile)
 
 ### FNA_GRAPHICS_ENABLE_HIGHDPI
 While many modern displays are capable of much higher DPIs (such as "Retina" displays on macOS and iOS), XNA does not have any mechanism for supporting high-DPI rendering.
@@ -39,18 +42,6 @@ Lastly, when packaging for macOS, be sure this is in your app bundle's Info.plis
 
 This variable is accessible to users by passing `/enablehighdpi:1` as a launch option.
 
-### FNA_GRAPHICS_MOJOSHADER_PROFILE
-FNA uses [MojoShader](https://icculus.org/mojoshader/) to support XNA4 (D3D9) Effect shader binaries. One major benefit of MojoShader is that it supports multiple shader profiles, including GLSL, MSL, and SPIR-V. By default, each GLDevice picks the most appropriate shader profile by itself, but you can set this variable to forcibly use a specific profile.
-
-Unless you're a developer working on a new shader profile, this is probably useless to you.
-
-This variable is accessible to users by passing `/mojoshaderprofile:%s` as a launch option, where `%s` can be `glsl120`, `glspirv`, or `metal`, depending on the GLDevice in use.
-
-### FNA_GRAPHICS_BACKBUFFER_SCALE_NEAREST
-When using the faux-backbuffer, we use a linear filter to blit to the window's backbuffer. However, some games may prefer to use a point/nearest-neighbor filter to scale in specific scenarios (such as pixel art games running in multiples of the desktop resolution). To use that filter instead, set this variable to "1" before running the game.
-
-This variable is accessible to users by passing `/backbufferscalenearest:1` as a launch option.
-
 ### FNA_KEYBOARD_USE_SCANCODES
 XNA keys are based on keycodes, rather than scancodes.
 
@@ -69,25 +60,40 @@ XNA4 supports four controllers, per XInput's limitations. However, SDL2 gives us
 
 `Environment.SetEnvironmentVariable("FNA_GAMEPAD_NUM_GAMEPADS", "8");`
 
-### FNA_OPENGL_DISABLE_LATESWAPTEAR
-By default FNA attempts to use [EXT_swap_control_tear](https://www.khronos.org/registry/OpenGL/extensions/EXT/GLX_EXT_swap_control_tear.txt) VSync to improve performance when games temporarily perform below the display's refresh rate. Some may prefer traditional VSync, however, and some games may actually require it (FMV games, for example). Additionally, some graphics drivers (read: AMD Windows) will lie about supporting EXT_swap_control_tear and crash on startup as a result.
+### FNA_SDL2_FORCE_BASE_PATH
+For the desktop, we use `AppDomain.CurrentDomain.BaseDirectory` as the root path, as this is more accurate on platforms where the "real" EXE path is the path of the CLR. However, there may be some scenarios even on desktop where SDL_GetBasePath() is more appropriate. If you want to override our defaults, this variable can be set on startup.
+
+### FNA3D_DISABLE_LATESWAPTEAR
+By default FNA3D attempts to use `FIFO_RELAXED`/[EXT_swap_control_tear](https://www.khronos.org/registry/OpenGL/extensions/EXT/GLX_EXT_swap_control_tear.txt) VSync to improve performance when games temporarily perform below the display's refresh rate. Some may prefer traditional VSync, however, and some games may actually require it (FMV games, for example). Additionally, some graphics drivers (read: AMD Windows) will lie about supporting EXT_swap_control_tear and crash on startup as a result.
 
 To fall back to traditional VSync, set this variable to "1" on startup or before calling ApplyChanges.
 
-### FNA_OPENGL_WINDOW_DEPTHSTENCILFORMAT
+### FNA3D_MOJOSHADER_PROFILE
+FNA3D uses [MojoShader](https://icculus.org/mojoshader/) to support XNA4 (D3D9) Effect shader binaries. One major benefit of MojoShader is that it supports multiple shader profiles, including GLSL, MSL, and SPIR-V. By default, each renderer picks the most appropriate shader profile by itself, but you can set this variable to forcibly use a specific profile.
+
+Unless you're a developer working on a new shader profile, this is probably useless to you.
+
+This variable is accessible to users by passing `/mojoshaderprofile:%s` as a launch option, where `%s` can be `glsl120`, `glspirv`, or `metal`, depending on the GLDevice in use.
+
+### FNA3D_BACKBUFFER_SCALE_NEAREST
+When using the faux-backbuffer, we use a linear filter to blit to the window's backbuffer. However, some games may prefer to use a point/nearest-neighbor filter to scale in specific scenarios (such as pixel art games running in multiples of the desktop resolution). To use that filter instead, set this variable to "1" before running the game.
+
+This variable is accessible to users by passing `/backbufferscalenearest:1` as a launch option.
+
+### FNA3D_OPENGL_WINDOW_DEPTHSTENCILFORMAT
 OpenGL contexts are very clunky and require the RGB/Depth/Stencil sizes at window creation time rather than context creation time, and cannot be reset without destroying the window and GL context. By default we play it safe and create a window with a `Depth24Stencil8` backbuffer, but if you want to optimize on this you can set this environment variable to a `DepthFormat` enum value at program startup to override our settings. For example:
 
-`Environment.SetEnvironmentVariable("FNA_OPENGL_WINDOW_DEPTHSTENCILFORMAT", "None");`
+`Environment.SetEnvironmentVariable("FNA3D_OPENGL_WINDOW_DEPTHSTENCILFORMAT", "None");`
 
 Note, however, that the OS may completely ignore your settings and pick whatever it wants for its window backbuffer format. (This is rare, but it's still a nonzero chance...)
 
-### FNA_OPENGL_FORCE_ES3
-FNA has support for OpenGL ES 3.0. While it is officially used for iOS/tvOS, it is also known to work with Google's ANGLE project (D3D11 only) and, to some extent, some Android hardware. In addition to those looking to add Direct3D support to their game, this may also be useful to those that would like to try to port to new ES platforms (WebAssembly, Android, etc.). Simply set this to "1" on startup and an ES context will be used instead of a desktop context.
+### FNA3D_OPENGL_FORCE_ES3
+FNA3D has support for OpenGL ES 3.0. While it is officially used for iOS/tvOS, it is also known to work with Google's ANGLE project (D3D11 only) and, to some extent, some Android hardware. In addition to those looking to add Direct3D support to their game, this may also be useful to those that would like to try to port to new ES platforms (WebAssembly, Android, etc.). Simply set this to "1" on startup and an ES context will be used instead of a desktop context.
 
 This variable is accessible to users by passing `/glprofile:es3` as a launch option.
 
-### FNA_OPENGL_FORCE_CORE_PROFILE
-FNA currently aims for OpenGL 2.1 with a handful of ARB extensions for features like multisampling, hardware instancing, and so on. However, we are also capable of targeting the OpenGL 4.6 Core Profile, with a small handful of mostly-harmless changes. [RenderDoc](https://renderdoc.org/) requires this to capture frames; set this variable to "1" in the capture GUI before launching to successfully capture frames.
+### FNA3D_OPENGL_FORCE_CORE_PROFILE
+FNA3D currently aims for OpenGL 2.1 with a handful of ARB extensions for features like multisampling, hardware instancing, and so on. However, we are also capable of targeting the OpenGL 4.6 Core Profile, with a small handful of mostly-harmless changes. [RenderDoc](https://renderdoc.org/) requires this to capture frames; set this variable to "1" in the capture GUI before launching to successfully capture frames.
 
 While this does enable Core Profile features, note that we still do what your engine tells us to do. For example, even though client-side vertex/index data is forbidden, we still still attempt to render as such, and ARB_debug_output as well as the RenderDoc capturing system will throw errors (and possibly crash) because you are not using buffer objects.
 
@@ -95,10 +101,7 @@ Note that this is probably useless in every situation other than accommodating g
 
 This variable is accessible to users by passing `/glprofile:core` as a launch option.
 
-### FNA_OPENGL_FORCE_COMPATIBILITY_PROFILE
-Some devices (i.e. NVIDIA Tegra) will default to either an OpenGL ES context or a modern OpenGL context that is incompatible with certain legacy OpenGL features. However, sometimes those devices will support the context version that FNA tries to aim for, so this variable exists to let developers attempt a 2.1 Compatibility context for those situations. That said, if your device wants a context version that your data isn't compatible with, try fixing the data at some point!
+### FNA3D_OPENGL_FORCE_COMPATIBILITY_PROFILE
+Some devices (i.e. NVIDIA Tegra) will default to either an OpenGL ES context or a modern OpenGL context that is incompatible with certain legacy OpenGL features. However, sometimes those devices will support the context version that FNA3D tries to aim for, so this variable exists to let developers attempt a 2.1 Compatibility context for those situations. That said, if your device wants a context version that your data isn't compatible with, try fixing the data at some point!
 
 This variable is accessible to users by passing `/glprofile:compatibility` as a launch option.
-
-### FNA_SDL2_FORCE_BASE_PATH
-For the desktop, we use `AppDomain.CurrentDomain.BaseDirectory` as the root path, as this is more accurate on platforms where the "real" EXE path is the path of the CLR. However, there may be some scenarios even on desktop where SDL_GetBasePath() is more appropriate. If you want to override our defaults, this variable can be set on startup.

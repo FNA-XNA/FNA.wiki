@@ -9,10 +9,21 @@ At some point you will likely want to _ship_ your FNA game to customers, so here
 While we can't automatically determine CPU/RAM/Storage requirements (that's up to you!), we can provide a reasonably accurate requirement list for the following specs:
 
 ```
-OS (Windows): Windows 7 and newer
-OS (Linux): glibc 2.17+, 64-bit only
-OS (macOS): 10.9 Mavericks or newer
-Graphics: OpenGL 3.0+ support (2.1 with ARB extensions acceptable)
+Windows:
+OS: Windows 7 and newer
+Graphics (Minimum): Direct3D 11 support (feature level 10_0)
+Graphics (Recommended): Vulkan support
+
+Linux:
+OS: glibc 2.17+, 64-bit only
+Graphics (Minimum): OpenGL 3.0+ support (2.1 with ARB extensions acceptable)
+Graphics (Recommended): Vulkan support
+
+macOS:
+OS: 10.9 Mavericks and newer
+Graphics (Minimum): OpenGL 3.0+ support (2.1 with ARB extensions acceptable)
+Graphics (Recommended): Metal support
+
 Other: SDL_GameController devices fully supported
 ```
 

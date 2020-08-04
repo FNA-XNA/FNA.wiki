@@ -27,19 +27,9 @@ A major rule for FNA is that we do NOT fork external libraries! Anything we chan
 
 The sources can be found here:
 
-- [SDL2, SDL2_image](http://hg.libsdl.org/)
+- [SDL2](http://hg.libsdl.org/)
+- [FNA3D](https://github.com/FNA-XNA/FNA3D)
 - [FAudio](https://github.com/FNA-XNA/FAudio)
-- [MojoShader](https://github.com/FNA-XNA/MojoShader)
 - [Theorafile](https://github.com/FNA-XNA/Theorafile)
 
-All libraries are built with the default settings, except for MojoShader which is built with the following CMake options:
-
-```
--DBUILD_SHARED_LIBS=ON -DPROFILE_D3D=OFF -DPROFILE_BYTECODE=OFF -DPROFILE_ARB1=OFF -DPROFILE_ARB1_NV=OFF -DPROFILE_METAL=OFF -DPROFILE_SPIRV=ON -DPROFILE_GLSPIRV=ON -DCOMPILER_SUPPORT=OFF -DFLIP_VIEWPORT=ON -DDEPTH_CLIPPING=ON -DXNA4_VERTEXTEXTURE=ON
-```
-
-macOS is a little different, since it uses MSL instead of SPIR-V:
-
-```
--DBUILD_SHARED_LIBS=ON -DPROFILE_D3D=OFF -DPROFILE_BYTECODE=OFF -DPROFILE_ARB1=OFF -DPROFILE_ARB1_NV=OFF -DPROFILE_METAL=ON -DPROFILE_SPIRV=OFF -DPROFILE_GLSPIRV=OFF -DCOMPILER_SUPPORT=OFF -DFLIP_VIEWPORT=ON -DDEPTH_CLIPPING=ON -DXNA4_VERTEXTEXTURE=ON
-```
+All libraries are built with the default settings.

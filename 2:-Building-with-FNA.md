@@ -38,7 +38,7 @@ Typically a Windows application will use the embedded .ico image for both the wi
 
 For macOS you don't have to worry about this; the icns file that is discussed in the "[Distributing](https://github.com/FNA-XNA/FNA/wiki/3:-Distributing-FNA-Games#macos)" section will cover everything there.
 
-For Linux (and optionally Windows, if you want a higher-res icon), simply place a bitmap file in the game's root directory. The bitmap's filename is the same string as the window title, minus the characters that are not allowed for filenames. At minimum we support BMP files, but if your game is using the SDL2_image dependency, you can use PNG files as well. In any case, the recommended image size is at least 512x512, as many desktops will use this icon for more than just the 16x16 image next to the window title.
+For Linux (and optionally Windows, if you want a higher-res icon), simply place a bitmap file in the game's root directory. The bitmap's filename is the same string as the window title, minus the characters that are not allowed for filenames. The recommended image size is at least 512x512, as many desktops will use this icon for more than just the 16x16 image next to the window title.
 
 ### 4. Running the FNA Output
 Once the FNA version has been built, copy over your Content folder and native libraries (which you should have downloaded along with FNA itself) into the output folder. From there, the game should be able to run!

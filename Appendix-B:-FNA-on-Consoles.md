@@ -5,16 +5,7 @@ As of FNA 18.10, FNA supports deploying to Xbox One (via UWP) and Nintendo Switc
 Reference FNA.Core when building a UWP-compatible version of your game. Your minimum version will be 10.0.16299.
 
 ### Building fnalibs
-[SDL Hg](https://hg.libsdl.org/SDL/), FAudio, [SDL_image_compact](https://github.com/FNA-XNA/SDL_image_compact), and Theorafile all have VisualC-WinRT folders with UWP projects. Compile, grab the DLLs, add them to your project.
-
-MojoShader uses CMake to generate project files. To generate the project:
-
-```
-cmake -G "Visual Studio 16 2019 " -A x64 .. -DCMAKE_SYSTEM_NAME=WindowsStore -DCMAKE_SYSTEM_VERSION=10.0 -DBUILD_SHARED_LIBS=ON -DPROFILE_D3D=OFF -DPROFILE_BYTECODE=OFF -DPROFILE_ARB1=OFF -DPROFILE_ARB1_NV=OFF -DPROFILE_METAL=OFF -DPROFILE_SPIRV=OFF -DPROFILE_GLSPIRV=OFF -DCOMPILER_SUPPORT=OFF -DFLIP_VIEWPORT=ON -DDEPTH_CLIPPING=ON -DXNA4_VERTEXTEXTURE=ON
-```
-
-### Download ANGLE
-ANGLE for UWP is automatically built by a GitHub Actions repo. You can find the builds in this [commit log](https://github.com/cybik/angle-bootstraps/commits/master), click the check mark to go to the UWP builds.
+[SDL Hg](https://hg.libsdl.org/SDL/), FNA3D, FAudio, and Theorafile all have VisualC-WinRT folders with UWP projects. Compile, grab the DLLs, add them to your project.
 
 ### Code Differences
 Your code should be able to stay the same except for the Main function. You do not need a XAML app wrapper or whatever it is Microsoft is currently trying to make everyone use:

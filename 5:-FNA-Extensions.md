@@ -81,26 +81,14 @@ public void UpdateLightBar()
 ```
 
 ### SetStringMarkerEXT
-`public void SetStringMarker(string text)` is a new method for `GraphicsDevice` that abstracts access to functions like `glStringMarkerGREMEDY` and `D3DPERF_SetMarker`. It should only be accessed in a debug context, and like D3DPERF_SetMarker, you should account for when the function is not available at runtime.
+`public void SetStringMarker(string text)` is a new method for `GraphicsDevice` that abstracts access to functions like `glStringMarkerGREMEDY` and `D3DPERF_SetMarker`. It should only be accessed in a debug context!
 
 To use the SetStringMarkerEXT extension:
 ```
-private bool failed = false;
 [Conditional("DEBUG")]
 public void GraphicsDebugString(string text)
 {
-	if (failed)
-	{
-		return;
-	}
-	try
-	{
-		graphicsDevice.SetStringMarkerEXT(text);
-	}
-	catch
-	{
-		failed = true;
-	}
+	graphicsDevice.SetStringMarkerEXT(text);
 }
 
 public void DrawStuff()

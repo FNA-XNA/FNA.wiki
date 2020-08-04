@@ -61,12 +61,12 @@ In Project Options > iOS Build, copy-paste this into "Additional mtouch argument
 
 **iOS:**
 ```line-wrap
--cxx -gcc_flags "-L${ProjectDir} -lSDL2 -lmojoshader -lSDL2_image -lFAudio -ltheorafile -force_load ${ProjectDir}/libSDL2.a -force_load ${ProjectDir}/libmojoshader.a -force_load ${ProjectDir}/libSDL2_image.a -force_load ${ProjectDir}/libFAudio.a -force_load ${ProjectDir}/libtheorafile.a -framework AVFoundation -framework AudioToolbox -framework CoreGraphics -framework Metal -framework QuartzCore -framework OpenGLES -framework GameController -framework CoreMotion -framework MobileCoreServices -framework ImageIO"
+-cxx -gcc_flags "-L${ProjectDir} -lSDL2 -lFNA3D -lFAudio -ltheorafile -force_load ${ProjectDir}/libSDL2.a -force_load ${ProjectDir}/libFNA3D.a -force_load ${ProjectDir}/libFAudio.a -force_load ${ProjectDir}/libtheorafile.a -framework AVFoundation -framework AudioToolbox -framework CoreGraphics -framework Metal -framework QuartzCore -framework OpenGLES -framework GameController -framework CoreMotion -framework MobileCoreServices -framework ImageIO"
 ```
 
 **tvOS:**
 ```line-wrap
--cxx -gcc_flags "-L${ProjectDir} -lSDL2 -lmojoshader -lSDL2_image -lFAudio -ltheorafile -force_load ${ProjectDir}/libSDL2.a -force_load ${ProjectDir}/libmojoshader.a -force_load ${ProjectDir}/libSDL2_image.a -force_load ${ProjectDir}/libFAudio.a -force_load ${ProjectDir}/libtheorafile.a -framework AVFoundation -framework AudioToolbox -framework CoreGraphics -framework Metal -framework QuartzCore -framework OpenGLES -framework GameController -framework CoreBluetooth -framework MobileCoreServices -framework ImageIO"
+-cxx -gcc_flags "-L${ProjectDir} -lSDL2 -lFNA3D -lFAudio -ltheorafile -force_load ${ProjectDir}/libSDL2.a -force_load ${ProjectDir}/libFNA3D.a -force_load ${ProjectDir}/libFAudio.a -force_load ${ProjectDir}/libtheorafile.a -framework AVFoundation -framework AudioToolbox -framework CoreGraphics -framework Metal -framework QuartzCore -framework OpenGLES -framework GameController -framework CoreBluetooth -framework MobileCoreServices -framework ImageIO"
 ```
 
 Note that you'll need to add `-l{your_library} -force_load ${ProjectDir}/lib{your_library}.a` for each additional native library you add to your project.

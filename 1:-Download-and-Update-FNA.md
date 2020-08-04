@@ -20,12 +20,8 @@ Here's what we use and why:
 * SDL2: Used for window management, input, image I/O, etc.
 
 **OPTIONAL:**
+* FNA3D: Only required if you use the Graphics namespace.
 * FAudio: Only required if you use the Audio or Media namespaces.
-* MojoShader: Only required if you use the Graphics namespace.
-* SDL2_image: Only required under the following conditions:
-	* Your game uses Texture2D.FromStream(), SaveAsPng(), or SaveAsJpeg().
-	* Your game uses raw images (rather than XNB) for Texture2D content.
-	* You wish to use a PNG rather than a BMP file for your window icon.
 * Theorafile: Only required if you use VideoPlayer.
 
 Currently, you can find the libraries precompiled here:
