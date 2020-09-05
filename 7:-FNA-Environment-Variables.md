@@ -7,6 +7,7 @@ FNA:
 - [FNA_SDL2_FORCE_BASE_PATH](#fna_sdl2_force_base_path)
 
 FNA3D:
+- [FNA3D_FORCE_DRIVER](#fna3d_force_driver)
 - [FNA3D_DISABLE_LATESWAPTEAR](#fna3d_disable_lateswaptear)
 - [FNA3D_MOJOSHADER_PROFILE](#fna3d_mojoshader_profile)
 - [FNA3D_BACKBUFFER_SCALE_NEAREST](#fna3d_backbuffer_scale_nearest)
@@ -62,6 +63,16 @@ XNA4 supports four controllers, per XInput's limitations. However, SDL2 gives us
 
 ### FNA_SDL2_FORCE_BASE_PATH
 For the desktop, we use `AppDomain.CurrentDomain.BaseDirectory` as the root path, as this is more accurate on platforms where the "real" EXE path is the path of the CLR. However, there may be some scenarios even on desktop where SDL_GetBasePath() is more appropriate. If you want to override our defaults, this variable can be set on startup.
+
+### FNA3D_FORCE_DRIVER
+FNA3D supports multiple graphics backends with a single binary. Sometimes the default may not produce the optimal result for specific hardware, or a backend may exhibit graphics driver bugs that are not present in other backends. The list of available driver strings for this environment variable is as follows, in order of the current default priority:
+
+- D3D11
+- Metal
+- OpenGL
+- Vulkan
+
+This variable is accessible to users by passing `/gldevice:%s` as a launch option, where `%s` can be one of the above strings. Note that the string must match an available driver _exactly_, or device creation will fail!
 
 ### FNA3D_DISABLE_LATESWAPTEAR
 By default FNA3D attempts to use `FIFO_RELAXED`/[EXT_swap_control_tear](https://www.khronos.org/registry/OpenGL/extensions/EXT/GLX_EXT_swap_control_tear.txt) VSync to improve performance when games temporarily perform below the display's refresh rate. Some may prefer traditional VSync, however, and some games may actually require it (FMV games, for example). Additionally, some graphics drivers (read: AMD Windows) will lie about supporting EXT_swap_control_tear and crash on startup as a result.
