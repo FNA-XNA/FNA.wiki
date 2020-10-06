@@ -297,9 +297,9 @@ This function is used exactly as the official `SubmitBuffer` method is used in X
 `public static void TextureDataFromStreamEXT(Stream stream, out int width, out int height, out byte[] pixels)` is a new method for Texture2D that functions similarly to `Texture2D.FromStream()`, except that it does not generate a Texture2D instance. This is a convenience function that will only decode the image data for you.
 
 ### DDSFromStreamEXT
-`public static Texture2D DDSFromStreamEXT(GraphicsDevice graphicsDevice, Stream stream)` is a new method for Texture2D that functions similarly to `Texture2D.FromStream()`, but is specialized for loading DDS texture files. Currently this extension supports the Dxt1, Dxt3, Dxt5, and ColorBgraEXT formats.
+`public static Texture DDSFromStreamEXT(GraphicsDevice graphicsDevice, Stream stream)` is a new method for Texture2D/TextureCube that functions similarly to `Texture2D.FromStream()`, but is specialized for loading DDS texture files. Currently this extension supports the Dxt1, Dxt3, Dxt5, and ColorBgraEXT formats.
 
-This extension also allows loading DDS image files via the `Content.Load<Texture2D>()` method.
+This extension also allows loading DDS image files via the `Content.Load<Texture2D/TextureCube>()` methods.
 
 ### SetDataPointerEXT
 `public void SetDataPointerEXT` is a new method for Buffer and Texture objects that lets you send data directly via IntPtrs rather than arrays. This is ideal for scenarios where you know your input data is valid and want to skip all the managed validation/marshaling that happens with the normal SetData functions.
