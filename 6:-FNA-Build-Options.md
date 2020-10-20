@@ -9,6 +9,17 @@ FNA's implementation of certain features may be configurable at build time - tha
 </Project>
 ```
 
+You can also use this file to sneak in other bits and pieces, such as adding SDL2_image to the build (as an aside, be sure to update FNA.dll.config with dllmaps if you actually do this):
+
+```
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+        <ItemGroup>
+                <Compile Include="lib\SDL2-CS\src\SDL2_image.cs" />
+        </ItemGroup>
+</Project>
+```
+
 The supported build options are listed below!
 
 - [VERBOSE_PIPELINECACHE](#verbose_pipelinecache)
