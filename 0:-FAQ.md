@@ -39,7 +39,7 @@ The bug is that you are using .NET Core. We have a _very_ narrow list of excepti
 
 The biggest problem _by far_ is that DllMap is not supported by CoreCLR, meaning your .so and .dylib files will fail to load. We have complained about this directly to the .NET Foundation for **over half a decade** and have not been given any hints that this will ever be fixed. They have attempted to provide workarounds and none of them have ever been suitable for public consumption, particularly for existing XNA games.
 
-.NET Framework for Windows and MonoKickstart for Linux/macOS are perfectly fine to use for new games.
+[.NET Framework for Windows and MonoKickstart for Linux/macOS](https://github.com/FNA-XNA/FNA/wiki/3:-Distributing-FNA-Games) are perfectly fine to use for new games.
 
 ## I have a bug when running on system Mono, and-
 Your LD_LIBRARY_PATH is busted. Delete your output's copy of libSDL2-2.0.so.0 and be sure your distribution provides the latest stable SDL release. For shipping builds, [use MonoKickstart](https://github.com/FNA-XNA/FNA/wiki/3:-Distributing-FNA-Games#gnulinux), do NOT use system dependencies!
