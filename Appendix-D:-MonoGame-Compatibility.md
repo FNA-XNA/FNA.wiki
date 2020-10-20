@@ -4,6 +4,8 @@ MonoGame, in contrast, is an XNA-like framework that is designed to be _like_ XN
 
 FNA and MonoGame are mostly compatible with one another, but there are a handful of exceptions that are documented on this page.
 
+***
+
 ## Code Compatibility
 ### API Compatibility
 MonoGame is mostly XNA4-compatible, but this is not a guarantee. The API is allowed to change mostly at the whims of whoever sends patches and/or has write access to the project. For a successor this makes sense because it is XNA-_like_, meaning it's meant to feel a lot like XNA without preservation taking priority over what the MonoGame community actually wants.
