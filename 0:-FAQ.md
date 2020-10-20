@@ -4,6 +4,7 @@
 - [Where is PlayStation support?](#where-is-playstation-support)
 - [Where is Android support?](#where-is-android-support)
 - [I have a bug when running on VirtualBox...](#i-have-a-bug-when-running-on-virtualbox-and-)
+- [I have a bug when running on .NET Core...](#i-have-a-bug-when-running-on-net-core-and-)
 - [What happens if I ask a question that's answered in this wiki?](#what-happens-if-i-ask-a-question-thats-answered-in-this-wiki)
 
 ***
@@ -31,6 +32,13 @@ We intend to look at Fuchsia once production devices are available.
 
 ## I have a bug when running on VirtualBox, and-
 The bug is that you are using VirtualBox. Please use [VMware Player](https://www.vmware.com/products/workstation-player.html) instead.
+
+## I have a bug when running on .NET Core, and-
+The bug is that you are using .NET Core. We have a _very_ narrow list of exceptions for this (Xbox One, iOS), but in almost all cases the problem is that you are using a runtime that is not designed with compatibility in mind.
+
+The biggest problem _by far_ is that DllMap is not supported by CoreCLR, meaning your .so and .dylib files will fail to load. We have complained about this directly to the .NET Foundation for **over half a decade** and have not been given any hints that this will ever be fixed. They have attempted to provide workarounds and none of them have ever been suitable for public consumption, particularly for existing XNA games.
+
+.NET Framework for Windows and MonoKickstart for Linux/macOS are perfectly fine to use for new games.
 
 ## What happens if I ask a question that's answered in this wiki?
 That'll be [five dollars](https://github.com/sponsors/flibitijibibo/). No, this isn't a joke. Expect a link to the sponsors page for each of your requests.
