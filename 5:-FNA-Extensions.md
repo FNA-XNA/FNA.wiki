@@ -19,6 +19,8 @@ This is the full list of extensions found in FNA and how they should be used:
 - [ColorBgraEXT](#colorbgraext)
 - [FingerIdEXT](#FingerIdEXT)
 
+***
+
 ### FNALoggerEXT
 `public static class Microsoft.Xna.Framework.FNALoggerEXT` is a new class that exposes FNA's internal logging system. Simply assign the Log functions inside to use your own logging system, if desired.
 
