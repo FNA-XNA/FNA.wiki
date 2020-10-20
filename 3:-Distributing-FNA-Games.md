@@ -5,6 +5,8 @@ At some point you will likely want to _ship_ your FNA game to customers, so here
 - [GNU/Linux](#gnulinux)
 - [macOS](#macos)
 
+***
+
 ### Overall System Requirements
 While we can't automatically determine CPU/RAM/Storage requirements (that's up to you!), we can provide a reasonably accurate requirement list for the following specs:
 
