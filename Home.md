@@ -11,7 +11,7 @@ Those looking for the original XNA 4.0 Refresh documentation can find it [here](
 
 This wiki is designed to be a step-by-step guide to getting your XNA game running on FNA:
 
-- The zeroth page is just an FAQ, just in case.
+- The zeroth page is an FAQ, just in case.
 - The first three pages are the essential steps necessary to get any XNA title running on FNA, regardless of any other dependencies your game might have.
 - The fourth and fifth pages go over common mistakes made by XNA games that obstruct the portability provided by FNA and some solutions that can quickly resolve those mistakes. The fifth page also describes features added to FNA that allow further portability and various enhancements to the user experience.
 - The sixth and seventh pages go over ways that FNA can be optimized and tuned specially for your game, as well as some additional materials related to debugging with FNA. Modders may also find these sections interesting when modifying the FNA binary provided with your game.
