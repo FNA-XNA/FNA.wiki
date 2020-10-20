@@ -35,7 +35,7 @@ We intend to look at Fuchsia once production devices are available.
 The bug is that you are using VirtualBox. Please use [VMware Player](https://www.vmware.com/products/workstation-player.html) instead.
 
 ## I have a bug when running on .NET Core, and-
-The bug is that you are using .NET Core. We have a _very_ narrow list of exceptions for this (Xbox One, iOS), but in almost all cases the problem is that you are using a runtime that is not designed with compatibility in mind.
+The bug is that you are using .NET Core. We have a _very_ narrow list of exceptions for this (basically Xbox One and nothing else), but in almost all cases the problem is that you are using a runtime that is not designed with compatibility in mind.
 
 The biggest problem _by far_ is that DllMap is not supported by CoreCLR, meaning your .so and .dylib files will fail to load. We have complained about this directly to the .NET Foundation for **over half a decade** and have not been given any hints that this will ever be fixed. They have attempted to provide workarounds and none of them have ever been suitable for public consumption, particularly for existing XNA games.
 
