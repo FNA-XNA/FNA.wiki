@@ -14,6 +14,8 @@ The supported build options are listed below!
 - [VERBOSE_PIPELINECACHE](#verbose_pipelinecache)
 - [CASE_SENSITIVITY_HACK](#case_sensitivity_hack)
 
+***
+
 ### VERBOSE_PIPELINECACHE
 **Affected file: src/Graphics/PipelineCache.cs**
 
