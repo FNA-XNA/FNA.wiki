@@ -42,7 +42,7 @@ The biggest problem _by far_ is that DllMap is not supported by CoreCLR, meaning
 .NET Framework for Windows and MonoKickstart for Linux/macOS are perfectly fine to use for new games.
 
 ## I have a bug when running on system Mono, and-
-Your LD_LIBRARY_PATH is busted. Delete your output's copy of libSDL2-2.0.so.0 and be sure your distribution provides the latest stable SDL release.
+Your LD_LIBRARY_PATH is busted. Delete your output's copy of libSDL2-2.0.so.0 and be sure your distribution provides the latest stable SDL release. For shipping builds, use MonoKickstart, do NOT use system dependencies!
 
 ## What happens if I ask a question that's answered in this wiki?
 That'll be [five dollars](https://github.com/sponsors/flibitijibibo/). No, this isn't a joke. Expect a link to the sponsors page for each of your requests.
