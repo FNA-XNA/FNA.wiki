@@ -17,6 +17,8 @@ FNA3D:
 - [FNA3D_OPENGL_FORCE_COMPATIBILITY_PROFILE](#fna3d_opengl_force_compatibility_profile)
 - [FNA3D_VULKAN_FORCE_MAILBOX_VSYNC](#fna3d_vulkan_force_mailbox_vsync)
 
+***
+
 ### FNA_GRAPHICS_ENABLE_HIGHDPI
 While many modern displays are capable of much higher DPIs (such as "Retina" displays on macOS and iOS), XNA does not have any mechanism for supporting high-DPI rendering.
 
