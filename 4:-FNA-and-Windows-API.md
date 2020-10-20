@@ -12,6 +12,8 @@ Here are some common things we've seen that will get in the way of making your g
  - [Using the FNA GameWindow in System.Windows.Forms](#using-the-fna-gamewindow-in-systemwindowsforms)
 - [C++/CLI Assemblies](#ccli-assemblies)
 
+***
+
 ### 64-bit Support
 Unlike XNA, FNA supports both 64-bit and AnyCPU configurations. On Linux and macOS this does not really matter, as the Mono CLR does not care what the architecture is for managed binaries and MonoKickstart automatically picks the right library folder, but on Windows each target architecture needs its own version. To get around this, you should consider using the AnyCPU configuration with this code added to the start of your Main function:
 
