@@ -1,0 +1,36 @@
+- [How can I financially contribute to FNA's development?](#)
+- [What is the difference between FNA and MonoGame?](#what-is-the-difference-between-fna-and-monogame)
+- [Where is the NuGet package?](#where-is-the-nuget-package)
+- [Where is PlayStation support?](#where-is-playstation-support)
+- [Where is Android support?](#where-is-android-support)
+- [I have a bug when running on VirtualBox...](#i-have-a-bug-when-running-on-virtualbox-and-)
+- [What happens if I ask a question that's answered in this wiki?](#what-happens-if-i-ask-a-question-thats-answered-in-this-wiki)
+
+***
+
+## How can I financially contribute to FNA's development?
+Currently the only way is through [GitHub Sponsors](https://github.com/sponsors/flibitijibibo). 100% of your contribution goes directly to the lead maintainer (unlike competing crowdfunding services) and your payment information is securely stored and not shared with the FNA team in any way (i.e. "you don't have to give Some Random Guy your credit card information").
+
+## What is the difference between FNA and MonoGame?
+Please read the documentation regarding [compatibility between the two](https://github.com/FNA-XNA/FNA/wiki/Appendix-D:-MonoGame-Compatibility). For any deeper comparison, the only way to know the difference is to run both of them yourself.
+
+## Where is the NuGet package?
+FNA and its sublibraries do not use NuGet in any capacity. We _strongly_ recommend avoiding NuGet in general, and for FNA we recommend adding FNA.csproj (or FNA.Core.csproj, if the platform only has .NET Standard) directly to your solution. FNA itself compiles almost instantly, and debug builds are incredibly valuable to have during development.
+
+Any and all NuGet packages for any of our code (FNA, SDL2#, etc.) are unauthorized and should be avoided. If the package claims that we're the authors, please report the package as it is misrepresenting its authors and potentially violating the copyright license (i.e. "... must not be misrepresented as being the original software").
+
+## Where is PlayStation support?
+If a project comes along and there's money behind it, we'll do it. There are a couple pending projects here, but you should not hesitate to get in touch if you have SDK access and are willing to develop and/or fund the completion of FNA PS4/PS5.
+
+## Where is Android support?
+Android is not and cannot be supported. The solution you just thought of does not work. No, not that other one either. Or even the [one someone got booting, almost](https://github.com/0x0ade/FNADroid).
+
+Internally, we have what's called a "body count" for anyone that tries to add support. It was pretty funny, at least for the first dozen increments.
+
+We intend to look at Fuchsia once production devices are available.
+
+## I have a bug when running on VirtualBox, and-
+The bug is that you are using VirtualBox. Please use [VMware Player](https://www.vmware.com/products/workstation-player.html) instead.
+
+## What happens if I ask a question that's answered in this wiki?
+That'll be [five dollars](https://github.com/sponsors/flibitijibibo/). No, this isn't a joke. Expect a link to the sponsors page for each of your requests.
