@@ -32,8 +32,7 @@ As a result, when building for iOS or tvOS, you must copy and paste the followin
 ```
 	<!-- Remove these when not targeting iOS/tvOS!!! -->
 	<dllmap dll="SDL2"          os="osx" target="__Internal"/>
-	<dllmap dll="SDL2_image"    os="osx" target="__Internal"/>
-	<dllmap dll="mojoshader"    os="osx" target="__Internal"/>
+	<dllmap dll="FNA3D"         os="osx" target="__Internal"/>
 	<dllmap dll="FAudio"        os="osx" target="__Internal"/>
 	<dllmap dll="libtheorafile" os="osx" target="__Internal"/>
 ```
@@ -48,6 +47,7 @@ Once the project has been created, remove the following items from the project:
 
 - Getting Started
 - AppDelegate.cs
+- SceneDelegate.cs
 - Main.storyboard
 - ViewController.cs (and its associated ViewController.designer.cs)
 
@@ -55,13 +55,15 @@ Add a project reference to FNA.Core.csproj. You may need to run "Restore Project
 
 Add the native library files to the project. Make sure you don't add these as Native References, but rather as files in your project directory.
 
-In `Info.plist`, change Main Interface to `LaunchScreen` and set the Deployment Target to 11.0. This is also where you can specify your supported app orientations.
+In `Info.plist`:
+1. On the Application tab, change Main Interface to `LaunchScreen` and set the Deployment Target to 11.0. This is also where you can specify your supported app orientations.
+2. On the Source tab, delete the `UIApplicationSceneManifest` property.
 
 In Project Options > iOS Build, copy-paste this into "Additional mtouch arguments":
 
 **iOS:**
 ```line-wrap
--cxx -gcc_flags "-L${ProjectDir} -lSDL2 -lFNA3D -lFAudio -ltheorafile -force_load ${ProjectDir}/libSDL2.a -force_load ${ProjectDir}/libFNA3D.a -force_load ${ProjectDir}/libFAudio.a -force_load ${ProjectDir}/libtheorafile.a -framework AVFoundation -framework AudioToolbox -framework CoreGraphics -framework Metal -framework QuartzCore -framework OpenGLES -framework GameController -framework CoreMotion -framework MobileCoreServices -framework ImageIO"
+-cxx -gcc_flags "-L${ProjectDir} -lSDL2 -lFNA3D -lFAudio -ltheorafile -force_load ${ProjectDir}/libSDL2.a -force_load ${ProjectDir}/libFNA3D.a -force_load ${ProjectDir}/libFAudio.a -force_load ${ProjectDir}/libtheorafile.a -framework AVFoundation -framework AudioToolbox -framework CoreGraphics -framework Metal -framework QuartzCore -framework OpenGLES -framework GameController -framework CoreMotion -framework MobileCoreServices -framework ImageIO -framework CoreHaptics"
 ```
 
 **tvOS:**
