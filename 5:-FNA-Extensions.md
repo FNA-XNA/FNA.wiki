@@ -55,10 +55,23 @@ public void ApplyVideoSettings()
 
 To use the GetGUIDEXT extension:
 ```
-public void IsPS4Controller()
+public MyControllerType GetControllerType(PlayerIndex index)
 {
 	/* Try to only do this once on initialization! It's slow! */
-	return GamePad.GetGUIDEXT(index).Equals("4c05c405");
+	string guid = GamePad.GetGUIDEXT(index);
+	if (guid.Equals("4c05c405") || guid.Equals("4c05cc09"))
+	{
+		return MyControllerType.PS4;
+	}
+	if (guid.Equals("4c05e60c"))
+	{
+		return MyControllerType.PS5;
+	}
+	if (guid.Equals("7e050920") || guid.Equals("7e053003"))
+	{
+		return MyControllerType.Nintendo;
+	}
+	return MyControllerType.Xbox;
 }
 ```
 
