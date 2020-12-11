@@ -3,7 +3,7 @@
 - [Where is the NuGet package?](#where-is-the-nuget-package)
 - [Where is PlayStation support?](#where-is-playstation-support)
 - [Where is Android support?](#where-is-android-support)
-- [I get a BadImageFormatException...](#i-get-a-badimageformatexception)
+- [I get a BadImageFormatException...](#i-get-a-badimageformatexception-and-)
 - [I have a bug when running on VirtualBox...](#i-have-a-bug-when-running-on-virtualbox-and-)
 - [I have a bug when running on .NET Core...](#i-have-a-bug-when-running-on-net-core-and-)
 - [I have a bug when running on system Mono...](#i-have-a-bug-when-running-on-system-mono-and-)
