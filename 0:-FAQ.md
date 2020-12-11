@@ -3,6 +3,7 @@
 - [Where is the NuGet package?](#where-is-the-nuget-package)
 - [Where is PlayStation support?](#where-is-playstation-support)
 - [Where is Android support?](#where-is-android-support)
+- [I get a BadImageFormatException...](#i-get-a-badimageformatexception)
 - [I have a bug when running on VirtualBox...](#i-have-a-bug-when-running-on-virtualbox-and-)
 - [I have a bug when running on .NET Core...](#i-have-a-bug-when-running-on-net-core-and-)
 - [I have a bug when running on system Mono...](#i-have-a-bug-when-running-on-system-mono-and-)
@@ -30,6 +31,10 @@ Android is not and cannot be supported. The solution you just thought of does no
 Internally, we have what's called a "body count" for anyone that tries to add support. It was pretty funny, at least for the first dozen increments.
 
 We intend to look at Fuchsia once production devices are available.
+
+## I get a BadImageFormatException, and-
+
+You mixed up 32- and 64-bit binaries. If it helps: Don't use AnyCPU, Microsoft broke it and added a flag to make it default to 32-bit even on 64-bit Windows.
 
 ## I have a bug when running on VirtualBox, and-
 The bug is that you are using VirtualBox. Please use [VMware Player](https://www.vmware.com/products/workstation-player.html) instead.
