@@ -82,6 +82,8 @@ By default FNA3D attempts to use `FIFO_RELAXED`/[EXT_swap_control_tear](https://
 
 To fall back to traditional VSync, set this variable to "1" on startup or before calling ApplyChanges.
 
+This variable is accessible to users by passing `/disablelateswaptear:1` as a launch option.
+
 ### FNA3D_MOJOSHADER_PROFILE
 FNA3D uses [MojoShader](https://icculus.org/mojoshader/) to support XNA4 (D3D9) Effect shader binaries. One major benefit of MojoShader is that it supports multiple shader profiles, including GLSL, MSL, and SPIR-V. By default, each renderer picks the most appropriate shader profile by itself, but you can set this variable to forcibly use a specific profile.
 
