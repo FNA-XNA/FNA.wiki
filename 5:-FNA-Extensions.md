@@ -2,10 +2,14 @@ FNA, in rare cases, will provide extensions to the XNA 4.0 Refresh specification
 
 This is the full list of extensions found in FNA and how they should be used:
 
+- [GamePad Extensions](#gamepad-extensions)
+    - [GetGUIDEXT](#getguidext)
+    - [SetLightBarEXT](#setlightbarext)
+    - [SetTriggerVibrationEXT](#settriggervibrationext)
+    - [GetGyroEXT/GetAccelerometerEXT](#getgyroextgetaccelerometerext)
+    - [Button Extensions](#button-extensions)
 - [FNALoggerEXT](#fnaloggerext)
 - [IsBorderlessEXT](#isborderlessext)
-- [GetGUIDEXT](#getguidext)
-- [SetLightBarEXT](#setlightbarext)
 - [SetStringMarkerEXT](#setstringmarkerext)
 - [GetKeyFromScancodeEXT](#getkeyfromscancodeext)
 - [TextInputEXT](#textinputext)
@@ -20,6 +24,87 @@ This is the full list of extensions found in FNA and how they should be used:
 - [FingerIdEXT](#FingerIdEXT)
 
 ***
+
+### GamePad Extensions
+
+The GamePad extensions are unique in that there are a _lot_ of them (our policy is generally to not extend the spec unless it's a life-or-death situation) and that they are pretty much universally recommended to use, unlike the other extensions which generally exist for very specific use cases. FNA currently has the following extensions for controller support:
+
+#### GetGUIDEXT
+`public static string GetGUIDEXT(PlayerIndex playerIndex)` is a new method for `GamePad` that allows you to get the hardware GUID for a given controller. Since GUIDs are organized differently depending on the OS, we have abstracted the GUID string into a shortened, unified format that is consistent across operating systems.
+
+To use the GetGUIDEXT extension:
+```
+public MyControllerType GetControllerType(PlayerIndex index)
+{
+	/* Try to only do this once on initialization! It's slow! */
+	string guid = GamePad.GetGUIDEXT(index);
+	if (guid.Equals("4c05c405") || guid.Equals("4c05cc09"))
+	{
+		return MyControllerType.PS4;
+	}
+	if (guid.Equals("4c05e60c"))
+	{
+		return MyControllerType.PS5;
+	}
+	if (guid.Equals("7e050920") || guid.Equals("7e053003"))
+	{
+		return MyControllerType.Nintendo;
+	}
+	return MyControllerType.Xbox;
+}
+```
+
+#### SetLightBarEXT
+`public static void SetLightBarEXT(PlayerIndex playerIndex, Color color)` is a new method for `GamePad` that allows you to set the color of the light bar on the DualShock 4 and DualSense controllers. There is a matching `bool HasLightBarEXT` property in `GamePadCapabilities`.
+
+To use the SetLightBarEXT extension:
+```
+public void UpdateLightBar()
+{
+	if (playerIsDead)
+	{
+		GamePad.SetLightBarEXT(index, Color.Red);
+	}
+	else
+	{
+		GamePad.SetLightBarEXT(index, Color.Green);
+	}
+}
+```
+
+#### SetTriggerVibrationEXT
+`public static bool SetTriggerVibrationEXT` is a new method for `GamePad` that allows setting the speed of motors specifically found in the triggers - this is found in the Xbox One controller, for example. There is a matching `bool HasTriggerMotors` property in `GamePadCapabilities`.
+
+The function is used in exactly the same way as `SetVibration`, so wherever you have a SetVibration in your game you will probably want a SetTriggerVibrationEXT call as well, should you choose to support trigger-specific haptics.
+
+#### GetGyroEXT/GetAccelerometerEXT
+`public static bool GetGyroEXT/GetAccelerometerEXT` are new methods for `GamePad` that polls the state of a gyro in a controller, should one exist (the PS4 and Switch controllers have one, for example). There are matching `bool HasGyroEXT/HasAccelerometerEXT` properties in `GamePadCapabilities`.
+
+To use the extensions:
+```
+public static void DoMotionControls()
+{
+    Vector3 gyro, accel;
+    GamePad.GetGyroEXT(PlayerIndex.One, out gyro);
+    GamePad.GetGyroEXT(PlayerIndex.One, out accel);
+    // Have fun!
+}
+```
+
+#### Button Extensions
+
+A number of bitflags have been added to the `Buttons` enum - they are as follows:
+
+```
+Misc1EXT =	0x00000400,
+Paddle1EXT =	0x00010000,
+Paddle2EXT =	0x00020000,
+Paddle3EXT =	0x00040000,
+Paddle4EXT =	0x00080000,
+TouchPadEXT =	0x00100000
+```
+
+Polling these works the same way as the other buttons, call `GamePadState.IsButtonDown/IsButtonUp` to check for them. Note that we did NOT add properties to the GamePadButtons struct, nor did we add a new GamePadState struct, but we did add them to `GamePadCapabilities`.
 
 ### FNALoggerEXT
 `public static class Microsoft.Xna.Framework.FNALoggerEXT` is a new class that exposes FNA's internal logging system. Simply assign the Log functions inside to use your own logging system, if desired.
@@ -47,51 +132,6 @@ public void ApplyVideoSettings()
 
 	/* We recommend setting this after calling ApplyChanges! */
 	game.Window.IsBorderlessEXT = wantsBorderless;
-}
-```
-
-### GetGUIDEXT
-`public static string GetGUIDEXT(PlayerIndex playerIndex)` is a new method for `GamePad` that allows you to get the hardware GUID for a given controller. Since GUIDs are organized differently depending on the OS, we have abstracted the GUID string into a shortened, unified format that is consistent across operating systems.
-
-To use the GetGUIDEXT extension:
-```
-public MyControllerType GetControllerType(PlayerIndex index)
-{
-	/* Try to only do this once on initialization! It's slow! */
-	string guid = GamePad.GetGUIDEXT(index);
-	if (guid.Equals("4c05c405") || guid.Equals("4c05cc09"))
-	{
-		return MyControllerType.PS4;
-	}
-	if (guid.Equals("4c05e60c"))
-	{
-		return MyControllerType.PS5;
-	}
-	if (guid.Equals("7e050920") || guid.Equals("7e053003"))
-	{
-		return MyControllerType.Nintendo;
-	}
-	return MyControllerType.Xbox;
-}
-```
-
-### SetLightBarEXT
-`public static void SetLightBarEXT(PlayerIndex playerIndex, Color color)` is a new method for `GamePad` that allows you to set the color of the light bar on a DualShock 4 controller.
-
-Currently this is only supported on Linux. Users can refer to [this guide on the PCGamingWiki](http://pcgamingwiki.com/wiki/Engine:FNA#DualShock_4_Light_Bar_Support) to set up their hardware for this extension.
-
-To use the SetLightBarEXT extension:
-```
-public void UpdateLightBar()
-{
-	if (playerIsDead)
-	{
-		GamePad.SetLightBarEXT(index, Color.Red);
-	}
-	else
-	{
-		GamePad.SetLightBarEXT(index, Color.Green);
-	}
 }
 ```
 
