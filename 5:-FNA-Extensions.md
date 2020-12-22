@@ -86,7 +86,7 @@ public static void DoMotionControls()
 {
     Vector3 gyro, accel;
     GamePad.GetGyroEXT(PlayerIndex.One, out gyro);
-    GamePad.GetGyroEXT(PlayerIndex.One, out accel);
+    GamePad.GetAccelerometerEXT(PlayerIndex.One, out accel);
     // Have fun!
 }
 ```
