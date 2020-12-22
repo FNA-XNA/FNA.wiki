@@ -73,7 +73,7 @@ public void UpdateLightBar()
 ```
 
 #### SetTriggerVibrationEXT
-`public static bool SetTriggerVibrationEXT` is a new method for `GamePad` that allows setting the speed of motors specifically found in the triggers - this is found in the Xbox One controller, for example. There is a matching `bool HasTriggerMotors` property in `GamePadCapabilities`.
+`public static bool SetTriggerVibrationEXT` is a new method for `GamePad` that allows setting the speed of motors specifically found in the triggers - this is found in the Xbox One controller, for example. There is a matching `bool HasTriggerVibrationMotorsEXT` property in `GamePadCapabilities`.
 
 The function is used in exactly the same way as `SetVibration`, so wherever you have a SetVibration in your game you will probably want a SetTriggerVibrationEXT call as well, should you choose to support trigger-specific haptics.
 
