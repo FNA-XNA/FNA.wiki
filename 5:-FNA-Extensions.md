@@ -104,7 +104,7 @@ Paddle4EXT =	0x00080000,
 TouchPadEXT =	0x00100000
 ```
 
-Polling these works the same way as the other buttons, call `GamePadState.IsButtonDown/IsButtonUp` to check for them. Note that we did NOT add properties to the GamePadButtons struct, nor did we add a new GamePadState struct, but we did add them to `GamePadCapabilities`.
+Polling these works the same way as the other buttons, call `GamePadState.IsButtonDown/IsButtonUp` to check for them. Note that we did NOT add properties to the GamePadButtons struct, nor did we add a new GamePadState struct, but we did add matching properties to `GamePadCapabilities`.
 
 ### FNALoggerEXT
 `public static class Microsoft.Xna.Framework.FNALoggerEXT` is a new class that exposes FNA's internal logging system. Simply assign the Log functions inside to use your own logging system, if desired.
