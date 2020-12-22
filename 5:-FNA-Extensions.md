@@ -78,7 +78,7 @@ public void UpdateLightBar()
 The function is used in exactly the same way as `SetVibration`, so wherever you have a SetVibration in your game you will probably want a SetTriggerVibrationEXT call as well, should you choose to support trigger-specific haptics.
 
 #### GetGyroEXT/GetAccelerometerEXT
-`public static bool GetGyroEXT/GetAccelerometerEXT` are new methods for `GamePad` that polls the state of a gyro in a controller, should one exist (the PS4 and Switch controllers have one, for example). There are matching `bool HasGyroEXT/HasAccelerometerEXT` properties in `GamePadCapabilities`.
+`public static bool GetGyroEXT/GetAccelerometerEXT` are new methods for `GamePad` that poll the state of a gyro in a controller, should they exist (the PS4 and Switch controllers have them, for example). There are matching `bool HasGyroEXT/HasAccelerometerEXT` properties in `GamePadCapabilities`.
 
 To use the extensions:
 ```
