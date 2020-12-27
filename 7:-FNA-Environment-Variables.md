@@ -124,3 +124,5 @@ This variable is accessible to users by passing `/glprofile:compatibility` as a 
 
 ### FNA3D_VULKAN_FORCE_MAILBOX_VSYNC
 "Mailbox" vsync is effectively triple-buffer vsync - no tearing is present, but presentation does not wait for vblank, it simply stages the finished frame and continues immediately, allowing for high framerates and low latency without having to trade off a constant tear line on the screen. This has a very narrow use case and is not recommended unless you absolutely know what you're doing!
+
+This variable is accessible to users by passing `/forcemailboxvsync:1` as a launch option.
