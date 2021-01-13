@@ -15,6 +15,7 @@ FNA3D:
 - [FNA3D_OPENGL_FORCE_ES3](#fna3d_opengl_force_es3)
 - [FNA3D_OPENGL_FORCE_CORE_PROFILE](#fna3d_opengl_force_core_profile)
 - [FNA3D_OPENGL_FORCE_COMPATIBILITY_PROFILE](#fna3d_opengl_force_compatibility_profile)
+- [FNA3D_VULKAN_MEMORY_REQUIREMENT](#fna3d_vulkan_memory_requirement)
 - [FNA3D_VULKAN_FORCE_MAILBOX_VSYNC](#fna3d_vulkan_force_mailbox_vsync)
 
 ***
@@ -121,6 +122,22 @@ This variable is accessible to users by passing `/glprofile:core` as a launch op
 Some devices (i.e. NVIDIA Tegra) will default to either an OpenGL ES context or a modern OpenGL context that is incompatible with certain legacy OpenGL features. However, sometimes those devices will support the context version that FNA3D tries to aim for, so this variable exists to let developers attempt a 2.1 Compatibility context for those situations. That said, if your device wants a context version that your data isn't compatible with, try fixing the data at some point!
 
 This variable is accessible to users by passing `/glprofile:compatibility` as a launch option.
+
+### FNA3D_VULKAN_MEMORY_REQUIREMENT
+Vulkan, unlike OpenGL, does not do any memory management for the application whatsoever - the developer is effectively required to write their own malloc(). As a result, there is no marshaling between dedicated GPU memory and host memory, which today's applications almost universally depend on! What might seem like a low VRAM requirement with OpenGL will be astronomical with Vulkan, because the OpenGL driver was secretly storing your buffer/texture data in system memory the whole time.
+
+Writing a video memory manager that does effective marshaling is borderline impossible, so FNA3D Vulkan simply uses the GPU's preferred memory location (VRAM for dedicated, host RAM for integrated). In either case, the requirements are extremely high - by default, we require 8GB VRAM to use Vulkan at all! This is arguably not enough (seriously), but it seemed to be okay when we tested the Vulkan renderer with the FNA catalog.
+
+If you would like to set the requirement to a lower (or higher!) number, this variable allows you to override our default. The number is interpreted in GB, so to set your VRAM requirement to 4GB...
+
+```
+if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("FNA3D_VULKAN_MEMORY_REQUIREMENT")))
+{
+    Environment.SetEnvironmentVariable("FNA3D_VULKAN_MEMORY_REQUIREMENT", "4");
+}
+```
+
+End users can also access this variable, but they should modify this value at their own risk - when using Vulkan, out-of-memory crashes are extremely common unless you know the game's video memory layout down to the individual byte.
 
 ### FNA3D_VULKAN_FORCE_MAILBOX_VSYNC
 "Mailbox" vsync is effectively triple-buffer vsync - no tearing is present, but presentation does not wait for vblank, it simply stages the finished frame and continues immediately, allowing for high framerates and low latency without having to trade off a constant tear line on the screen. This has a very narrow use case and is not recommended unless you absolutely know what you're doing!
