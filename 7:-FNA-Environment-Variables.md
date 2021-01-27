@@ -126,14 +126,14 @@ This variable is accessible to users by passing `/glprofile:compatibility` as a 
 ### FNA3D_VULKAN_MEMORY_REQUIREMENT
 Vulkan, unlike OpenGL, does not do any memory management for the application whatsoever - the developer is effectively required to write their own malloc(). As a result, there is no marshaling between dedicated GPU memory and host memory, which today's applications almost universally depend on! What might seem like a low VRAM requirement with OpenGL will be astronomical with Vulkan, because the OpenGL driver was secretly storing your buffer/texture data in system memory the whole time.
 
-Writing a video memory manager that does effective marshaling is borderline impossible, so FNA3D Vulkan simply uses the GPU's preferred memory location (VRAM for dedicated, host RAM for integrated). In either case, the requirements are extremely high - by default, we require 8GB VRAM to use Vulkan at all! This is arguably not enough (seriously), but it seemed to be okay when we tested the Vulkan renderer with the FNA catalog.
+Writing a video memory manager that does effective marshaling is borderline impossible, so FNA3D Vulkan simply uses the GPU's preferred memory location (VRAM for dedicated, host RAM for integrated). In either case, the requirements are extremely high - by default, we require 4GB VRAM to use Vulkan at all! This is arguably not enough (seriously), but it seemed to be okay when we tested the Vulkan renderer with the FNA catalog.
 
-If you would like to set the requirement to a lower (or higher!) number, this variable allows you to override our default. The number is interpreted in GB, so to set your VRAM requirement to 4GB...
+If you would like to set the requirement to a lower (or higher!) number, this variable allows you to override our default. The number is interpreted in GB, so to set your VRAM requirement to 2GB...
 
 ```
 if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("FNA3D_VULKAN_MEMORY_REQUIREMENT")))
 {
-    Environment.SetEnvironmentVariable("FNA3D_VULKAN_MEMORY_REQUIREMENT", "4");
+    Environment.SetEnvironmentVariable("FNA3D_VULKAN_MEMORY_REQUIREMENT", "2");
 }
 ```
 
