@@ -17,6 +17,7 @@ FNA3D:
 - [FNA3D_OPENGL_FORCE_COMPATIBILITY_PROFILE](#fna3d_opengl_force_compatibility_profile)
 - [FNA3D_VULKAN_MEMORY_REQUIREMENT](#fna3d_vulkan_memory_requirement)
 - [FNA3D_VULKAN_FORCE_MAILBOX_VSYNC](#fna3d_vulkan_force_mailbox_vsync)
+- [FNA3D_VULKAN_PIPELINE_CACHE_FILE_NAME](#fna3d_vulkan_pipeline_cache_file_name)
 
 ***
 
@@ -143,3 +144,8 @@ End users can also access this variable, but they should modify this value at th
 "Mailbox" vsync is effectively triple-buffer vsync - no tearing is present, but presentation does not wait for vblank, it simply stages the finished frame and continues immediately, allowing for high framerates and low latency without having to trade off a constant tear line on the screen. This has a very narrow use case and is not recommended unless you absolutely know what you're doing!
 
 This variable is accessible to users by passing `/forcemailboxvsync:1` as a launch option.
+
+### FNA3D_VULKAN_PIPELINE_CACHE_FILE_NAME
+To improve loading performance, FNA3D saves Vulkan pipeline objects to a file. This cache is hardware- and driver-specific, so expect a recompile any time the graphics hardware changes in any way.
+
+For debug builds we save to the game folder, and for release builds we save to a separate `FNA3D/` folder where app data is traditionally stored. You can set this to any path you want as long as you set it as soon as the program starts.
