@@ -21,7 +21,7 @@ This is the full list of extensions found in FNA and how they should be used:
 - [SetDataPointerEXT](#setdatapointerext)
 - [PointListEXT](#pointlistext)
 - [ColorBgraEXT](#colorbgraext)
-- [AudioTrackEXT](#audiotrackext)
+- [SetAudioTrackEXT](#setaudiotrackext)
 - [FingerIdEXT](#FingerIdEXT)
 
 ***
