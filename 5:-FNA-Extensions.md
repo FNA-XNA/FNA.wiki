@@ -21,6 +21,7 @@ This is the full list of extensions found in FNA and how they should be used:
 - [SetDataPointerEXT](#setdatapointerext)
 - [PointListEXT](#pointlistext)
 - [ColorBgraEXT](#colorbgraext)
+- [AudioTrackEXT](#audiotrackext)
 - [FingerIdEXT](#FingerIdEXT)
 
 ***
@@ -368,6 +369,11 @@ While FNA supports rendering point vertex data, note that the feature is very st
 
 ### ColorBgraEXT
 `ColorBgraEXT` is an additional enum value for SurfaceFormat that allows the use of BGRA8 texture data, rather than SurfaceFormat.Color's RGBA8 format. This is likely only useful if you are preserving data packed by the XNA 3.1 content pipeline.
+
+### SetAudioTrackEXT
+`public void SetAudioTrackEXT(int track)` is a new method for Video that enables support for multiple audio tracks in a single video file. This is useful for supporting multiple languages without having to duplicate video data.
+
+Note that this function may have some delay when set mid-stream, as the decoder may need to complete its current audio packet before moving to the new track. To ensure a 100% clean track, call this before calling `VideoPlayer.Play()`!
 
 ### FingerIdEXT
 `public int GestureSample.FingerIdEXT` and `public int GestureSample.FingerId2EXT` are new properties for GestureSample that allow you to determine exactly which touch finger(s) were involved in the gesture. 
