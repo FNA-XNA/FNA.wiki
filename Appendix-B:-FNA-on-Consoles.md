@@ -10,7 +10,7 @@ As of FNA 18.10, FNA supports deploying to Xbox One (via UWP) and Nintendo Switc
 Reference FNA.Core when building a UWP-compatible version of your game. Your minimum version will be 10.0.16299.
 
 ### Building fnalibs
-[SDL Hg](https://hg.libsdl.org/SDL/), FNA3D, FAudio, and Theorafile all have VisualC-WinRT folders with UWP projects. Compile, grab the DLLs, add them to your project.
+[SDL](https://github.com/libsdl-org/SDL/), FNA3D, FAudio, and Theorafile all have VisualC-WinRT folders with UWP projects. Compile, grab the DLLs, add them to your project.
 
 ### Code Differences
 Your code should be able to stay the same except for the Main function. You do not need a XAML app wrapper or whatever it is Microsoft is currently trying to make everyone use:
