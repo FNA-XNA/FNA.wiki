@@ -15,7 +15,6 @@ FNA3D:
 - [FNA3D_OPENGL_FORCE_ES3](#fna3d_opengl_force_es3)
 - [FNA3D_OPENGL_FORCE_CORE_PROFILE](#fna3d_opengl_force_core_profile)
 - [FNA3D_OPENGL_FORCE_COMPATIBILITY_PROFILE](#fna3d_opengl_force_compatibility_profile)
-- [FNA3D_VULKAN_MEMORY_REQUIREMENT](#fna3d_vulkan_memory_requirement)
 - [FNA3D_VULKAN_FORCE_MAILBOX_VSYNC](#fna3d_vulkan_force_mailbox_vsync)
 - [FNA3D_VULKAN_PIPELINE_CACHE_FILE_NAME](#fna3d_vulkan_pipeline_cache_file_name)
 
