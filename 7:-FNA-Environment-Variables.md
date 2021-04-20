@@ -17,6 +17,7 @@ FNA3D:
 - [FNA3D_OPENGL_FORCE_COMPATIBILITY_PROFILE](#fna3d_opengl_force_compatibility_profile)
 - [FNA3D_VULKAN_FORCE_MAILBOX_VSYNC](#fna3d_vulkan_force_mailbox_vsync)
 - [FNA3D_VULKAN_PIPELINE_CACHE_FILE_NAME](#fna3d_vulkan_pipeline_cache_file_name)
+- [FNA3D_VULKAN_DEVICE_LOCAL_HEAP_USAGE_FACTOR](#fna3d_vulkan_device_local_heap_usage_factor)
 
 ***
 
@@ -132,3 +133,8 @@ This variable is accessible to users by passing `/forcemailboxvsync:1` as a laun
 To improve loading performance, FNA3D saves Vulkan pipeline objects to a file. This cache is hardware- and driver-specific, so expect a recompile any time the graphics hardware changes in any way.
 
 For debug builds we save to the game folder, and for release builds we save to a separate `FNA3D/` folder where app data is traditionally stored. You can set this to any path you want as long as you set it as soon as the program starts.
+
+### FNA3D_VULKAN_DEVICE_LOCAL_HEAP_USAGE_FACTOR
+Vulkan puts 100% of the memory management responsibilities on the application, rather than the driver. Because of this, we also have to manage memory from all of its possible locations, including memory on the "host" (CPU memory) and memory that is "device-local" (GPU memory). This distinction has a dramatic effect on the behavior of games, particularly the variations in available device-local memory, so this variable exists to emulate low-VRAM situations for debugging possible issues with the memory allocator and defragmenter.
+
+This value can be set between 0.0 and 1.0, representing the percentage of VRAM that you want to restrict the FNA3D device to. Note that this is _very_ much a developer-only tool, do not use this unless you're trying to diagnose Vulkan memory allocation bugs!
