@@ -1,6 +1,6 @@
 At some point you will likely want to _ship_ your FNA game to customers, so here's a guide to shipping your game in a way that is hassle-free for players:
 
-- [Overall System Requirements](#overallsystemrequirements)
+- [Overall System Requirements](#overall-system-requirements)
 - [Windows](#windows)
 - [GNU/Linux](#gnulinux)
 - [macOS](#macos)
