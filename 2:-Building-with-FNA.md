@@ -21,11 +21,11 @@ Once all of the projects have been made and are linking to FNA, your solution sh
 While we do our best to support 100% of the XNA content available, there are a few notable exceptions due to both technical and legal obstacles.
 
 #### 2a. About Effect Support
-FNA uses MojoShader to parse and rebuild Effect shaders to non-D3D graphics APIs. This allows us to use the original XNB-packed Effects built by XNA and `fx_2_0` effect binaries built by [the DirectX SDK's Effect compiler](https://msdn.microsoft.com/en-us/library/windows/desktop/bb232919.aspx).
+FNA uses MojoShader to parse and rebuild Effect shaders to non-D3D graphics APIs. This allows us to use the original XNB-packed Effects built by XNA and `fx_2_0` effect binaries built by [the DirectX SDK's Effect compiler](https://msdn.microsoft.com/en-us/library/windows/desktop/bb232919.aspx). However, there are exactly three caveats to this:
 
-The only notable incompatibility is that we do not attempt to undo half-pixel offsets applied by the game's shaders. If you don't know what this is, don't worry. If you do know what this is and have applied them in your engine, simply remove them from the FNA version of your game and it should visually match D3D without any problems.
-
-Another half-pixel-like issue present is in the VPOS attribute; D3D9 puts the VPOS at integer values while all other graphics APIs put it at half-pixel values (in contrast to the half-pixel offset described above, where it's the exact opposite). If you find that VPOS isn't acting as expected, take the input VPOS value and `floor()` it before doing anything else in the shader.
+- We do not attempt to undo half-pixel offsets applied by the game's shaders. If you don't know what this is, don't worry. If you do know what this is and have applied them in your engine, simply remove them from the FNA version of your game and it should visually match D3D without any problems.
+- Another half-pixel-like issue present is in the VPOS attribute; D3D9 puts the VPOS at integer values while all other graphics APIs put it at half-pixel values (in contrast to the half-pixel offset described above, where it's the exact opposite). If you find that VPOS isn't acting as expected, take the input VPOS value and `floor()` it before doing anything else in the shader.
+- For maximum compatibility, vertex input layouts must match the vertex shader input parameters _exactly_. D3D9 and OpenGL would quietly drop input streams that were unused in the vertex shader, but newer graphics APIs like D3D11 and Vulkan are far more strict about this. For example, if your vertex shader expects a `TEXCOORD0` input, but your VertexDeclaration does not include a TextureCoordinate with index 0, this is a hard error unless you forcibly use the OpenGL renderer exclusively.
 
 #### 2b. Rebuilding WMA/WMV Files
 XNA uses Windows Media Player for the `Song` and the `VideoPlayer` implementations. Obviously we cannot use this in a multiplatform reimplementation, so currently we do not support WMA/WMV files. Instead, we support [Ogg Vorbis](http://www.vorbis.com/) for audio and [Ogg Theora](http://www.theora.org/) for video.
