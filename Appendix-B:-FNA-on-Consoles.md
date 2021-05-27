@@ -2,6 +2,7 @@ As of FNA 18.10, FNA supports deploying to Xbox One (via UWP) and Nintendo Switc
 
 - [Xbox One](#xbox-one)
 - [Nintendo Switch](#nintendo-switch)
+- [PlayStation 4](#playstation-4)
 
 ***
 
@@ -136,3 +137,9 @@ Even if you do not support resizable windows, you need to be prepared for resize
 Unless you're working with savedata, using `System.IO.File` is highly discouraged. (And even then, savedata was supposed to be done with `Microsoft.Xna.Framework.Storage` in the XBLIG world). If you're loading files with `File.Open` specifically, your game may not even work on PC because the player may have the game installed in a location without write permissions!
 
 To load files, use `TitleContainer.OpenStream` instead. Save data should be handled with `Microsoft.Xna.Framework.Storage`, but if you already have established savedata out in the wild, isolate your filesystem calls as much as possible. Lord knows how many times I've done this to make Linux savedata not go directly in `$HOME`...
+
+## PlayStation 4
+
+FNA for PlayStation 4 (and 5) is in extremely early days - we are currently working on SDL support, with FNA3D support to come afterward. Once SDL is ready, FAudio will automatically be available for PlayStation targets. Theorafile works as-is, and we have both Mono and BRUTE as available .NET AOT runtimes that are ready to go.
+
+If you are a licensee, please get in touch!
