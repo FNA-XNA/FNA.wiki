@@ -67,7 +67,7 @@ As a reminder, while MonoGame targets each platform with a different project ver
 | Nintendo Switch [1]| :heavy_check_mark:    | :heavy_check_mark: |
 | Xbox One UWP       | :heavy_check_mark:    | :heavy_check_mark: |
 | Xbox One XDK       | :x:                   | :heavy_check_mark: |
-| PlayStation 4      | :x:                   | :heavy_check_mark: |
+| PlayStation 4      | :construction:        | :heavy_check_mark: |
 | Android            | :x:[2]                | :heavy_check_mark: |
 | Google Stadia      | :heavy_check_mark:    | :heavy_check_mark: |
 
