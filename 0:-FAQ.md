@@ -7,7 +7,7 @@
 - [I have a bug when running on VirtualBox...](#i-have-a-bug-when-running-on-virtualbox-and-)
 - [I have a bug when running on .NET Core...](#i-have-a-bug-when-running-on-net-core-and-)
 - [I have a bug when running on system Mono...](#i-have-a-bug-when-running-on-system-mono-and-)
-- [Why does the fnalibs.tar.bz2 link give me a 404 error?](#why-does-the-fnalibstarbz2-link-give-me-a-404-error)
+- [Why do the FNA download links give me a 404 error?](#why-do-the-fna-download-links-give-me-a-404-error)
 - [What happens if I ask a question that's answered in this wiki?](#what-happens-if-i-ask-a-question-thats-answered-in-this-wiki)
 
 ***
@@ -50,7 +50,7 @@ The biggest problem _by far_ is that DllMap is not supported by CoreCLR, meaning
 ## I have a bug when running on system Mono, and-
 Your LD_LIBRARY_PATH is busted. Delete your output's copy of libSDL2-2.0.so.0 and be sure your distribution provides the latest stable SDL release. For shipping builds, [use MonoKickstart](https://github.com/FNA-XNA/FNA/wiki/3:-Distributing-FNA-Games#gnulinux), do NOT use system dependencies!
 
-## Why does the fnalibs.tar.bz2 link give me a 404 error?
+## Why do the FNA download links give me a 404 error?
 Your browser intentionally broke http links without providing the user with an appropriate error message. Consider using a better web browser, or using `curl` directly.
 
 ## What happens if I ask a question that's answered in this wiki?
