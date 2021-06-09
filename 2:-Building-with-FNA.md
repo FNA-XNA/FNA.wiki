@@ -21,7 +21,7 @@ Once all of the projects have been made and are linking to FNA, your solution sh
 While we do our best to support 100% of the XNA content available, there are a few notable exceptions due to both technical and legal obstacles.
 
 #### 2a. About Effect Support
-FNA uses MojoShader to parse and rebuild Effect shaders to non-D3D graphics APIs. This allows us to use the original XNB-packed Effects built by XNA and `fx_2_0` effect binaries built by [the DirectX SDK's Effect compiler](https://msdn.microsoft.com/en-us/library/windows/desktop/bb232919.aspx). However, there are exactly three caveats to this:
+FNA uses MojoShader to parse and rebuild Effect shaders to non-D3D graphics APIs. This allows us to use the original XNB-packed Effects built by XNA and `fx_2_0` effect binaries built by [FXC](https://msdn.microsoft.com/en-us/library/windows/desktop/bb232919.aspx), the Effect compiler from the [June 2010 DirectX SDK](https://www.microsoft.com/en-us/download/details.aspx?id=6812). However, there are exactly three caveats to this:
 
 - We do not attempt to undo half-pixel offsets applied by the game's shaders. If you don't know what this is, don't worry. If you do know what this is and have applied them in your engine, simply remove them from the FNA version of your game and it should visually match D3D without any problems.
 - Another half-pixel-like issue present is in the VPOS attribute; D3D9 puts the VPOS at integer values while all other graphics APIs put it at half-pixel values (in contrast to the half-pixel offset described above, where it's the exact opposite). If you find that VPOS isn't acting as expected, take the input VPOS value and `floor()` it before doing anything else in the shader.
