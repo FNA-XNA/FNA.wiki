@@ -1,5 +1,6 @@
 - [How can I financially contribute to FNA's development?](#)
 - [What is the difference between FNA and MonoGame?](#what-is-the-difference-between-fna-and-monogame)
+- [What development environments are supported?](#what-development-environments-are-supported)
 - [Where is the NuGet package?](#where-is-the-nuget-package)
 - [Where is PlayStation support?](#where-is-playstation-support)
 - [Where is Android support?](#where-is-android-support)
@@ -17,6 +18,16 @@ Currently the only way is through [GitHub Sponsors](https://github.com/sponsors/
 
 ## What is the difference between FNA and MonoGame?
 Please read the documentation regarding [compatibility between the two](https://github.com/FNA-XNA/FNA/wiki/Appendix-D:-MonoGame-Compatibility). For any deeper comparison, the only way to know the difference is to run both of them yourself.
+
+## What development environments are supported?
+The only officially supported environments are the following:
+
+- MonoDevelop on Fedora Workstation using the mono-project.com repository, targeting .NET Framework
+- Visual Studio 2010+ on Windows, targeting .NET Framework
+- The very latest Visual Studio on Windows 10, targeting UWP
+- Visual Studio for Mac, targeting iOS/tvOS
+
+_All_ other environments and runtimes are unsupported and should not be used. Yes, this includes Visual Studio Code and .NET 5. Yes, the lead developer uses vim and a terminal calling msbuild manually, it's still not supported.
 
 ## Where is the NuGet package?
 FNA and its sublibraries do not use NuGet in any capacity. We _strongly_ recommend avoiding NuGet in general, and for FNA we recommend adding FNA.csproj (or FNA.Core.csproj, if the platform only has .NET Standard) directly to your solution. FNA itself compiles almost instantly, and debug builds are incredibly valuable to have during development.
