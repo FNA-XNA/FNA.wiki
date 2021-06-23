@@ -23,7 +23,7 @@ Please read the documentation regarding [compatibility between the two](https://
 The only officially supported environments are the following:
 
 - MonoDevelop on Fedora Workstation using the mono-project.com repository, targeting .NET Framework
-- Visual Studio 2010+ on Windows, targeting .NET Framework
+- Visual Studio 2010-2019 on Windows, targeting .NET Framework
 - The very latest Visual Studio on Windows 10, targeting UWP
 - Visual Studio for Mac, targeting iOS/tvOS
 
