@@ -1,4 +1,4 @@
-As of version 2021.8, FNA has experimental support for .NET 5+.
+As of version 21.08, FNA has experimental support for .NET 5+.
 
 If you choose to target this runtime, then aside from [the small list of features](https://docs.microsoft.com/en-us/dotnet/core/porting/net-framework-tech-unavailable) not supported by CoreCLR, all of your game code should remain exactly the same as it is on .NET Framework and Mono. However, the process of building and deploying applications is substantially different, so please read our instructions thoroughly when setting up your development environment and/or publishing builds.
 
