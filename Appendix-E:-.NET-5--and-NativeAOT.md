@@ -104,7 +104,7 @@ Even though we're AOT-compiling the project, we still recommend dynamically link
 
 FNA3D, FAudio, and Theorafile can be linked in their entirety, but SDL2 is a special case, since some of its public APIs that are only available on particular platforms. In order to ensure we don't link with any platform-specific SDL APIs, we have written [a small program](https://gist.github.com/flibitijibibo/ff5b81326573fb60ced8ed93b6d75485) that automatically generates a list of all cross-platform functions. The NativeAOT toolchain will consume this and only link the functions listed.
 
-If you don't want to run the program yourself, you can just download the latest list that we've generated from here: [SDLApis.txt](https://github.com/TheSpydog/flotilla/blob/master/SpaceShooter/SDLApis.txt). Then place it in the same directory as the .csproj.
+If you don't want to run the program yourself, you can just download the latest list that we've generated from here: [SDLApis.txt](https://gist.github.com/TheSpydog/53ce4216a1ed5455dbb99d25ed2c6c6c). Then place the file in the same directory as the .csproj.
 
 Finally, to actually link the fnalibs, follow these platform-specific instructions:
 
