@@ -88,6 +88,10 @@ All that should change is your `Main.cs`:
 		// Enable high DPI "Retina" support. Trust us, you'll want this.
 		Environment.SetEnvironmentVariable("FNA_GRAPHICS_ENABLE_HIGHDPI", "1");
 
+		// Keep mouse and touch input separate.
+		SDL.SDL_SetHint(SDL.SDL_HINT_MOUSE_TOUCH_EVENTS, "0");
+		SDL.SDL_SetHint(SDL.SDL_HINT_TOUCH_MOUSE_EVENTS, "0");
+
 		realArgs = args;
 		SDL2.SDL.SDL_UIKitRunApp(0, IntPtr.Zero, FakeMain);
 	}
