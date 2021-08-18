@@ -64,7 +64,7 @@ We have done our best to support .NET 5 [experimentally](https://github.com/FNA-
 Your LD_LIBRARY_PATH is busted. Delete your output's copy of libSDL2-2.0.so.0 and be sure your distribution provides the latest stable SDL release. For shipping builds, [use MonoKickstart](https://github.com/FNA-XNA/FNA/wiki/3:-Distributing-FNA-Games#gnulinux), do NOT use system dependencies!
 
 ## Why do the FNA download links give me a 404 error?
-Your browser intentionally broke http links without providing the user with an appropriate error message. Consider using a better web browser, or using `curl` directly.
+Your browser intentionally broke http links without providing the user with an appropriate error message. Sometimes you can get around this by right clicking the URL and clicking Save Link As (or your browser's equivalent). Consider using a better web browser, or using `curl` directly.
 
 ## What happens if I ask a question that's answered in this wiki?
 \**Bubs voice*\* That'll be [five dollars](https://github.com/sponsors/flibitijibibo/). No, this isn't a joke. Expect a link to the sponsors page for each of your requests.
