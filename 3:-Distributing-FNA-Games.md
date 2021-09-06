@@ -244,3 +244,5 @@ One extra note: If for some reason you want to codesign your app (**this is opti
 </dict>
 </plist>
 ```
+
+When signing for Steam, the first key should be `false`, otherwise it won't be able to detect when Steam is running.
