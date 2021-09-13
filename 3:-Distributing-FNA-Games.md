@@ -192,9 +192,9 @@ flibitGame.app/
 		MacOS/
 			flibitGame
 			osx/
-			steam_appid.txt
 		Resources/
 			vulkan/
+			steam_appid.txt
 			monoconfig
 			monomachineconfig
 			mscorlib.dll, System.dll, blah blah
