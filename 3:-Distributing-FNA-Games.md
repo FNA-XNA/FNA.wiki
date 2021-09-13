@@ -138,7 +138,7 @@ At this point, we're now ready for the Mac-specific data. No, seriously, we have
 
 First, you will need to put a `.icns` file in the `Resources/` folder. An icns file can be generated with any image using this website:
 
-http://iconverticons.com/online/
+https://cloudconvert.com/png-to-icns
 
 It is _strongly_ recommended that you use an image that is at least 512x512 in size. For certification, Apple actually requires a 4096x4096 image for your icon!
 
