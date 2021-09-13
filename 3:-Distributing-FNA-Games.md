@@ -67,7 +67,9 @@ flibitGame.bin.x86_64
 
 You can optionally name it just `flibitGame` with no extension, if you prefer that for whatever reason.
 
-To package your non-Steam version for Linux, download this MojoSetup packaging environment:
+Once this is finished, you are ready to upload via [SteamPipe](https://partner.steamgames.com/doc/sdk/uploading), [butler](https://itch.io/docs/butler/), or the [GOG Galaxy builder](https://docs.gog.com/bc-build-game/).
+
+If you want a standalone installer (this is not necessary these days), download the MojoSetup packaging environment:
 
 http://www.flibitijibibo.com/flibitMojoSetup.tar.bz2
 
@@ -212,7 +214,9 @@ flibitGame.app/
 			etc...
 ```
 
-Once you've compiled all of this together, you should have a working app bundle! FINALLY! Place your app bundle and any other items you want to include with your game into a folder, then package your non-Steam versions with the terminal:
+Once you've compiled all of this together, you should have a working app bundle! FINALLY! Place your app bundle and any other items you want to include with your game into a folder, then you are ready to upload via [SteamPipe](https://partner.steamgames.com/doc/sdk/uploading), [butler](https://itch.io/docs/butler/), or the [GOG Galaxy builder](https://docs.gog.com/bc-build-game/).
+
+If you want a standalone package (this is not necessary these days), you can create a disk image with the terminal:
 
 ```
 hdiutil create -fs HFS+ -srcfolder MyGame MyGame-mmddyyyy.dmg
