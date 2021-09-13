@@ -69,16 +69,6 @@ You can optionally name it just `flibitGame` with no extension, if you prefer th
 
 Once this is finished, you are ready to upload via [SteamPipe](https://partner.steamgames.com/doc/sdk/uploading), [butler](https://itch.io/docs/butler/), or the [GOG Galaxy builder](https://docs.gog.com/bc-build-game/).
 
-If you want a standalone installer (this is not necessary these days), download the MojoSetup packaging environment:
-
-http://www.flibitijibibo.com/flibitMojoSetup.tar.bz2
-
-Inside, you will find an `examplegame/` folder. My recommendation is to just rip that folder off senseless, and when it's ready, simply run `./build.sh yourgame` and an installer will be generated.
-
-MojoSetup packages are self-extracting zipfiles that provide a user interface to install the game to any location the user wants. It also provides an uninstall script, found in the game folder after installing. Users that don't want to install anything can simply `unzip` the package and get the game out of the `data/` folder.
-
-Note that when a user downloads a MojoSetup package via http, they'll likely need to add executable permissions to the file in order to run the installer. Running `chmod +x examplegame-installer` after downloading should resolve this.
-
 ### macOS
 Download the latest version of MonoKickstart:
 
@@ -215,12 +205,6 @@ flibitGame.app/
 ```
 
 Once you've compiled all of this together, you should have a working app bundle! FINALLY! Place your app bundle and any other items you want to include with your game into a folder, then you are ready to upload via [SteamPipe](https://partner.steamgames.com/doc/sdk/uploading), [butler](https://itch.io/docs/butler/), or the [GOG Galaxy builder](https://docs.gog.com/bc-build-game/).
-
-If you want a standalone package (this is not necessary these days), you can create a disk image with the terminal:
-
-```
-hdiutil create -fs HFS+ -srcfolder MyGame MyGame-mmddyyyy.dmg
-```
 
 One extra note: If for some reason you want to codesign your app (**this is optional**), you will want to have this in an `entitlements.plist` file when signing:
 
