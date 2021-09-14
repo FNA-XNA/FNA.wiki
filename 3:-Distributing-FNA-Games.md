@@ -52,7 +52,7 @@ In the precompiled/ folder you will notice the following:
 * Lots and lots of DLL files.
 	* If you don't know which ones you need, just use them all.
 
-What you're going to do is place the game itself into the same folder as these Kick/DLL files, and you're also going to put the `lib64/` folder from the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA#2-download-native-libraries) into this folder. Any other native libaries you have will go into the `lib64/` folder (for example, if you're using Steamworks.NET, you would put libsteam_api.so in that folder).
+What you're going to do is place the game itself into the same folder as these Kick/DLL files, and you're also going to put the `lib64/` folder (NOT ITS CONTENTS) from the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA#2-download-native-libraries) next to your game files. Any other native libaries you have will also go into the `lib64/` folder (for example, if you're using Steamworks.NET, you would put libsteam_api.so in that folder).
 
 These files you're looking at are a highly compacted Mono runtime that will be executing the C# assemblies, just as .NET would on Windows. The upside is, there are no system dependencies - the whole runtime is in this one folder, and all the native dependencies are in the lib folder. Convenient!
 
@@ -94,7 +94,7 @@ flibitGame.app/
 		Resources/
 ```
 
-Next, you will put `kick.bin.osx` into the `MacOS/` folder and rename it to the name of your main EXE. For example, for `flibitGame.exe` you will name it `flibitGame`, no extension. Next to that you will put the `osx/` folders from the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA#2-download-native-libraries). The `vulkan/` folder from fnalibs.tar.bz2 will go in the `Resources/` folder. Any other native libraries you have will go in the `osx/` folder (for example, if you're using Steamworks.NET, you would put libsteam_api.dylib in the `osx/` folder). Lastly, if you're shipping on Steam, you will put your `steam_appid.txt` file in `Resources/`.
+Next, you will put `kick.bin.osx` into the `MacOS/` folder and rename it to the name of your main EXE. For example, for `flibitGame.exe` you will name it `flibitGame`, no extension. Next to that you will put the `osx/` folder (NOT ITS CONTENTS) from the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA#2-download-native-libraries). The `vulkan/` folder from fnalibs.tar.bz2 will go in the `Resources/` folder. Any other native libraries you have will also go in the `osx/` folder (for example, if you're using Steamworks.NET, you would put libsteam_api.dylib in the `osx/` folder). Lastly, if you're shipping on Steam, you will put your `steam_appid.txt` file in `Resources/`.
 
 So now your bundle should look like this:
 
