@@ -3,6 +3,7 @@ At some point you will likely want to _ship_ your FNA game to customers, so here
 - [Overall System Requirements](#overall-system-requirements)
 - [Windows](#windows)
 - [GNU/Linux](#gnulinux)
+    - [Single-Assembly Portability and Steam](#single-assembly-portability-and-steam)
 - [macOS](#macos)
 
 ***
@@ -29,6 +30,8 @@ Graphics (Recommended): Metal support
 Other: SDL_GameController devices fully supported
 ```
 
+***
+
 ### Windows
 Because you're no longer shipping with XNA, you no longer need to provide the XNA4 redist package. However, we strongly recommend shipping with the following redist packages:
 
@@ -36,6 +39,8 @@ Because you're no longer shipping with XNA, you no longer need to provide the XN
 * DirectX: This is needed for XInput support and the HLSL compiler, if the client machine is on Windows 7 or older.
 
 The native libraries needed by FNA are in the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA#2-download-native-libraries) under the `x86/` folder. The `x64/` folder will only apply if you add [64-bit support](https://github.com/FNA-XNA/FNA/wiki/4:-FNA-and-Windows-API#64-bit-support) to your Windows version.
+
+***
 
 ### GNU/Linux
 
@@ -68,6 +73,22 @@ flibitGame.bin.x86_64
 You can optionally name it just `flibitGame` with no extension, if you prefer that for whatever reason.
 
 Once this is finished, you are ready to upload via [SteamPipe](https://partner.steamgames.com/doc/sdk/uploading), [butler](https://itch.io/docs/butler/), or the [GOG Galaxy builder](https://docs.gog.com/bc-build-game/).
+
+#### Single-Assembly Portability and Steam
+
+When leveraging FNA's single-assembly portability, you can run a single binary on both Windows and Linux. For distribution, you still have to make two separate packages of roughly the same game.
+
+With Steam, however, there is a way to optimize this. If you architect your depots in the following manner...
+
+```
+Depot 4206901 - Shared Content, Windows + SteamOS + Linux
+Depot 4206902 - Windows Depot, Windows
+Depot 4206903 - Linux Depot, SteamOS + Linux
+```
+
+The idea is that you upload the x86/x64 DLLs to the second depot, the Linux MonoKickstart environment to the third depot, then upload _the entire rest of the game_ to the first depot. Because the folder layout is identical between the two, this means you can limit your upload process to a single depot, only updating the other two depots when updating FNA specifically. This dramatically reduces the workload and also reduces the chance for version sync issues! Sadly this only applies to Steam; itch and GOG do not have this feature.
+
+***
 
 ### macOS
 Download the latest version of MonoKickstart:
