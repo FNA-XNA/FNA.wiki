@@ -86,7 +86,7 @@ Depot 4206902 - Windows Depot, Windows
 Depot 4206903 - Linux Depot, SteamOS + Linux
 ```
 
-The idea is that you upload the x86/x64 DLLs to the second depot, the Linux MonoKickstart environment to the third depot, then upload _the entire rest of the game_ to the first depot. Because the folder layout is identical between the two, this means you can limit your upload process to a single depot, only updating the other two depots when updating FNA specifically. This dramatically reduces the workload and also reduces the chance for version sync issues! Sadly this only applies to Steam; itch and GOG do not have this feature.
+The idea is that you upload the Windows fnalibs to the second depot, the Linux fnalibs and MonoKickstart environment to the third depot, then upload _the entire rest of the game_ to the first depot. Because the folder layout is identical between the two, this means you can limit your upload process to a single depot, only updating the other two depots when updating FNA specifically. This dramatically reduces the workload and also reduces the chance for version sync issues! Sadly this only applies to Steam; itch and GOG do not have this feature.
 
 ***
 
