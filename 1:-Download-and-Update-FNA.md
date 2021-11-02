@@ -6,7 +6,7 @@ If you are using an official zipped release of FNA, you only need to worry about
 FNA uses several Git submodules to access the source to additional libraries, such as SDL2# and FAudio. To fully download FNA, add the `--recursive` parameter to your `git clone` command:
 
 ```
-git clone --recursive git://github.com/FNA-XNA/FNA.git
+git clone --recursive https://github.com/FNA-XNA/FNA
 ```
 
 This will clone FNA, then clone all of the submodules into the appropriate locations.
