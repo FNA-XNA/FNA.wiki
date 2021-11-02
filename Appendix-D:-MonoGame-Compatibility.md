@@ -25,7 +25,7 @@ FNA and MonoGame are both compatible with almost all content built by the XNA Co
 ### Content Pipeline
 MonoGame has their own Content Pipeline tool, called MGCB. It is meant to act as a successor to the XNA Content Pipeline and generates separate content for every platform.
 
-FNA does not have and will not have its own Content Pipeline tool. The lead developer of FNA has [outlined his reasons for omitting this feature](http://flibitijibibo.com/xnacontent.html). You are STRONGLY encouraged to develop your own content tools, as they will be simpler, easier to use, more specialized and optimized, and will probably take a few days to make, unlike an XNA-like pipeline which would probably take years to complete.
+FNA does not have and will not have its own Content Pipeline tool. The lead developer of FNA has [outlined his reasons for omitting this feature](https://flibitijibibo.com/xnacontent.html). You are STRONGLY encouraged to develop your own content tools, as they will be simpler, easier to use, more specialized and optimized, and will probably take a few days to make, unlike an XNA-like pipeline which would probably take years to complete.
 
 That said, FNA is mostly compatible with MGCB, as MGCB creates data that is remarkably close to XNA-generated content (though it is not compatible with XNA). When building MGCB data for FNA, use the DesktopGL configuration.
 
