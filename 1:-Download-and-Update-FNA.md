@@ -26,7 +26,7 @@ Here's what we use and why:
 
 Currently, you can find the libraries precompiled here:
 
-http://fna.flibitijibibo.com/archive/fnalibs.tar.bz2
+https://fna.flibitijibibo.com/archive/fnalibs.tar.bz2
 
 This archive contains all of the native libraries for Windows, macOS, and Linux.
 
