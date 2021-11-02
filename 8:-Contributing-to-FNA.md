@@ -5,7 +5,7 @@ GitHub makes forking as easy as clicking a button. Here's when to click that but
 
 - When you're about to commit a patch
 
-Do NOT clutter up the [network](https://github.com/FNA-XNA/FNA/network) with pointless forks! Either write something or just use our repository. We promise that the clone that you have locally on your machine will never be forcibly updated by us unless you explicitly type `git pull` (that's how Git works!), and we will always have stable releases [archived](http://fna.flibitijibibo.com/archive/). The network graph is critical for tracking developers' changes, if too many forks exist then the feature is forcibly turned off by GitHub!
+Do NOT clutter up the [network](https://github.com/FNA-XNA/FNA/network) with pointless forks! Either write something or just use our repository. We promise that the clone that you have locally on your machine will never be forcibly updated by us unless you explicitly type `git pull` (that's how Git works!), and we will always have stable releases [archived](https://fna.flibitijibibo.com/archive/). The network graph is critical for tracking developers' changes, if too many forks exist then the feature is forcibly turned off by GitHub!
 
 ## Code Style
 * Line Endings: Unix newlines ('\n'), NOT Win32 newlines ('\r\n')!
