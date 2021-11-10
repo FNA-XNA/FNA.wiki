@@ -1,5 +1,6 @@
 - [How can I financially contribute to FNA's development?](#)
 - [What is the difference between FNA and MonoGame?](#what-is-the-difference-between-fna-and-monogame)
+- [I'm new to programming and-](#im-new-to-programming-and-)
 - [What development environments are supported?](#what-development-environments-are-supported)
 - [Where is the NuGet package?](#where-is-the-nuget-package)
 - [Where is PlayStation support?](#where-is-playstation-support)
@@ -18,6 +19,13 @@ Currently the only way is through [GitHub Sponsors](https://github.com/sponsors/
 
 ## What is the difference between FNA and MonoGame?
 Please read the documentation regarding [compatibility between the two](https://github.com/FNA-XNA/FNA/wiki/Appendix-D:-MonoGame-Compatibility). For any deeper comparison, the only way to know the difference is to run both of them yourself.
+
+## I'm new to programming and-
+Hi there! Glad you've taken an interest in programming. Please do not use FNA yet.
+
+While FNA is a programming tool, it is targeted specifically at experienced programmers. If you are not familiar with C# and msbuild (via Visual Studio, MonoDevelop, or maybe just the XML format?) you will not have a good experience.
+
+It is required that you learn at least the basics of the above, and also the difference between managed and native code, before using FNA.
 
 ## What development environments are supported?
 The only officially supported environments are the following:
