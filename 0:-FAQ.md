@@ -1,7 +1,7 @@
 - [How can I financially contribute to FNA's development?](#)
 - [What is the difference between FNA and MonoGame?](#what-is-the-difference-between-fna-and-monogame)
 - [I'm new to programming and-](#im-new-to-programming-and-)
-- [I was following a tutorial and-](#i-was-following-a-tutorial-and-)
+- [I was following a tutorial from Website X and-](#i-was-following-a-tutorial-from-website-x-and-)
 - [What development environments are supported?](#what-development-environments-are-supported)
 - [Where is the NuGet package?](#where-is-the-nuget-package)
 - [Where is PlayStation support?](#where-is-playstation-support)
@@ -28,7 +28,7 @@ While FNA is a programming tool, it is targeted specifically at experienced prog
 
 It is required that you learn at least the basics of the above, and also the difference between managed and native code, before using FNA.
 
-## I was following a tutorial and-
+## I was following a tutorial from Website X and-
 Unless it came directly from this wiki, do NOT use any third party documentation! Most tutorials are very poorly written and completely unmaintained; if there was a good tutorial we would have endorsed it on the front page of our wiki. It's rare to see a tutorial that even gets the development environment right (see below).
 
 Our documentation is minimal, but straightforward for experienced C# programmers (see above).
