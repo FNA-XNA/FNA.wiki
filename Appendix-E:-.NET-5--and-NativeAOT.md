@@ -14,7 +14,7 @@ Additionally, FNA now has support for [NativeAOT](https://github.com/dotnet/runt
 Create a new .csproj targeting the .NET 5 runtime and add a project reference to FNA.Core.csproj. After that, the dotnet build/run CLI should "just work". The only requirement is that your fnalibs must be discoverable by the runtime.
 * **Windows:** Place the x64 fnalibs in the output directory next to your project's dll.
 * **MacOS:** Place the osx fnalibs in `/usr/local/lib`.
-* **Linux:** Place the lib64 fnalibs in your LD_LIBRARY_PATH (e.g. `/usr/lib64/`).
+* **Linux:** Place the lib64 fnalibs in your LD_LIBRARY_PATH (e.g. `/usr/local/lib64/`).
 
 ## When Publishing...
 `dotnet publish -r <win-x64/linux-x64/osx-64> -c Release` will produce the executable package, but each platform has different requirements for where the fnalibs must be placed.
