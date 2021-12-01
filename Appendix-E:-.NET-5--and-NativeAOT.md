@@ -122,6 +122,6 @@ Finally, to actually link the fnalibs, follow these platform-specific instructio
 * **Linux:**
   * NOTE: For maximum compatibility, we recommend you build using a distro with a low glibc version, like CentOS 7.
   * Build SDL2 from source or install the SDL2 development package from a package manager, then use it to build FNA3D, FAudio, and Theorafile from source.
-  * Copy all the resulting \*.so files into your LD_LIBRARY_PATH (e.g. `/usr/lib64`). Make sure the symversioning is preserved during the copy!
+  * Copy all the resulting \*.so files into your LD_LIBRARY_PATH (e.g. `/usr/local/lib64`). Make sure the symversioning is preserved during the copy!
   * Build the application.
   * Copy the contents of `fnalibs/lib64` into the generated output directory.
