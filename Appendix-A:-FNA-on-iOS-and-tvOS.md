@@ -26,9 +26,7 @@ The process of building all the fnalibs is normally very tedious, and everybody 
 
 ## DllMap
 
-For historical reasons, Mono's DllMap feature does not distinguish between iOS, tvOS, and macOS. Instead, all of these platforms fall under the category of "osx". Formerly it was possible to distinguish between them by checking the processor architecture (ARM vs Intel), but with the advent of Apple Silicon Macs that is no longer possible.
-
-As a result, when building for iOS or tvOS, you must copy and paste the following to FNA's `app.config` file, just before `</configuration>`:
+For historical reasons, Mono's DllMap feature does not distinguish between iOS, tvOS, and macOS. Instead, all of these platforms fall under the category of "osx". As a result, when building for iOS or tvOS, you must copy and paste the following to FNA's `app.config` file, just before `</configuration>`:
 ```
 	<!-- Remove these when not targeting iOS/tvOS!!! -->
 	<dllmap dll="SDL2"          os="osx" target="__Internal"/>
@@ -68,7 +66,7 @@ In Project Options > iOS Build, copy-paste this into "Additional mtouch argument
 
 **tvOS:**
 ```line-wrap
--cxx -gcc_flags "-L${ProjectDir} -lSDL2 -lFNA3D -lFAudio -ltheorafile -force_load ${ProjectDir}/libSDL2.a -force_load ${ProjectDir}/libFNA3D.a -force_load ${ProjectDir}/libFAudio.a -force_load ${ProjectDir}/libtheorafile.a -framework AVFoundation -framework AudioToolbox -framework CoreGraphics -framework Metal -framework QuartzCore -framework OpenGLES -framework GameController -framework CoreBluetooth -framework MobileCoreServices -framework ImageIO"
+-cxx -gcc_flags "-L${ProjectDir} -lSDL2 -lFNA3D -lFAudio -ltheorafile -ltvStubs -force_load ${ProjectDir}/libSDL2.a -force_load ${ProjectDir}/libFNA3D.a -force_load ${ProjectDir}/libFAudio.a -force_load ${ProjectDir}/libtheorafile.a -force_load ${ProjectDir}/libtvStubs.a -framework AVFoundation -framework AudioToolbox -framework CoreGraphics -framework Metal -framework QuartzCore -framework OpenGLES -framework GameController -framework CoreBluetooth -framework MobileCoreServices -framework ImageIO"
 ```
 
 Note that you'll need to add `-l{your_library} -force_load ${ProjectDir}/lib{your_library}.a` for each additional native library you add to your project.
