@@ -8,6 +8,7 @@ This is the full list of extensions found in FNA and how they should be used:
     - [SetTriggerVibrationEXT](#settriggervibrationext)
     - [GetGyroEXT/GetAccelerometerEXT](#getgyroextgetaccelerometerext)
     - [Button Extensions](#button-extensions)
+- [SurfaceFormat Extensions](#surfaceformat-extensions)
 - [FNALoggerEXT](#fnaloggerext)
 - [IsBorderlessEXT](#isborderlessext)
 - [SetStringMarkerEXT](#setstringmarkerext)
@@ -20,7 +21,6 @@ This is the full list of extensions found in FNA and how they should be used:
 - [DDSFromStreamEXT](#ddsfromstreamext)
 - [SetDataPointerEXT](#setdatapointerext)
 - [PointListEXT](#pointlistext)
-- [ColorBgraEXT](#colorbgraext)
 - [SetAudioTrackEXT, SetVideoTrackEXT](#setaudiotrackext-setvideotrackext)
 - [FingerIdEXT](#FingerIdEXT)
 
@@ -106,6 +106,13 @@ TouchPadEXT =	0x00100000
 ```
 
 Polling these works the same way as the other buttons, call `GamePadState.IsButtonDown/IsButtonUp` to check for them. Note that we did NOT add properties to the GamePadButtons struct, nor did we add a new GamePadState struct, but we did add matching properties to `GamePadCapabilities`.
+
+### SurfaceFormat Extensions
+
+A handful of texture formats have been added for various reasons - they are listed below:
+
+- `ColorBgraEXT` allows the use of BGRA8 texture data, rather than SurfaceFormat.Color's RGBA8 format. This is likely only useful if you are preserving data packed by the XNA 3.1 content pipeline.
+- `ColorSrgbEXT` and `Dxt5SrgbEXT` expose sRGB colorspaces to Textures and RenderTargets, where supported.
 
 ### FNALoggerEXT
 `public static class Microsoft.Xna.Framework.FNALoggerEXT` is a new class that exposes FNA's internal logging system. Simply assign the Log functions inside to use your own logging system, if desired.
@@ -353,7 +360,7 @@ This function is used exactly as the official `SubmitBuffer` method is used in X
 `public static void TextureDataFromStreamEXT(Stream stream, out int width, out int height, out byte[] pixels)` is a new method for Texture2D that functions similarly to `Texture2D.FromStream()`, except that it does not generate a Texture2D instance. This is a convenience function that will only decode the image data for you.
 
 ### DDSFromStreamEXT
-`public static Texture DDSFromStreamEXT(GraphicsDevice graphicsDevice, Stream stream)` is a new method for Texture2D/TextureCube that functions similarly to `Texture2D.FromStream()`, but is specialized for loading DDS texture files. Currently this extension supports the Dxt1, Dxt3, Dxt5, and ColorBgraEXT formats.
+`public static Texture DDSFromStreamEXT(GraphicsDevice graphicsDevice, Stream stream)` is a new method for Texture2D/TextureCube that functions similarly to `Texture2D.FromStream()`, but is specialized for loading DDS texture files. Currently this extension supports the Dxt1, Dxt3, Dxt5, ColorBgraEXT, and Dxt5SrgbEXT formats.
 
 This extension also allows loading DDS image files via the `Content.Load<Texture2D/TextureCube>()` methods.
 
@@ -366,9 +373,6 @@ Be warned: When I say this skips all the validation, I mean it! This will crash 
 `PointListEXT` is an additional enum value for PrimitiveType that allows for point rendering.
 
 While FNA supports rendering point vertex data, note that the feature is very strict - we do not expose _any_ other aspect of point rendering that existed in XNA3 and older graphics APIs. Point sprites are always enabled, and you are expected to specify point size and manage min/max sizes either in your vertex data or vertex shader, whichever is more appropriate for your application.
-
-### ColorBgraEXT
-`ColorBgraEXT` is an additional enum value for SurfaceFormat that allows the use of BGRA8 texture data, rather than SurfaceFormat.Color's RGBA8 format. This is likely only useful if you are preserving data packed by the XNA 3.1 content pipeline.
 
 ### SetAudioTrackEXT, SetVideoTrackEXT
 `public void SetAudioTrackEXT(int track)` and `public void SetVideoTrackEXT(int track)` are new methods for Video that enable support for multiple tracks in a single video file. This is useful for supporting multiple languages without having to duplicate video data.
