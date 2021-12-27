@@ -375,7 +375,9 @@ While FNA supports rendering point vertex data, note that the feature is very st
 
 Note that this function may have some delay when set mid-stream, as the decoder may need to complete its current audio packet before moving to the new track. To ensure a 100% clean track, call this before calling `VideoPlayer.Play()`!
 
-Currently, you are only allowed to change tracks mid-stream when the channel count and sample rate match the previous track. Changing to a track with a different wave format is unsupported unless done before playback begins.
+Currently, you are only allowed to change audio tracks mid-stream when the channel count and sample rate match the previous track. Changing to a track with a different wave format is unsupported unless done before playback begins.
+
+Video tracks must match in width, height, and YUV format. Mixing image formats in a single file is unsupported.
 
 ### FingerIdEXT
 `public int GestureSample.FingerIdEXT` and `public int GestureSample.FingerId2EXT` are new properties for GestureSample that allow you to determine exactly which touch finger(s) were involved in the gesture. 
