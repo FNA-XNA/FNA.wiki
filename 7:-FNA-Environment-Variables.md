@@ -8,7 +8,7 @@ FNA:
 
 FNA3D:
 - [FNA3D_FORCE_DRIVER](#fna3d_force_driver)
-- [FNA3D_DISABLE_LATESWAPTEAR](#fna3d_disable_lateswaptear)
+- [FNA3D_ENABLE_LATESWAPTEAR](#fna3d_enable_lateswaptear)
 - [FNA3D_MOJOSHADER_PROFILE](#fna3d_mojoshader_profile)
 - [FNA3D_BACKBUFFER_SCALE_NEAREST](#fna3d_backbuffer_scale_nearest)
 - [FNA3D_OPENGL_WINDOW_DEPTHSTENCILFORMAT](#fna3d_opengl_window_depthstencilformat)
@@ -80,11 +80,9 @@ FNA3D supports multiple graphics backends with a single binary. Sometimes the de
 This variable is accessible to users by passing `/gldevice:%s` as a launch option, where `%s` can be one of the above strings. Note that the string must match an available driver _exactly_, or device creation will fail!
 
 ### FNA3D_DISABLE_LATESWAPTEAR
-By default FNA3D attempts to use `FIFO_RELAXED`/[EXT_swap_control_tear](https://www.khronos.org/registry/OpenGL/extensions/EXT/GLX_EXT_swap_control_tear.txt) VSync to improve performance when games temporarily perform below the display's refresh rate. Some may prefer traditional VSync, however, and some games may actually require it (FMV games, for example). Additionally, some graphics drivers (read: AMD Windows) will lie about supporting EXT_swap_control_tear and crash on startup as a result.
+For many years FNA would default to using `FIFO_RELAXED`/[EXT_swap_control_tear](https://www.khronos.org/registry/OpenGL/extensions/EXT/GLX_EXT_swap_control_tear.txt) VSync to improve performance when games temporarily perform below the display's refresh rate. However, in recent years this has fallen out of fashion; most platforms don't support this feature at all and the platforms that _did_ support it have opted to avoid presentation systems that involve tearing at all (in favor of other systems like "mailbox" presentation). Some may still want to try using the late swap tear feature with their OS and driver, however, so users can set this to "1" if they'd like.
 
-To fall back to traditional VSync, set this variable to "1" on startup or before calling ApplyChanges.
-
-This variable is accessible to users by passing `/disablelateswaptear:1` as a launch option.
+This variable is also accessible to users by passing `/enablelateswaptear:1` as a launch option.
 
 ### FNA3D_MOJOSHADER_PROFILE
 FNA3D uses [MojoShader](https://icculus.org/mojoshader/) to support XNA4 (D3D9) Effect shader binaries. One major benefit of MojoShader is that it supports multiple shader profiles, including GLSL, MSL, and SPIR-V. By default, each renderer picks the most appropriate shader profile by itself, but you can set this variable to forcibly use a specific profile.
