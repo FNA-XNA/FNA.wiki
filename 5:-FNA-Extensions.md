@@ -113,6 +113,7 @@ A handful of texture formats have been added for various reasons - they are list
 
 - `ColorBgraEXT` allows the use of BGRA8 texture data, rather than SurfaceFormat.Color's RGBA8 format. This is likely only useful if you are preserving data packed by the XNA 3.1 content pipeline.
 - `ColorSrgbEXT` and `Dxt5SrgbEXT` expose sRGB colorspaces to Textures and RenderTargets, where supported.
+- `Bc7EXT` and `Bc7SrgbEXT` exposes BC7 compression support, where supported.
 
 ### FNALoggerEXT
 `public static class Microsoft.Xna.Framework.FNALoggerEXT` is a new class that exposes FNA's internal logging system. Simply assign the Log functions inside to use your own logging system, if desired.
