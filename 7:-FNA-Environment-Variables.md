@@ -74,7 +74,6 @@ FNA3D supports multiple graphics backends with a single binary. Sometimes the de
 
 - D3D11
 - OpenGL
-- Metal
 - Vulkan
 
 This variable is accessible to users by passing `/gldevice:%s` as a launch option, where `%s` can be one of the above strings. Note that the string must match an available driver _exactly_, or device creation will fail!
@@ -85,11 +84,11 @@ For many years FNA would default to using `FIFO_RELAXED`/[EXT_swap_control_tear]
 This variable is also accessible to users by passing `/enablelateswaptear:1` as a launch option.
 
 ### FNA3D_MOJOSHADER_PROFILE
-FNA3D uses [MojoShader](https://icculus.org/mojoshader/) to support XNA4 (D3D9) Effect shader binaries. One major benefit of MojoShader is that it supports multiple shader profiles, including GLSL, MSL, and SPIR-V. By default, each renderer picks the most appropriate shader profile by itself, but you can set this variable to forcibly use a specific profile.
+FNA3D uses [MojoShader](https://icculus.org/mojoshader/) to support XNA4 (D3D9) Effect shader binaries. One major benefit of MojoShader is that it supports multiple shader profiles, including GLSL and SPIR-V. By default, each renderer picks the most appropriate shader profile by itself, but you can set this variable to forcibly use a specific profile.
 
 Unless you're a developer working on a new shader profile, this is probably useless to you.
 
-This variable is accessible to users by passing `/mojoshaderprofile:%s` as a launch option, where `%s` can be `glsl120`, `glspirv`, or `metal`, depending on the GLDevice in use.
+This variable is accessible to users by passing `/mojoshaderprofile:%s` as a launch option, where `%s` can be `glsl120` or `glspirv`. Currently this is only useful for OpenGL.
 
 ### FNA3D_BACKBUFFER_SCALE_NEAREST
 When using the faux-backbuffer, we use a linear filter to blit to the window's backbuffer. However, some games may prefer to use a point/nearest-neighbor filter to scale in specific scenarios (such as pixel art games running in multiples of the desktop resolution). To use that filter instead, set this variable to "1" before running the game.
