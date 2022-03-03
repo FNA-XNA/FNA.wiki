@@ -13,7 +13,7 @@ While we can't automatically determine CPU/RAM/Storage requirements (that's up t
 
 ```
 Windows:
-OS: Windows 7 SP1 and newer
+OS: Windows 7, fully updated
 Graphics (Minimum): Direct3D 11 support (feature level 10_0)
 Graphics (Recommended): Vulkan support
 
