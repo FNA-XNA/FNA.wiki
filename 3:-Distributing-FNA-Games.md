@@ -13,7 +13,7 @@ While we can't automatically determine CPU/RAM/Storage requirements (that's up t
 
 ```
 Windows:
-OS: Windows 7 and newer
+OS: Windows 7 SP1 and newer
 Graphics (Minimum): Direct3D 11 support (feature level 10_0)
 Graphics (Recommended): Vulkan support
 
@@ -33,10 +33,9 @@ Other: SDL_GameController devices fully supported
 ***
 
 ### Windows
-Because you're no longer shipping with XNA, you no longer need to provide the XNA4 redist package. However, we strongly recommend shipping with the following redist packages:
+Because you're no longer shipping with XNA, you no longer need to provide the XNA4 redist package. Additionally, as of the latest SDL revision, we no longer require the DirectX redist to run correctly.
 
-* .NET Framework: Probably not news to you. Match the version that you're targeting in VS.
-* DirectX: This is needed for the HLSL compiler, if the client machine is on Windows 7 or older. If you only support Windows 10 and above, this redist is not necessary.
+However, as you might expect, you still need to include the appropriate .NET Framework installer. Match the version that you're targeting in VS and you're good to go.
 
 The native libraries needed by FNA are in the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA#2-download-native-libraries) under the `x86/` folder. The `x64/` folder will only apply if you add [64-bit support](https://github.com/FNA-XNA/FNA/wiki/4:-FNA-and-Windows-API#64-bit-support) to your Windows version.
 
