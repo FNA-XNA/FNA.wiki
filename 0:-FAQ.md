@@ -10,7 +10,7 @@
 - [I have a bug when running on VirtualBox...](#i-have-a-bug-when-running-on-virtualbox-and-)
 - [I have a bug when running on .NET Core...](#i-have-a-bug-when-running-on-net-core-and-)
 - [I have a bug when running on system Mono...](#i-have-a-bug-when-running-on-system-mono-and-)
-- [Why do the FNA download links give me a 404 error?](#why-do-the-fna-download-links-give-me-a-404-error)
+- [Where can I get fnalibs for CPU architecture X?](#where-can-i-get-fnalibs-for-cpu-architecture-x)
 - [What happens if I ask a question that's answered in this wiki?](#what-happens-if-i-ask-a-question-thats-answered-in-this-wiki)
 
 ***
@@ -81,6 +81,9 @@ We have done our best to support .NET 5 [experimentally](https://github.com/FNA-
 
 ## I have a bug when running on system Mono, and-
 Your LD_LIBRARY_PATH is busted. Delete your output's copy of libSDL2-2.0.so.0 and be sure your distribution provides the latest stable SDL release. For shipping builds, [use MonoKickstart](https://github.com/FNA-XNA/FNA/wiki/3:-Distributing-FNA-Games#gnulinux), do NOT use system dependencies!
+
+## Where can I get fnalibs for CPU architecture X?
+If it is not included in the standard fnalibs.tar.bz2 you will need to build the libraries from source. The instructions for each library can be found in their respective README files.
 
 ## What happens if I ask a question that's answered in this wiki?
 \**Bubs voice*\* That'll be [five dollars](https://github.com/sponsors/flibitijibibo/). No, this isn't a joke. Expect a link to the sponsors page for each of your requests.
