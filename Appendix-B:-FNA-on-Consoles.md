@@ -66,7 +66,7 @@ From there, copy `SDL2-WinRTResources.res` into your main project folder and add
 Visual Studio may ask to install additional components, let it do its thing and then mouse support should be fully functional!
 
 ## Nintendo Switch
-While there is no special code needed for Nintendo Switch support (100% of the platform code is in SDL and BRUTE, two separate projects), all consulting and documentation is private, per NDA requirements. If you are a licensed developer, please get in touch with [Ethan Lee](http://www.flibitijibibo.com) (for FNA/SDL consulting) and [Tom Spilman](http://www.sickheadgames.com/) (for BRUTE). If you are NOT a licensed developer, you're on your own. None of us are able to get you hooked up, so please only get in touch AFTER you have Switch SDK access.
+While there is no special code needed for Nintendo Switch support (100% of the platform code is in SDL and BRUTE, two separate projects), all consulting and documentation is private, per NDA requirements. If you are a licensed developer, please get access to SDL-switch (search the licensee forums) and then get in touch with flibit on Discord. If you are NOT a licensed developer, you're on your own. None of us are able to get you hooked up, so please only get in touch AFTER you have Switch SDK access.
 
 That said, there are some things you can do to make your game more robust that just-so-happens to make Switch support easier. If you're familiar with the console, none of these should be surprising:
 
