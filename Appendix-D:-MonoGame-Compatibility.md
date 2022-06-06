@@ -65,8 +65,8 @@ As a reminder, while MonoGame targets each platform with a different project ver
 | iOS/tvOS Metal     | :heavy_check_mark:    | :x:                |
 | iOS/tvOS OpenGL    | :heavy_check_mark:    | :heavy_check_mark: |
 | Nintendo Switch [1]| :heavy_check_mark:    | :heavy_check_mark: |
-| Xbox One UWP       | :heavy_check_mark:    | :heavy_check_mark: |
-| Xbox One XDK       | :x:                   | :heavy_check_mark: |
+| Xbox UWP           | :heavy_check_mark:    | :heavy_check_mark: |
+| Xbox XDK/GDKX      | :construction:        | :heavy_check_mark: |
 | PlayStation 4      | :construction:        | :heavy_check_mark: |
 | PlayStation 5      | :construction:        | :heavy_check_mark: |
 | Android            | :x:[2]                | :heavy_check_mark: |
