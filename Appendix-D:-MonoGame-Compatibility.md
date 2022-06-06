@@ -65,12 +65,12 @@ As a reminder, while MonoGame targets each platform with a different project ver
 | iOS/tvOS Metal     | :heavy_check_mark:    | :x:                |
 | iOS/tvOS OpenGL    | :heavy_check_mark:    | :heavy_check_mark: |
 | Nintendo Switch [1]| :heavy_check_mark:    | :heavy_check_mark: |
-| Xbox UWP           | :heavy_check_mark:    | :heavy_check_mark: |
-| Xbox XDK/GDKX      | :construction:        | :heavy_check_mark: |
+| Xbox One/Series [2]| :heavy_check_mark:    | :heavy_check_mark: |
 | PlayStation 4      | :construction:        | :heavy_check_mark: |
 | PlayStation 5      | :construction:        | :heavy_check_mark: |
-| Android            | :x:[2]                | :heavy_check_mark: |
+| Android            | :x:[3]                | :heavy_check_mark: |
 | Google Stadia      | :heavy_check_mark:    | :construction:     |
 
 1. For Nintendo Switch, FNA uses Vulkan/OpenGL while MonoGame uses NVN.
-2. Android FNA is unofficially supported via [FNADroid](https://github.com/0x0ade/FNADroid)
+2. For Xbox, FNA and MonoGame both use UWP. MonoGame has a private branch that supports XDK. Eventually both frameworks will migrate all Xbox support to [GDK](https://github.com/microsoft/GDK).
+3. Android FNA is unofficially supported via [FNADroid](https://github.com/0x0ade/FNADroid)
