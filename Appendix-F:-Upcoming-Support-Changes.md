@@ -37,7 +37,7 @@ The FNA team is fully committed to supporting and co-developing SDL_gpu with Rya
 
 Our Vulkan renderer is now stable, and it performs very well on the hardware that supports it. That said, it is an _immense_ support burden and requires a team of very experienced developers to maintain.
 
-We are using FNA3D Vulkan as the basis for our input in SDL_gpu's development - we now have a very good picture of what is useful to us in explicit graphics APIs, and we know what a good app implementation of Vulkan looks like. The short version: It's a _lot_ of work, but there's very little that can't be done in a shared library like SDL.
+We are using FNA3D Vulkan as the basis for our input in SDL_gpu's design - we now have a very good picture of what is useful to us in explicit graphics APIs, and we know what a good app implementation of Vulkan looks like. The short version: It's a _lot_ of work, but there's very little that can't be done in a shared library like SDL.
 
 The goal is to make it so that we can write an SDL_gpu renderer that is as good (or better!) than the direct Vulkan implementation we have now, so that Vulkan development can be done within SDL instead. With this in mind, it is likely we will remove the Vulkan renderer when SDL_gpu is done, but in exchange SDL_gpu will be made the default renderer on all platforms immediately.
 
