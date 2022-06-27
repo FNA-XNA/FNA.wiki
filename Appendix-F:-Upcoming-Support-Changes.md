@@ -45,7 +45,7 @@ In addition to being easier to maintain (there are a lot more SDL developers tha
 
 ### D3D11
 
-D3D11 is less likely to be removed than Vulkan, but it is still worth looking at where D3D11 fits into FNA's support matrix:
+This is less likely to be removed than Vulkan, but it is still worth looking at where D3D11 fits into FNA's support matrix:
 
 - Windows 11 and GDKX _require_ Direct3D 12 support
 - Windows 8.1 and 10 will be fully EOL'd by the time SDL 3.0 ships
