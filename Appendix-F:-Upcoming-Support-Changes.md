@@ -31,7 +31,7 @@ The only downside to this is that GDK does not support the Xbox Creator's Progra
 
 Ryan Gordon is, with the aid of an Epic Megagrant, developing a [next-gen GPU abstraction layer in SDL](https://www.patreon.com/posts/new-project-top-58563886). SDL_gpu will at minimum be targeting Vulkan, Metal, Direct3D 12, and GNM, covering all of the platforms that FNA supports!
 
-The FNA team is fully committed to supporting and co-developing SDL_gpu with Ryan, and we want it to be how we handle platform graphics going forward. With this in mind, it's worth looking at our existing renderers and where they fit in this plan:
+The FNA team is fully committed to supporting and co-developing SDL_gpu with Ryan, and we want it to be how we handle platform graphics in FNA3D going forward. With this in mind, it's worth looking at our existing renderers and where they fit in this plan:
 
 ### Vulkan
 
@@ -47,7 +47,7 @@ In addition to being easier to maintain (there are a lot more SDL developers tha
 
 This is less likely to be removed than Vulkan, but it is still worth looking at where D3D11 fits into FNA's support matrix:
 
-- Windows 11 and GDKX _require_ Direct3D 12 support
+- Windows 11 and GDKX _require_ Direct3D 12 hardware
 - Windows 8.1 and 10 will be fully EOL'd by the time SDL 3.0 ships
 - Windows 7 will have been EOL'd for almost half a decade!
 
