@@ -63,4 +63,4 @@ Most importantly, however, OpenGL is the only renderer that supports full XNA pr
 
 However, it _could_ be possible to add such support into SDL_gpu. If we are able to support flexible vertex/pixel shader input layouts in the SDL_gpu shader linker, OpenGL will no longer have any benefits other than broad support, which like D3D11 will only become less true over time.
 
-If SDL_gpu ends up being the only renderer left, we would remove the FNA3D_Driver system and optimize FNA3D's architecture to be an XNA-friendly frontend to SDL_gpu, and _all_ platform graphics work would happen in SDL from that point onward.
+If SDL_gpu ends up being the only renderer left, we would remove the FNA3D_Driver system and optimize FNA3D's architecture to be an XNA-friendly frontend to SDL_gpu, and _all_ platform graphics work would happen in SDL and MojoShader from that point onward.
