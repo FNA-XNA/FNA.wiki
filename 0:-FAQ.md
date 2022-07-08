@@ -81,10 +81,11 @@ We have done our best to support .NET 5 [experimentally](https://github.com/FNA-
 [.NET Framework for Windows and MonoKickstart for Linux/macOS](https://github.com/FNA-XNA/FNA/wiki/3:-Distributing-FNA-Games) are perfectly fine to use for new games.
 
 ## I have a bug when running on system Mono, and-
-Your LD_LIBRARY_PATH is busted. You can do one of two things:
+Your LD_LIBRARY_PATH is busted. You can do one of three things:
 
-- Delete your output's copy of libSDL2-2.0.so.0 and be sure your distribution provides the latest stable SDL release
 - Preserve the lib64 folder (like you're supposed to anyway) and set LD_LIBRARY_PATH to include that folder
+- Delete your output's copy of libSDL2-2.0.so.0, keeping the rest of the libs next to your exe, and be sure your distribution provides the latest stable SDL release (maybe don't do this one since it's not the official build)
+- Throw the fnalibs into /usr/local/lib (definitely don't do this one)
 
 For shipping builds, [use MonoKickstart](https://github.com/FNA-XNA/FNA/wiki/3:-Distributing-FNA-Games#gnulinux), do NOT use system dependencies!
 
