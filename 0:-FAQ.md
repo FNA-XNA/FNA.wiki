@@ -95,5 +95,20 @@ Monterey versions up to 12.3 have a `dyld` bug that causes the OS to look up dyn
 ## Where can I get fnalibs for CPU architecture X?
 If it is not included in the standard fnalibs.tar.bz2 you will need to build the libraries from source. The instructions for each library can be found in their respective README files.
 
+## I have a bug with tModLoader-
+If you're not using tModLoader, feel free to skip.
+
+<details><summary>Otherwise, click me.</summary>
+<p>
+
+Hi there! The FNA project is not associated with the tModLoader project, despite the fact that it _appears_ to be using something resembling FNA. TML forked the project a long time ago, in order to attempt support for things the FNA project does not endorse in any way, including using .NET Core as the CLR runtime (see FAQ entries above) and shipping third-party code to interact with Windows Media formats without a patent license. There are likely other changes made to the library as well as other development practices that we are not aware of, and we are not interested in either category in the case of tModLoader.
+
+This is a _highly_ unusual situation - the FNA project is acutely aware of the broad range of development practices used by game developers of all types, and our work reflects that: We do very little to enforce any one specific workflow, including but not limited to those related to content authoring, program design, and product deployment. While we have a set of best practices outlined here, developers with the experience and resources to try alternative workflows, _if_ they are able to commit to the inevitable problems that will be introduced as a result. To have to name any one project for bad practices carried out, _without_ the relevant experience and resources to make up for them, requires catastrophic circumstances, and tModLoader is one such case.
+
+As a result, we do _not_ accept bug reports or support inquiries of _any_ kind, even if the report may be relevant to upstream FNA. You will need to send all reports to their team. If their team is unable to resolve the issue, we will not be able to help any further. As of version 1.4.2, Terraria now supports modding via Steam Workshop; we happily endorse modding the base game and have worked with Re-Logic engineers for FNA support, and thus are aware of their commitment to their user-generated content.
+
+</p>
+</details>
+
 ## What happens if I ask a question that's answered in this wiki?
 \**Bubs voice*\* That'll be [five dollars](https://github.com/sponsors/flibitijibibo/). No, this isn't a joke. Expect a link to the sponsors page for each of your requests.
