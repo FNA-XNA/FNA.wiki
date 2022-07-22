@@ -12,6 +12,7 @@
 - [I have a bug when running on system Mono...](#i-have-a-bug-when-running-on-system-mono-and-)
 - [I have a bug when running on OSX Monterey...](#i-have-a-bug-when-running-on-osx-monterey-and-)
 - [Where can I get fnalibs for CPU architecture X?](#where-can-i-get-fnalibs-for-cpu-architecture-x)
+- [I have a bug with tModLoader...](#i-have-a-bug-with-tmodloader-)
 - [What happens if I ask a question that's answered in this wiki?](#what-happens-if-i-ask-a-question-thats-answered-in-this-wiki)
 
 ***
@@ -106,6 +107,8 @@ Hi there! The FNA project is not associated with the tModLoader project, despite
 This is a _highly_ unusual situation - the FNA project is acutely aware of the broad range of development practices used by game developers of all types, and our work reflects that: We do very little to enforce any one specific workflow, including but not limited to those related to content authoring, program design, and product deployment. While we have a set of best practices outlined here, developers with the experience and resources to try alternative workflows, _if_ they are able to commit to the inevitable problems that will be introduced as a result. To have to name any one project for bad practices carried out, _without_ the relevant experience and resources to make up for them, requires catastrophic circumstances, and tModLoader is one such case.
 
 As a result, we do _not_ accept bug reports or support inquiries of _any_ kind, even if the report may be relevant to upstream FNA. You will need to send all reports to their team. If their team is unable to resolve the issue, we will not be able to help any further. As of version 1.4.2, Terraria now supports modding via Steam Workshop; we happily endorse modding the base game and have worked with Re-Logic engineers for FNA support, and thus are aware of their commitment to their user-generated content.
+
+Attempts to file tModLoader bugs with the FNA team will not be supported, but will still be subject to the fee outlined in the FAQ entry below.
 
 </p>
 </details>
