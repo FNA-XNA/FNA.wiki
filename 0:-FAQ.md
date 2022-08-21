@@ -52,7 +52,7 @@ FNA and its sublibraries do not use NuGet in any capacity. We _strongly_ recomme
 Any and all NuGet packages for any of our code (FNA, SDL2#, etc.) are unauthorized and should be avoided. If the package claims that we're the authors, please report the package as it is misrepresenting its authors and potentially violating the copyright license (i.e. "... must not be misrepresented as being the original software").
 
 ## How do I use shaders with FNA?
-FNA uses Direct3D 9 Effects. Using fxc.exe, ideally from the DirectX SDK:
+FNA uses Direct3D 9 Effects, to match XNA's shader content format. Using fxc.exe, ideally from the DirectX SDK:
 
 ```
 fxc.exe /T fx_2_0 MyEffect.fx /Fo MyEffect.fxb
