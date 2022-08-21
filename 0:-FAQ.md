@@ -4,6 +4,7 @@
 - [I was following a tutorial from Website X and-](#i-was-following-a-tutorial-from-website-x-and-)
 - [What development environments are supported?](#what-development-environments-are-supported)
 - [Where is the NuGet package?](#where-is-the-nuget-package)
+- [How do I use shaders with FNA?](#how-do-i-use-shaders-with-fna)
 - [Where is PlayStation support?](#where-is-playstation-support)
 - [Where is Android support?](#where-is-android-support)
 - [I get a BadImageFormatException...](#i-get-a-badimageformatexception-and-)
@@ -49,6 +50,15 @@ _All_ other environments and runtimes are unsupported and should not be used. Ye
 FNA and its sublibraries do not use NuGet in any capacity. We _strongly_ recommend avoiding NuGet in general, and for FNA we recommend adding FNA.csproj (or FNA.Core.csproj, if the platform only has .NET Standard) directly to your solution. FNA itself compiles almost instantly, and debug builds are incredibly valuable to have during development.
 
 Any and all NuGet packages for any of our code (FNA, SDL2#, etc.) are unauthorized and should be avoided. If the package claims that we're the authors, please report the package as it is misrepresenting its authors and potentially violating the copyright license (i.e. "... must not be misrepresented as being the original software").
+
+## How do I use shaders with FNA?
+FNA uses Direct3D 9 Effects. Using fxc.exe, ideally from the DirectX SDK:
+
+```
+fxc.exe /T fx_2_0 MyEffect.fx /Fo MyEffect.fxb
+```
+
+Other shader formats, languages, etc are not supported.
 
 ## Where is PlayStation support?
 If a project comes along and there's money behind it, we'll do it. There are a couple pending projects already, but you should not hesitate to get in touch if you have SDK access and are willing to develop and/or fund the completion of FNA PS4/PS5.
