@@ -89,6 +89,8 @@ The idea is that you upload the Windows fnalibs to the second depot, the Linux f
 
 Because the folder layout is identical between the two, this means you can limit your upload process to a single depot, only updating the other two depots when updating FNA specifically. This dramatically reduces the workload and also reduces the chance for version sync issues! Sadly this only applies to Steam; itch and GOG do not have this feature.
 
+A good publicly-available example of this layout is the PC version of [I MAED A GAM3 W1TH Z0MB1ES 1NIT!!!1](https://steamdb.info/app/1800730/depots/).
+
 ***
 
 ### macOS
