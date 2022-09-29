@@ -1,4 +1,4 @@
-**UPDATE (September 29, 2022):** Stadia has [announced](https://blog.google/products/stadia/message-on-stadia-streaming-strategy/) that they are transitioning the platform to a white-label product, so this platform's support is now only for licensees of the Stadia technology. Stadia as a standalone platform will be discontinued in 2023.
+**UPDATE (September 29, 2022):** Google has [announced](https://blog.google/products/stadia/message-on-stadia-streaming-strategy/) that they are transitioning Stadia to a white-label product, so this platform's support is now only for licensees of the Stadia technology. Stadia as a standalone platform will be discontinued in 2023.
 
 ***
 
