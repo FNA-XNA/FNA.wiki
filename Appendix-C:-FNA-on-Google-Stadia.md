@@ -1,5 +1,7 @@
 **UPDATE (September 29, 2022):** Stadia has [announced](https://blog.google/products/stadia/message-on-stadia-streaming-strategy/) that they are transitioning the platform to a white-label product, so this platform's support is now only for licensees of the Stadia technology. Stadia as a standalone platform will be discontinued in 2023.
 
+***
+
 As of FNA 19.12, if you can make a Linux version, you can make a Stadia version. No, really! FNA for Stadia, like all the other platforms, uses SDL for all platform code; the master branch you see on GitHub is exactly what ships on Stadia. In fact, aside from SDL, all of the fnalibs binaries are byte-for-byte identical between Linux and Stadia.
 
 ## Graphics Support
