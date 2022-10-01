@@ -140,6 +140,6 @@ To load files, use `TitleContainer.OpenStream` instead. Save data should be hand
 
 ## PlayStation 4
 
-FNA for PlayStation 4 (and 5) is now in progress - the first draft of SDL-playstation was recently finished, with FNA3D support now in progress. FAudio and Theorafile are already working on PlayStation targets! For runtimes we are currently exploring NativeAOT, with Mono as our fallback plan. We expect to have all of FNA ready by the end of 2022.
+FNA for PlayStation 4 (and 5) is now in progress - the first draft of SDL-playstation was recently finished, with FNA3D support coming up next. FAudio and Theorafile are already working on PlayStation targets! For runtimes we are currently exploring NativeAOT, with Mono as our fallback plan. We expect to have all of FNA ready by the end of 2022.
 
 If you are a licensee, please get in touch!
