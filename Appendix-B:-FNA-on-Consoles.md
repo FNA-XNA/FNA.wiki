@@ -67,7 +67,7 @@ From there, copy `SDL2-WinRTResources.res` into your main project folder and add
 Visual Studio may ask to install additional components, let it do its thing and then mouse support should be fully functional!
 
 ## Xbox GDK
-GDK support is now in progress, and will be replacing the UWP target. SDL supports GDK on both PC and Xbox, and FAudio/Theorafile work as-is. FNA3D is currently targeting Xbox via a port of GLon12, which we intend to submit to upstream Mesa in the near future. We are currently using NativeAOT as our runtime and also intend to send these changes to upstream dotnet.
+GDK support is now in progress, and will be replacing the UWP target. SDL supports GDK on both PC and Xbox, and FAudio/Theorafile work as-is. FNA3D is currently targeting GDKX via a port of GLon12, which we intend to submit to upstream Mesa in the near future. We are currently using NativeAOT as our runtime and also intend to send these changes to upstream dotnet.
 
 ## Nintendo Switch
 While there is no special code needed for Nintendo Switch support (100% of the platform code is in SDL and BRUTE, two separate projects), all consulting and documentation is private, per NDA requirements. If you are a licensed developer, please get access to SDL-switch (search the licensee forums) and then get in touch with flibit on Discord. If you are NOT a licensed developer, you're on your own. None of us are able to get you hooked up, so please only get in touch AFTER you have Switch SDK access.
