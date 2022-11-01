@@ -2,6 +2,7 @@ FNA will check for certain environment variables to perform certain tasks in a n
 
 FNA:
 - [FNA_GRAPHICS_ENABLE_HIGHDPI](#fna_graphics_enable_highdpi)
+- [FNA_GRAPHICS_JPEG_SAVE_QUALITY](#fna_graphics_jpeg_save_quality)
 - [FNA_KEYBOARD_USE_SCANCODES](#fna_keyboard_use_scancodes)
 - [FNA_GAMEPAD_NUM_GAMEPADS](#fna_gamepad_num_gamepads)
 - [FNA_SDL2_FORCE_BASE_PATH](#fna_sdl2_force_base_path)
@@ -47,6 +48,9 @@ Lastly, when packaging for macOS, be sure this is in your app bundle's Info.plis
 ```
 
 This variable is accessible to users by passing `/enablehighdpi:1` as a launch option.
+
+### FNA_GRAPHICS_JPEG_SAVE_QUALITY
+For some reason they didn't expose a quality parameter to SaveAsJpeg, so we added one ourselves! This variable is checked each time you call the function, so feel free to customize this based on the context for each time you save an image. The value is expected to be between 1 and 100.
 
 ### FNA_KEYBOARD_USE_SCANCODES
 XNA keys are based on keycodes, rather than scancodes.
