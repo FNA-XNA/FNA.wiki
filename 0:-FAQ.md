@@ -58,7 +58,7 @@ FNA uses Direct3D 9 Effects, to match XNA's shader content format. Using fxc.exe
 fxc.exe /T fx_2_0 MyEffect.fx /Fo MyEffect.fxb
 ```
 
-Other shader formats, languages, etc are not supported.
+Other shader formats, languages, etc are not supported. While FXC is a Windows binary, the native d3dcompiler is known to work with Wine.
 
 ## Where is PlayStation support?
 If a project comes along and there's money behind it, we'll do it. There are a couple pending projects already, but you should not hesitate to get in touch if you have SDK access and are willing to develop and/or fund the completion of FNA PS4/PS5.
