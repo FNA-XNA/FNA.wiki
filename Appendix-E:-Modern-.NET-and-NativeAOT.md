@@ -1,17 +1,17 @@
-As of version 21.08, FNA has experimental support for .NET 5+.
+As of version 21.08, FNA has experimental support for modern .NET versions based on the CoreCLR runtime.
 
 If you choose to target this runtime, then aside from [the small list of features](https://docs.microsoft.com/en-us/dotnet/core/porting/net-framework-tech-unavailable) not supported by CoreCLR, all of your game code should remain exactly the same as it is on .NET Framework and Mono. However, the process of building and deploying applications is substantially different, so please read our instructions thoroughly when setting up your development environment and/or publishing builds.
 
-Additionally, FNA now has support for [NativeAOT](https://github.com/dotnet/runtimelab/blob/feature/NativeAOT/README.md), an experimental .NET toolchain which allows you to build your game into an ahead-of-time compiled native executable. Despite its experimental and officially-unsupported status, NativeAOT works surprisingly well, and has been used to ship several commercial games.
+Additionally, FNA now has support for [NativeAOT](https://github.com/dotnet/runtimelab/blob/feature/NativeAOT/README.md), a new .NET toolchain which allows you to build your game into an ahead-of-time compiled native executable.
 
-* [.NET 5+](#net-5)
+* [Desktop .NET](#desktop-net)
 * [NativeAOT](#nativeaot)
 
 ***
-# .NET 5+
+# Desktop .NET
 
 ## When Developing...
-Create a new .csproj targeting the .NET 5 runtime and add a project reference to FNA.Core.csproj. After that, the dotnet build/run CLI should "just work". The only requirement is that your fnalibs must be discoverable by the runtime.
+Create a new .csproj targeting the latest .NET runtime and add a project reference to FNA.Core.csproj. After that, the dotnet build/run CLI should "just work". The only requirement is that your fnalibs must be discoverable by the runtime.
 * **Windows:** Place the x64 fnalibs in the output directory next to your project's dll.
 * **MacOS:** Place the osx fnalibs in `/usr/local/lib`.
 * **Linux:** Place the lib64 fnalibs in your LD_LIBRARY_PATH (e.g. `/usr/local/lib64/`).
@@ -46,13 +46,13 @@ On a similar note, please do not bundle the native fnalibs into the single-file 
 
 ## Project Setup
 
-To get started, please read through the [official NativeAOT documentation](https://github.com/dotnet/runtimelab/blob/feature/NativeAOT/docs/using-nativeaot/compiling.md#compiling-with-native-aot). Install the prerequisites listed for your OS, and create the nuget.config file as instructed.
+To get started, please read through the [official NativeAOT documentation](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/). Make sure to install the prerequisites listed for your OS.
 
 To make your .csproj compatible with NativeAOT, add the following:
 ```
-  <ItemGroup>
-    <PackageReference Include="Microsoft.DotNet.ILCompiler" Version="6.0.0-*" />
-  </ItemGroup>
+  <PropertyGroup>
+    <PublishAot>true</PublishAot>
+  </PropertyGroup>
 
   <ItemGroup>
     <RdXmlFile Include="rd.xml" />
