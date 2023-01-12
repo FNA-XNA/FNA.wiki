@@ -1,17 +1,17 @@
-As of version 21.08, FNA has experimental support for modern .NET versions based on the CoreCLR runtime.
+As of version 21.08, FNA has experimental support for modern .NET versions based on the CoreCLR runtime (.NET 5 and later).
 
 If you choose to target this runtime, then aside from [the small list of features](https://docs.microsoft.com/en-us/dotnet/core/porting/net-framework-tech-unavailable) not supported by CoreCLR, all of your game code should remain exactly the same as it is on .NET Framework and Mono. However, the process of building and deploying applications is substantially different, so please read our instructions thoroughly when setting up your development environment and/or publishing builds.
 
-Additionally, FNA now has support for [NativeAOT](https://github.com/dotnet/runtimelab/blob/feature/NativeAOT/README.md), a new .NET toolchain which allows you to build your game into an ahead-of-time compiled native executable.
+Additionally, FNA now has support for [NativeAOT](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/), a new toolchain introduced in .NET 7 which allows you to build your game into an ahead-of-time compiled native executable.
 
-* [Desktop .NET](#desktop-net)
+* [CoreCLR (JIT)](#coreclr-jit)
 * [NativeAOT](#nativeaot)
 
 ***
-# Desktop .NET
+# CoreCLR (JIT)
 
 ## When Developing...
-Create a new .csproj targeting the latest .NET runtime and add a project reference to FNA.Core.csproj. After that, the dotnet build/run CLI should "just work". The only requirement is that your fnalibs must be discoverable by the runtime.
+Create a new .csproj targeting the latest .NET runtime and add a project reference to FNA.Core.csproj. After that, the `dotnet build` / `dotnet run` CLI should "just work". The only requirement is that your fnalibs must be discoverable by the runtime.
 * **Windows:** Place the x64 fnalibs in the output directory next to your project's dll.
 * **MacOS:** Place the osx fnalibs in `/usr/local/lib`.
 * **Linux:** Place the lib64 fnalibs in your LD_LIBRARY_PATH (e.g. `/usr/local/lib64/`).
