@@ -67,10 +67,10 @@ From there, copy `SDL2-WinRTResources.res` into your main project folder and add
 Visual Studio may ask to install additional components, let it do its thing and then mouse support should be fully functional!
 
 ## Xbox GDK
-GDK support is now in progress, and will be replacing the UWP target. SDL supports GDK on both PC and Xbox, and FAudio/Theorafile work as-is. FNA3D is currently targeting GDKX via a port of GLon12, which we intend to submit to upstream Mesa in the near future. We are currently using NativeAOT as our runtime and also intend to send these changes to upstream dotnet. We expect GDK support to be ready by the end of 2022.
+GDK support is now available to ID@Xbox licensees, and will eventually be replacing the UWP target. SDL supports GDK on both PC and Xbox, and FAudio/Theorafile work as-is. FNA3D is currently targeting GDKX via a port of GLon12, which we upstreamed for release in Mesa 23.1. We are currently using NativeAOT as our runtime and also intend to send these changes to upstream dotnet. Developers are encouraged to migrate to this runtime today!
 
 ## Nintendo Switch
-While there is no special code needed for Nintendo Switch support (100% of the platform code is in SDL and BRUTE, two separate projects), all consulting and documentation is private, per NDA requirements. If you are a licensed developer, please get access to SDL-switch (search the licensee forums) and then get in touch with flibit on Discord. If you are NOT a licensed developer, you're on your own. None of us are able to get you hooked up, so please only get in touch AFTER you have Switch SDK access.
+While there is no special code needed for Nintendo Switch support (100% of the platform code is in SDL and NativeAOT, two separate projects), all consulting and documentation is private, per NDA requirements. If you are a licensed developer, please get access to SDL-switch (search the licensee forums) and then get in touch with flibit on Discord. If you are NOT a licensed developer, you're on your own. None of us are able to get you hooked up, so please only get in touch AFTER you have Switch SDK access.
 
 That said, there are some things you can do to make your game more robust that just-so-happens to make Switch support easier. If you're familiar with the console, none of these should be surprising:
 
@@ -144,6 +144,6 @@ To load files, use `TitleContainer.OpenStream` instead. Save data should be hand
 
 ## PlayStation 4
 
-FNA for PlayStation 4 (and 5) is now in progress - the first draft of SDL-playstation was recently finished, with FNA3D support coming up next. FAudio and Theorafile are already working on PlayStation targets! For runtimes we are currently exploring NativeAOT, with Mono as our fallback plan. We expect to have all of FNA ready by the end of 2022.
+FNA for PlayStation 4 (and 5) is now in progress - the first draft of SDL-playstation was recently finished, with FNA3D support coming up next. FAudio and Theorafile are already working on PlayStation targets! For runtimes we are currently using NativeAOT, with Mono as our fallback plan. We expect to have all of FNA ready by the end of 2023.
 
 If you are a licensee, please get in touch!
