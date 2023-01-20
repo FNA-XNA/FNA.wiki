@@ -69,7 +69,7 @@ As a reminder, while MonoGame targets each platform with a different project ver
 | PlayStation 4      | :construction:        | :heavy_check_mark: |
 | PlayStation 5      | :construction:        | :heavy_check_mark: |
 | Android            | :x:[3]                | :heavy_check_mark: |
-| Google Stadia      | :heavy_check_mark:    | :construction:     |
+| GGP (formerly Stadia)      | :heavy_check_mark:    | :construction:     |
 
 1. For Nintendo Switch, FNA uses Vulkan/OpenGL while MonoGame uses NVN.
 2. For Xbox, FNA and MonoGame both use UWP. MonoGame has a private branch that supports XDK. Eventually both frameworks will migrate all Xbox support to [GDK](https://github.com/microsoft/GDK).
