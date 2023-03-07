@@ -9,9 +9,9 @@ While very rare, FNA does occasionally make changes to its support matrix, usual
 
 FNA currently supports glibc 2.17 or newer. CentOS 7 is used as the fnalibs build OS.
 
-On April 1, 2023, glibc 2.28 will be required. Rocky Linux 8 will be the fnalibs build OS.
+On April 1, 2023, glibc 2.28 will be required. The fnalibs build OS will be RHEL8-based.
 
-On April 1, 2025, glibc 2.34 will be required. Rocky Linux 9 will be the fnalibs build OS.
+On April 1, 2025, glibc 2.34 will be required. The fnalibs build OS will be RHEL9-based.
 
 ## macOS Support (Single-Assembly)
 
