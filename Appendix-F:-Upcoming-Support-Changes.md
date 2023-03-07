@@ -13,7 +13,7 @@ On April 1, 2023, glibc 2.28 will be required. The fnalibs build OS will be RHEL
 
 On April 1, 2025, glibc 2.34 will be required. The fnalibs build OS will be RHEL9-based.
 
-"RHEL-based" OSes include [RHEL for Individual Developers](https://developers.redhat.com/articles/faqs-no-cost-red-hat-enterprise-linux), [Rocky Linux](https://rockylinux.org/), and [AlmaLinux](https://almalinux.org/).
+"RHEL-based" OSes include [RHEL for Individual Developers](https://developers.redhat.com/products/rhel/download), [Rocky Linux](https://rockylinux.org/), and [AlmaLinux](https://almalinux.org/).
 
 ## macOS Support (Single-Assembly)
 
