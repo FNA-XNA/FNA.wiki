@@ -7,9 +7,7 @@ While very rare, FNA does occasionally make changes to its support matrix, usual
 
 ## glibc Support Calendar
 
-FNA currently supports glibc 2.17 or newer. CentOS 7 is used as the fnalibs build OS.
-
-On April 1, 2023, glibc 2.28 will be required. The fnalibs build OS will be RHEL8-based.
+As of April 1, 2023, FNA requires glibc 2.28 or newer. The fnalibs build OS is RHEL8-based.
 
 On April 1, 2025, glibc 2.34 will be required. The fnalibs build OS will be RHEL9-based.
 
