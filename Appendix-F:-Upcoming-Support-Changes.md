@@ -50,6 +50,7 @@ This is less likely to be removed than Vulkan, but it is still worth looking at 
 - Windows 11 and GDKX _require_ Direct3D 12 hardware
 - Windows 8.1 and 10 will be fully EOL'd by the time SDL 3.0 ships
 - Windows 7 will have been EOL'd for almost half a decade!
+- Starting January 1, 2024, Windows 8.1 and older will no longer be supported by the Steam client (and likely other CEF-based game launchers)
 
 And that's just the software side - on the hardware side, hardware that only supports the D3D11 runtime has become exceedingly rare, and it will only get rarer as the years go on. To put it in perspective: All hardware released in the last 10 years has Vulkan support of some kind!
 
