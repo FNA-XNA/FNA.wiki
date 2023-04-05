@@ -1,4 +1,4 @@
-This is a guide to getting your game running on FNA.
+This is a guide to getting your existing XNA game running on FNA. If you are creating a new game, please see [this wiki page](https://github.com/FNA-XNA/FNA/wiki/2b:-FNA-From-Scratch-Tutorial).
 
 Note that this entire guide can be done on Windows - you do not need a Mac or a Linux box to perform anything described on this page.
 
