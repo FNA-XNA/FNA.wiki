@@ -37,7 +37,7 @@ Sometimes, FNA will update one of its submodules. When this occurs, run `git sub
 
 ### 4. New Projects
 
-If you're interested in building brand new games with FNA, we are developing a new [tutorial series](https://gist.github.com/flibitijibibo/1ce4b7899b3cf1805a420330f0d2faf3) that may be useful. It's still in progress, so if you find yourself getting stuck, let us know in the Discord!
+If you're interested in building brand new games with FNA, we have a [tutorial series](https://github.com/FNA-XNA/FNA/wiki/2b:-FNA-From-Scratch-Tutorial) that may be useful. If you find yourself getting stuck, let us know in the Discord!
 
 ### 5. Join the FNA Discord
 Aside from the commit log, a good place to keep an eye on major FNA changes is to join the [Discord server](https://discord.gg/2Gg8zju). This is where announcements and development discussion occur; in particular, there are channels allocated for general development, XNA preservation research, private console development, and experimental platform development.
