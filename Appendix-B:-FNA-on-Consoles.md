@@ -1,4 +1,4 @@
-As of version 18.10, FNA supports deploying to Xbox (via UWP or NativeAOT) and Nintendo Switch (via NativeAOT, with a NDA'd port). FNA does not have any private branches for each platform; the public master branch of FNA is exactly what is used to ship for these targets. The platform code is contained entirely in SDL.
+As of version 18.10, FNA supports deploying to Xbox (via UWP or NativeAOT, currently an NDA'd port) and Nintendo Switch (via NativeAOT, with a NDA'd port). FNA does not have any private branches for each platform; the public master branch of FNA is exactly what is used to ship for these targets. The platform code is contained entirely in SDL.
 
 - [Xbox UWP](#xbox-uwp)
 - [Xbox GDK](#xbox-gdk)
