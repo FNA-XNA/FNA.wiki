@@ -22,6 +22,7 @@ This is the full list of extensions found in FNA and how they should be used:
 - [SetDataPointerEXT](#setdatapointerext)
 - [PointListEXT](#pointlistext)
 - [SetAudioTrackEXT, SetVideoTrackEXT](#setaudiotrackext-setvideotrackext)
+- [FromUriEXT])#fromuriext
 - [FingerIdEXT](#FingerIdEXT)
 
 ***
@@ -383,6 +384,9 @@ Note that this function may have some delay when set mid-stream, as the decoder 
 Currently, you are only allowed to change audio tracks mid-stream when the channel count and sample rate match the previous track. Changing to a track with a different wave format is unsupported unless done before playback begins.
 
 Video tracks must match in width, height, and YUV format. Mixing image formats in a single file is unsupported.
+
+### FromUriEXT
+This is a new method for `Video` that works exactly as `Song` does - see the Song API for details!
 
 ### FingerIdEXT
 `public int GestureSample.FingerIdEXT` and `public int GestureSample.FingerId2EXT` are new properties for GestureSample that allow you to determine exactly which touch finger(s) were involved in the gesture. 
