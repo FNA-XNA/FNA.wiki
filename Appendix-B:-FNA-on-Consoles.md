@@ -1,6 +1,6 @@
 FNA supports deploying to Xbox and Nintendo Switch via NativeAOT. FNA does not have any private branches for each platform; the public master branch of FNA is exactly what is used to ship for these targets. The platform code is contained entirely in SDL and the NativeAOT bootstrap.
 
-- [General Advice[#general-advice]
+- [General Advice](#general-advice)
 - [Xbox GDK](#xbox-gdk)
 - [Nintendo Switch](#nintendo-switch)
 - [PlayStation 4](#playstation-4)
