@@ -122,6 +122,6 @@ While there is no special code needed for Nintendo Switch support (100% of the p
 
 ## PlayStation 4
 
-FNA for PlayStation 4 (and 5) is now in progress - the first draft of SDL-playstation was recently finished, with FNA3D support coming up next. FAudio and Theorafile are already working on PlayStation targets! For runtimes we are currently using NativeAOT, with Mono as our fallback plan. We expect to have all of FNA ready by the end of 2023.
+FNA for PlayStation 4 (and 5) is now in progress - the first draft of SDL-playstation was recently finished, with FNA3D support coming up next. FAudio and Theorafile are already working on PlayStation targets! For runtimes we are currently using NativeAOT, with Mono as our fallback plan.
 
 If you are a licensee, please get in touch!
