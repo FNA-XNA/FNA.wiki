@@ -23,9 +23,7 @@ Upon the release of SDL 3.0 (or April 1, 2025, whichever is sooner), fnalibs and
 
 UWP is deprecated and no longer supported by Microsoft. Instead, they are now advocating for [GDK and GDKX](https://github.com/microsoft/GDK), which conveniently is also the replacement for XDK.
 
-The FNA team is currently working to support GDK; SDL support is ready and we have NativeAOT working on Xbox via GDKX. We will likely support Direct3D 12 via SDL_gpu (more on this in the FNA3D section). Once this transition is complete, UWP support will be removed shortly afterward.
-
-The only downside to this is that GDK does not support the Xbox Creator's Program, which currently requires UWP despite being deprecated. That said, if you were going to the effort of making a full Xbox version, we recommend joining the ID@Xbox program anyhow. Much like the original XBLIG marketplace, the Xbox Creator's Program is completely buried in the Microsoft Store, so for both technical and financial reasons using the ID@Xbox program is a very very good idea.
+FNA started shipping in commercial titles as of FNA 23.06; as a result, UWP support is now deprecated and will be removed in FNA 24.01. All Xbox developers are encouraged to migrate to the ID@Xbox program and request access to NativeAOT-GDKX after all the agreements with Microsoft have been signed.
 
 ## FNA3D and SDL_gpu
 
