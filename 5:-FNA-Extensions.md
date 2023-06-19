@@ -113,11 +113,17 @@ Polling these works the same way as the other buttons, call `GamePadState.IsButt
 
 Unlike XNA, `Content.Load<>` can also import raw (non-XNB) assets in various file formats. The list of supported formats for each content type is as follows:
 
+- **Effect:** FXB
+
+- **Song:** OGG/OGA, QOA
+
+- **SoundEffect:** WAV
+
 - **Texture2D:** BMP, GIF, JPEG, PNG, TGA, TIFF, DDS, QOI
 
 - **TextureCube:** DDS
 
-- **SoundEffect:** WAV
+- **Video:** OGG/OGV
 
 ### SurfaceFormat Extensions
 
