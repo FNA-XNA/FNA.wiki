@@ -389,7 +389,7 @@ There is lots of deeper functionality, including instance management, 3D audio A
 
 ## The First Song
 
-XNA includes a `Media` namespace, which includes support for basic playback of music and video files. FNA supports Ogg Vorbis for the `Song` implementation:
+XNA includes a `Media` namespace, which includes support for basic playback of music and video files. FNA supports Ogg Vorbis and QOA for the `Song` implementation:
 
 ```cs
 using System;
