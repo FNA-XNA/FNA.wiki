@@ -8,6 +8,7 @@ This is the full list of extensions found in FNA and how they should be used:
     - [SetTriggerVibrationEXT](#settriggervibrationext)
     - [GetGyroEXT/GetAccelerometerEXT](#getgyroextgetaccelerometerext)
     - [Button Extensions](#button-extensions)
+- [Content Extensions](#content-extensions)
 - [SurfaceFormat Extensions](#surfaceformat-extensions)
 - [FNALoggerEXT](#fnaloggerext)
 - [IsBorderlessEXT](#isborderlessext)
@@ -107,6 +108,16 @@ TouchPadEXT =	0x00100000
 ```
 
 Polling these works the same way as the other buttons, call `GamePadState.IsButtonDown/IsButtonUp` to check for them. Note that we did NOT add properties to the GamePadButtons struct, nor did we add a new GamePadState struct, but we did add matching properties to `GamePadCapabilities`.
+
+### Content Extensions
+
+Unlike XNA, `Content.Load<>` can also import raw (non-XNB) assets in various file formats. The list of supported formats for each content type is as follows:
+
+- **Texture2D:** BMP, GIF, JPEG, PNG, TGA, TIFF, DDS, QOI
+
+- **TextureCube:** DDS
+
+- **SoundEffect:** WAV
 
 ### SurfaceFormat Extensions
 
