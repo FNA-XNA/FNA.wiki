@@ -42,7 +42,7 @@ You can also call FXC as part of your MSBuild process, as [Andrew Russell's FNA 
 
 Note that FXC is usable with Wine, meaning shaders can be developed on Linux and macOS.
 
-**Songs/Videos**. MonoGame has various formats and backends used on various platforms, but FNA uses Ogg Vorbis and Ogg Theora for all platforms.
+**Songs/Videos**. MonoGame has various formats and backends used on various platforms, but FNA uses Ogg Vorbis (or QOA) and Ogg Theora for all platforms.
 
 ### MGCB FNA Support
 Lennard Fonteijn has provided specialized code for MGCB that should allow for the use of MGCB with FNA, even for the formats listed above. You can find this code here:
