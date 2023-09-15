@@ -87,7 +87,7 @@ The bug is that you are using .NET Core. We have a _very_ narrow list of excepti
 
 The biggest problem _by far_ is that DllMap is not supported by CoreCLR, meaning your .so and .dylib files will fail to load. We have complained about this directly to the .NET Foundation for **over half a decade** and have not been given any hints that this will ever be fixed. They have attempted to provide workarounds and none of them have ever been suitable for public consumption, particularly for existing XNA games.
 
-We have done our best to support .NET 5 [experimentally](https://github.com/FNA-XNA/FNA/wiki/Appendix-E:-.NET-5--and-NativeAOT), but this is unsupported. At best, NativeAOT is the only runtime that provides a usable experience for newer versions of .NET.
+We have done our best to support .NET 7 [experimentally](https://github.com/FNA-XNA/FNA/wiki/Appendix-E:-Modern-.NET-and-NativeAOT), but this is unsupported. At best, NativeAOT is the only runtime that provides a usable experience for newer versions of .NET.
 
 [.NET Framework for Windows and MonoKickstart for Linux/macOS](https://github.com/FNA-XNA/FNA/wiki/3:-Distributing-FNA-Games) are perfectly fine to use for new games.
 
