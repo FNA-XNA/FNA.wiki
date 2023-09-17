@@ -46,6 +46,8 @@ The only officially supported environments are the following:
 
 _All_ other environments and runtimes are unsupported and should not be used. Yes, this includes Visual Studio Code and .NET 5. Yes, the lead developer uses vim and a terminal calling msbuild manually, it's still not supported.
 
+Work is underway to [support Mono and .NET Framework via Visual Studio Code](https://github.com/dotnet/vscode-csharp/issues/5721), but until this work is complete, this environment is not supported.
+
 ## Where is the NuGet package?
 FNA and its sublibraries do not use NuGet in any capacity. We _strongly_ recommend avoiding NuGet in general, and for FNA we recommend adding FNA.csproj (or FNA.Core.csproj, if the platform only has .NET Standard) directly to your solution. FNA itself compiles almost instantly, and debug builds are incredibly valuable to have during development.
 
@@ -85,7 +87,7 @@ The bug is that you are using VirtualBox. Please use [VMware Player](https://www
 ## I have a bug when running on .NET Core, and-
 The bug is that you are using .NET Core. We have a _very_ narrow list of exceptions for this (basically Xbox One and nothing else), but in almost all cases the problem is that you are using a runtime that is not designed with compatibility in mind.
 
-The biggest problem _by far_ is that DllMap is not supported by CoreCLR, meaning your .so and .dylib files will fail to load. We have complained about this directly to the .NET Foundation for **over half a decade** and have not been given any hints that this will ever be fixed. They have attempted to provide workarounds and none of them have ever been suitable for public consumption, particularly for existing XNA games.
+The biggest problem _by far_ is that DllMap is not supported by CoreCLR, meaning your .so and .dylib files will fail to load. Modern .NET also removes the IOMAP feature, which is critical for preserving games that were not developed with filesystem case sensitivity in mind. We have complained about these issues directly to the .NET Foundation for **nearly a decade** and have not been given any hints that they will ever be fixed. They have attempted to provide workarounds and none of them have ever been suitable for public consumption, particularly for existing XNA games.
 
 We have done our best to support .NET 7 [experimentally](https://github.com/FNA-XNA/FNA/wiki/Appendix-E:-Modern-.NET-and-NativeAOT), but this is unsupported. At best, NativeAOT is the only runtime that provides a usable experience for newer versions of .NET.
 
