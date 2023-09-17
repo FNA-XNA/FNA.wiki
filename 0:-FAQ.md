@@ -40,8 +40,8 @@ Our documentation is minimal, but straightforward for experienced C# programmers
 The only officially supported environments are the following:
 
 - MonoDevelop on Fedora Workstation using the mono-project.com repository, targeting .NET Framework with FNA.csproj
-- Visual Studio 2010-2019 on Windows, targeting .NET Framework with FNA.csproj
-- The very latest Visual Studio on Windows 10, targeting UWP with FNA.Core.csproj
+- Visual Studio 2010 or newer on Windows, targeting .NET Framework with FNA.csproj
+- Visual Studio on Windows 10+, targeting consoles with NativeAOT and FNA.Core.csproj
 - Visual Studio for Mac, targeting iOS/tvOS with FNA.Core.csproj
 
 _All_ other environments and runtimes are unsupported and should not be used. Yes, this includes Visual Studio Code and .NET 5. Yes, the lead developer uses vim and a terminal calling msbuild manually, it's still not supported.
