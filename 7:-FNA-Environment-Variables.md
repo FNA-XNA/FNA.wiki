@@ -1,5 +1,7 @@
 FNA will check for certain environment variables to perform certain tasks in a non-default manner. For the most part these are meant to be used by both developers and customers, but there are also cases where we use environment variables as a means of working around a specific problem without requiring a build-time option/configuration.
 
+**NOTE:** .NET Core intentionally broke compatibility with `System.Environment.SetEnvironmentVariable`, so we recommend using `SDL_SetHint` instead. The documentation below uses this function, if you need an example.
+
 FNA:
 - [FNA_GRAPHICS_ENABLE_HIGHDPI](#fna_graphics_enable_highdpi)
 - [FNA_GRAPHICS_JPEG_SAVE_QUALITY](#fna_graphics_jpeg_save_quality)
@@ -27,7 +29,7 @@ While many modern displays are capable of much higher DPIs (such as "Retina" dis
 
 Enabling this feature is as simple as setting this before creating your Game:
 
-`Environment.SetEnvironmentVariable("FNA_GRAPHICS_ENABLE_HIGHDPI", "1");`
+`SDL2.SDL.SDL_SetHintWithPriority("FNA_GRAPHICS_ENABLE_HIGHDPI", "1", SDL2.SDL.SDL_HintPriority.SDL_HINT_OVERRIDE);`
 
 After calling your Game constructor, you can then check to see if high-DPI creation was successful:
 
@@ -68,7 +70,7 @@ This variable is accessible to users by passing `/usescancodes:1` as a launch op
 ### FNA_GAMEPAD_NUM_GAMEPADS
 XNA4 supports four controllers, per XInput's limitations. However, SDL2 gives us the ability to support more controllers when available. You can set this environment variable on/before program startup to set a controller count without modifying FNA:
 
-`Environment.SetEnvironmentVariable("FNA_GAMEPAD_NUM_GAMEPADS", "8");`
+`SDL2.SDL.SDL_SetHintWithPriority("FNA_GAMEPAD_NUM_GAMEPADS", "8");`
 
 ### FNA_SDL2_FORCE_BASE_PATH
 For the desktop, we use `AppDomain.CurrentDomain.BaseDirectory` as the root path, as this is more accurate on platforms where the "real" EXE path is the path of the CLR. However, there may be some scenarios even on desktop where SDL_GetBasePath() is more appropriate. If you want to override our defaults, this variable can be set on startup.
@@ -102,7 +104,7 @@ This variable is accessible to users by passing `/backbufferscalenearest:1` as a
 ### FNA3D_OPENGL_WINDOW_DEPTHSTENCILFORMAT
 OpenGL contexts are very clunky and require the RGB/Depth/Stencil sizes at window creation time rather than context creation time, and cannot be reset without destroying the window and GL context. By default we play it safe and create a window with a `Depth24Stencil8` backbuffer, but if you want to optimize on this you can set this environment variable to a `DepthFormat` enum value at program startup to override our settings. For example:
 
-`Environment.SetEnvironmentVariable("FNA3D_OPENGL_WINDOW_DEPTHSTENCILFORMAT", "None");`
+`SDL2.SDL.SDL_SetHintWithPriority("FNA3D_OPENGL_WINDOW_DEPTHSTENCILFORMAT", "None", SDL2.SDL.SDL_HintPriority.SDL_HINT_OVERRIDE);`
 
 Note, however, that the OS may completely ignore your settings and pick whatever it wants for its window backbuffer format. (This is rare, but it's still a nonzero chance...)
 
