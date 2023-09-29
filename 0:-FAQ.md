@@ -13,7 +13,6 @@
 - [I have a bug when running on system Mono...](#i-have-a-bug-when-running-on-system-mono-and-)
 - [I have a bug when running on OSX Monterey...](#i-have-a-bug-when-running-on-osx-monterey-and-)
 - [Where can I get fnalibs for CPU architecture X?](#where-can-i-get-fnalibs-for-cpu-architecture-x)
-- [I have a bug with tModLoader...](#i-have-a-bug-with-tmodloader-)
 - [What happens if I ask a question that's answered in this wiki?](#what-happens-if-i-ask-a-question-thats-answered-in-this-wiki)
 
 ***
