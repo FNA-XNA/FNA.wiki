@@ -4,6 +4,7 @@
 - [I was following a tutorial from Website X and-](#i-was-following-a-tutorial-from-website-x-and-)
 - [What development environments are supported?](#what-development-environments-are-supported)
 - [Where is the NuGet package?](#where-is-the-nuget-package)
+- [What is the FNA content system?](#what-is-the-fna-content-system)
 - [How do I use shaders with FNA?](#how-do-i-use-shaders-with-fna)
 - [Where is PlayStation support?](#where-is-playstation-support)
 - [Where is Android support?](#where-is-android-support)
@@ -51,6 +52,9 @@ Work is underway to [support Mono and .NET Framework via Visual Studio Code](htt
 FNA and its sublibraries do not use NuGet in any capacity. We _strongly_ recommend avoiding NuGet in general, and for FNA we recommend adding FNA.csproj (or FNA.Core.csproj, if the platform only has .NET Standard) directly to your solution. FNA itself compiles almost instantly, and debug builds are incredibly valuable to have during development.
 
 Any and all NuGet packages for any of our code (FNA, SDL2#, etc.) are unauthorized and should be avoided. If the package claims that we're the authors, please report the package as it is misrepresenting its authors and potentially violating the copyright license (i.e. "... must not be misrepresented as being the original software").
+
+## What is the FNA content system?
+FNA supports the XNA content pipeline for preservation reasons, but we _strongly_ recommend against using it on new projects. FNA supports loading common data formats like PNG, WAV and OGG directly, and the community maintains a few libraries for font loading and rendering. For anything more specialized you can bring in an external library or write your own processing and importing tools. Your content system does not have to be complex and there is nothing wrong with simple approaches like loading textures from PNG files.
 
 ## How do I use shaders with FNA?
 FNA uses Direct3D 9 Effects, to match XNA's shader content format. Using fxc.exe, ideally from the DirectX SDK:
