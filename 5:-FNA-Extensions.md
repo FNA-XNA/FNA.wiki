@@ -22,6 +22,7 @@ This is the full list of extensions found in FNA and how they should be used:
 - [DDSFromStreamEXT](#ddsfromstreamext)
 - [SetDataPointerEXT](#setdatapointerext)
 - [PointListEXT](#pointlistext)
+- [GetRenderTargetsNoAllocEXT](#getrendertargetsnoallocext)
 - [SetAudioTrackEXT, SetVideoTrackEXT](#setaudiotrackext-setvideotrackext)
 - [FromUriEXT](#fromuriext)
 - [FingerIdEXT](#FingerIdEXT)
@@ -392,6 +393,16 @@ Be warned: When I say this skips all the validation, I mean it! This will crash 
 `PointListEXT` is an additional enum value for PrimitiveType that allows for point rendering.
 
 While FNA supports rendering point vertex data, note that the feature is very strict - we do not expose _any_ other aspect of point rendering that existed in XNA3 and older graphics APIs. Point sprites are always enabled, and you are expected to specify point size and manage min/max sizes either in your vertex data or vertex shader, whichever is more appropriate for your application.
+
+### GetRenderTargetsNoAllocEXT
+`public int GetRenderTargetsNoAllocEXT(RenderTargetBinding[] output)` is a new method that acts similarly to GetRenderTargets, but allows for avoiding allocating a new array for each call:
+
+```
+RenderTargetBinding[] oldTargets = new RenderTargetBinding[0]; // Declared somewhere else, I hope...
+int oldTargetCount = currentDevice.GetRenderTargetsNoAllocEXT(null);
+Array.Resize(ref oldTargets, oldTargetCount);
+currentDevice.GetRenderTargetsNoAllocEXT(oldTargets);
+```
 
 ### SetAudioTrackEXT, SetVideoTrackEXT
 `public void SetAudioTrackEXT(int track)` and `public void SetVideoTrackEXT(int track)` are new methods for Video that enable support for multiple tracks in a single video file. This is useful for supporting multiple languages without having to duplicate video data.
