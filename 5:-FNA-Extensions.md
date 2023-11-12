@@ -20,6 +20,7 @@ This is the full list of extensions found in FNA and how they should be used:
 - [SubmitFloatBufferEXT](#submitfloatbufferext)
 - [TextureDataFromStreamEXT](#texturedatafromstreamext)
 - [DDSFromStreamEXT](#ddsfromstreamext)
+- [GetFormatSizeEXT, GetBlockSizeSquaredEXT](#getformatsizeext-getblocksizesquaredext)
 - [SetDataPointerEXT](#setdatapointerext)
 - [PointListEXT](#pointlistext)
 - [GetRenderTargetsNoAllocEXT](#getrendertargetsnoallocext)
@@ -383,6 +384,21 @@ This function is used exactly as the official `SubmitBuffer` method is used in X
 `public static Texture DDSFromStreamEXT(GraphicsDevice graphicsDevice, Stream stream)` is a new method for Texture2D/TextureCube that functions similarly to `Texture2D.FromStream()`, but is specialized for loading DDS texture files. Currently this extension supports the Dxt1, Dxt3, Dxt5, ColorBgraEXT, and Dxt5SrgbEXT formats.
 
 This extension also allows loading DDS image files via the `Content.Load<Texture2D/TextureCube>()` methods.
+
+### GetFormatSizeEXT, GetBlockSizeSquaredEXT
+Two new methods for `Texture` are exposed to help with allocating texture staging memory.
+
+The `Texture.GetBlockSizeSquaredEXT` method allows querying the number of pixels in a block for compressed textures. You can use this in order to round sizes up/down to the nearest block, or to calculate how large a buffer needs to be for a compressed texture of a given size. Most compressed texture formats have a block size of `4` (and thus a `BlockSizeSquared` of `16`), but not all do. For formats that are not compressed, this method returns `1`.
+
+The `Texture.GetFormatSizeEXT` method allows querying the number of bytes in a single block (or texel, for formats where the block size is `1`). For the `Color` format, for example, this is `4`.
+
+By combining these two methods you can calculate the appropriate buffer size for any arbitrary GetData call, like so:
+```csharp
+var elementSize = Texture.GetFormatSizeEXT(texture.Format);
+var blockSizeSquared = Texture.GetBlockSizeSquaredEXT(texture.Format);
+var buffer = new byte[texture.Width * texture.Height * elementSize / blockSizeSquared];
+texture.GetData(buffer);
+```
 
 ### SetDataPointerEXT
 `public void SetDataPointerEXT` is a new method for Buffer and Texture objects that lets you send data directly via IntPtrs rather than arrays. This is ideal for scenarios where you know your input data is valid and want to skip all the managed validation/marshaling that happens with the normal SetData functions.
