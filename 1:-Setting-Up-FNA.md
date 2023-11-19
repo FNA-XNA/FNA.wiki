@@ -1,4 +1,4 @@
-This page has two parts: The first sets up the FNA team's recommended development environment, and the second prepares FNA itself. If you already have a development environment you like, you can skip to the [download section](#download-and-update-fna) if you want, but note that our environment prepares you for [remote debugging on Steam Deck](https://github.com/FNA-XNA/FNA/wiki/3:-Distributing-FNA-Games#steam-deck-remote-debugging).
+This page has two parts: The first sets up the FNA team's recommended development environment, and the second prepares FNA itself. If you already have a development environment you like, you can skip to the [download section](#chapter-3-download-and-update-fna) if you want, but note that our environment prepares you for [remote debugging on Steam Deck](https://github.com/FNA-XNA/FNA/wiki/3:-Distributing-FNA-Games#steam-deck-remote-debugging).
 
 ## Table of Contents:
 
