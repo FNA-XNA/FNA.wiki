@@ -50,7 +50,11 @@ XNA was officially discontinued in 2012, and the Xbox Live Indie Games marketpla
 
 ## The First Program
 
-Making an FNA project is relatively simple for basically every C# IDE, be it Visual Studio for Windows/Mac, Visual Studio Code, or even MonoDevelop: Make an empty C# project, right click the solution, click "Add Existing Project", then select FNA.csproj. If you're making an Xbox One or iOS/tvOS project, select FNA.Core.csproj. You can then add FNA to your project's references.
+Making an FNA project is relatively simple for basically every C# IDE, though the process has changed in recent years:
+
+For Visual Studio Code, you can use [dotnet sln](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-sln) to create new solutions and add FNA (FNA.csproj for .NET Framework/Mono, FNA.Core.csproj for .NET 7) as a project within the solution. When making the game's project, you can then add FNA as a project reference.
+
+For Visual Studio and MonoDevelop: Make an empty C# project, right click the solution, click "Add Existing Project", then select FNA.csproj. You can then add FNA to your project's references.
 
 For Visual Studio 2019 users, follow these additional steps to allow VS to build your project properly for 64-bit:
 
