@@ -9,8 +9,8 @@ This page has two parts: The first sets up the FNA team's recommended developmen
     - [Part 1: Installation](#part1-installing)
     - [Part 2: Setting up filesystem case sensitivity](#part-2-setting-up-filesystem-case-sensitivity)
 - [Chapter 2: Visual Studio Code Extensions](#chapter-2-visual-studio-code-extensions)
-- [Chapter 3: Running .NET Framework projects](#chapter-3-running-net-framework-projects)
-- [Chapter 4: Download and Update FNA](#chapter-4-download-and-update-fna)
+- [Chapter 3: Download and Update FNA](#chapter-4-download-and-update-fna)
+- [Chapter 4: Running .NET Framework projects](#chapter-3-running-net-framework-projects)
 
 ## Chapter 1a: Linux Setup
 
@@ -73,7 +73,53 @@ If you're targeting .NET 7, you're good to go - however, we still recommend targ
 4. Search for `useModernDotNet`, uncheck Use Modern .NET
 5. Search for `useOmnisharp`, check Use Omnisharp
 
-## Chapter 3: Running .NET Framework Projects
+## Chapter 3: Download and Update FNA
+
+We strongly recommend using Git to download and update FNA. This tutorial will guide you through this process.
+
+If you are using an official zipped release of FNA, you only need to worry about step 2.
+
+### 1. Clone FNA
+FNA uses several Git submodules to access the source to additional libraries, such as SDL2# and FAudio. To fully download FNA, add the `--recursive` parameter to your `git clone` command:
+
+```
+git clone --recursive https://github.com/FNA-XNA/FNA
+```
+
+This will clone FNA, then clone all of the submodules into the appropriate locations.
+
+### 2. Download Native Libraries
+FNA uses several native libraries for various pieces of functionality, such as window management, input, and audio output.
+
+Here's what we use and why:
+
+**REQUIRED:**
+* SDL2: Used for window management, input, image I/O, etc.
+
+**OPTIONAL:**
+* FNA3D: Only required if you use the Graphics namespace.
+* FAudio: Only required if you use the Audio or Media namespaces.
+* Theorafile: Only required if you use VideoPlayer.
+
+Currently, you can find the libraries precompiled here:
+
+https://fna.flibitijibibo.com/archive/fnalibs.tar.bz2
+
+This archive contains all of the native libraries for Windows, macOS, and Linux.
+
+### 3. Update FNA
+To update FNA, simply enter the FNA directory and run `git pull`. This will update to the latest FNA version, assuming you have not made local changes that conflict with the upstream changes. If you do have local changes, store them elsewhere and update, or revert your changes. (By the way, if you really do have local changes, please let us know! We want working code in upstream, and it will make your life easier, we promise!)
+
+Sometimes, FNA will update one of its submodules. When this occurs, run `git submodule update --init --recursive` and the submodules will fully update. Again, this assumes that you have not made local changes to the submodules.
+
+### 4. New Projects
+
+If you're interested in building brand new games with FNA, we have a [tutorial series](https://github.com/FNA-XNA/FNA/wiki/2b:-FNA-From-Scratch-Tutorial) that may be useful. If you find yourself getting stuck, let us know in the Discord!
+
+### 5. Join the FNA Discord
+Aside from the commit log, a good place to keep an eye on major FNA changes is to join the [Discord server](https://discord.gg/2Gg8zju). This is where announcements and development discussion occur; in particular, there are channels allocated for general development, XNA preservation research, private console development, and experimental platform development.
+
+## Chapter 4: Running .NET Framework Projects
 
 This chapter is mainly for those migrating from Visual Studio or MonoDevelop, or those using existing .NET Framework solutions - you can skip this chapter if you are not in either category.
 
@@ -141,49 +187,3 @@ tasks.json:
 ```
 
 With these in place, you should now be able to build (*Terminal -> Run Build Task*) and run (*Run -> Start Debugging*, or F5!).
-
-## Chapter 4: Download and Update FNA
-
-We strongly recommend using Git to download and update FNA. This tutorial will guide you through this process.
-
-If you are using an official zipped release of FNA, you only need to worry about step 2.
-
-### 1. Clone FNA
-FNA uses several Git submodules to access the source to additional libraries, such as SDL2# and FAudio. To fully download FNA, add the `--recursive` parameter to your `git clone` command:
-
-```
-git clone --recursive https://github.com/FNA-XNA/FNA
-```
-
-This will clone FNA, then clone all of the submodules into the appropriate locations.
-
-### 2. Download Native Libraries
-FNA uses several native libraries for various pieces of functionality, such as window management, input, and audio output.
-
-Here's what we use and why:
-
-**REQUIRED:**
-* SDL2: Used for window management, input, image I/O, etc.
-
-**OPTIONAL:**
-* FNA3D: Only required if you use the Graphics namespace.
-* FAudio: Only required if you use the Audio or Media namespaces.
-* Theorafile: Only required if you use VideoPlayer.
-
-Currently, you can find the libraries precompiled here:
-
-https://fna.flibitijibibo.com/archive/fnalibs.tar.bz2
-
-This archive contains all of the native libraries for Windows, macOS, and Linux.
-
-### 3. Update FNA
-To update FNA, simply enter the FNA directory and run `git pull`. This will update to the latest FNA version, assuming you have not made local changes that conflict with the upstream changes. If you do have local changes, store them elsewhere and update, or revert your changes. (By the way, if you really do have local changes, please let us know! We want working code in upstream, and it will make your life easier, we promise!)
-
-Sometimes, FNA will update one of its submodules. When this occurs, run `git submodule update --init --recursive` and the submodules will fully update. Again, this assumes that you have not made local changes to the submodules.
-
-### 4. New Projects
-
-If you're interested in building brand new games with FNA, we have a [tutorial series](https://github.com/FNA-XNA/FNA/wiki/2b:-FNA-From-Scratch-Tutorial) that may be useful. If you find yourself getting stuck, let us know in the Discord!
-
-### 5. Join the FNA Discord
-Aside from the commit log, a good place to keep an eye on major FNA changes is to join the [Discord server](https://discord.gg/2Gg8zju). This is where announcements and development discussion occur; in particular, there are channels allocated for general development, XNA preservation research, private console development, and experimental platform development.
