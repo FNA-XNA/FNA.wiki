@@ -30,13 +30,12 @@ flatpak --user override --env=FLATPAK_ENABLE_SDK_EXT=mono6,dotnet7 com.visualstu
 
 ## Chapter 1b: Windows Setup
 
-**NOTE:** This section is still [under construction](https://github.com/FNA-XNA/FNA/issues/446).
-
 ### Part 1: Installation
 
 At minimum you will need to install the following software:
 
 - [Visual Studio Code](https://code.visualstudio.com/download)
+- [.NET 7 SDK](https://dotnet.microsoft.com/en-us/download/dotnet)
 - [.NET 4.6.2 Developer Pack](https://dotnet.microsoft.com/en-us/download/dotnet-framework/thank-you/net462-developer-pack-offline-installer)
 - [Mono for 64-bit Windows](https://www.mono-project.com/download/stable/#download-win)
 
