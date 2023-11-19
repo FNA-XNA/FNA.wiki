@@ -3,6 +3,7 @@ At some point you will likely want to _ship_ your FNA game to customers, so here
 - [Overall System Requirements](#overall-system-requirements)
 - [Windows](#windows)
 - [GNU/Linux](#gnulinux)
+    - [Steam Deck Remote Debugging](#steam-deck-remote-debugging)
     - [Single-Assembly Portability and Steam](#single-assembly-portability-and-steam)
 - [macOS](#macos)
 
@@ -72,6 +73,35 @@ flibitGame.bin.x86_64
 You can optionally name it just `flibitGame` with no extension, if you prefer that for whatever reason.
 
 Once this is finished, you are ready to upload via [SteamPipe](https://partner.steamgames.com/doc/sdk/uploading), [butler](https://itch.io/docs/butler/), or the [GOG Galaxy builder](https://docs.gog.com/bc-build-game/).
+
+#### Steam Deck Remote Debugging
+
+Using Visual Studio Code and the above packaging process, it's actually possible to attach to a Steam Deck for remote C# debugging! The process is as follows:
+
+1. Set up the Steam Deck devkit and upload your game (see [Valve's documentation](https://partner.steamgames.com/doc/steamdeck/loadgames), you can ignore anything involving Proton as it's not used here!)
+2. On the Deck, go to your new devkit game and click *⚙️ -> Properties*
+3. Under *Shortcut -> Launch Options*, enter the following excruciatingly long text):
+
+```
+MONO_BUNDLED_OPTIONS='--debugger-agent=address=0.0.0.0:55555,transport=dt_socket,server=y --debug=mdb-optimizations' %command%
+```
+
+We're hoping to streamline this step and have [sent a patch to Valve for review](https://gitlab.steamos.cloud/devkit/steamos-devkit/-/issues/10).
+
+4. Add a task in launch.json to connect to the Deck debug server:
+
+```json
+
+        {
+            "name": "Attach to Deck",
+            "type": "mono",
+            "request": "attach",
+            "address": "192.168.1.yoursteamdeckIP",
+            "port": 55555
+        }
+```
+
+5. Launch the game and start the debugger, enjoy!
 
 #### Single-Assembly Portability and Steam
 
