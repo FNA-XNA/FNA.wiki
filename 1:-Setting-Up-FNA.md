@@ -3,8 +3,6 @@ This page has two parts: The first sets up the FNA team's recommended developmen
 ## Table of Contents:
 
 - [Chapter 1a: Linux Setup](#chapter-1a-linux-setup)
-    - [Part 1: Visual Studio Code and .NET](#part-1-visual-studio-code-and-net)
-    - [Part 2: Exposing .NET to Visual Studio Code](#part-2-exposing-net-to-visual-studio-code)
 - [Chapter 1b: Windows Setup](#chapter-1b-windows-setup)
     - [Part 1: Installation](#part1-installing)
     - [Part 2: Setting up filesystem case sensitivity](#part-2-setting-up-filesystem-case-sensitivity)
@@ -16,34 +14,17 @@ This page has two parts: The first sets up the FNA team's recommended developmen
 
 The Linux development environment for FNA is supported on all distributions with Flatpak support, including SteamOS!
 
-### Part 1: Visual Studio Code and .NET
-
 You may be able to find VSCode and the .NET SDKs via apps like KDE Discover, but it's easier to get everything at once with a single portable terminal command:
 
 ```
 flatpak install com.visualstudio.code org.freedesktop.Sdk.Extensions.mono6 org.freedesktop.Sdk.Extensions.dotnet7
 ```
 
-This installs VSCode, Mono, and .NET 7 all at once!
-
-### Part 2: Exposing .NET to Visual Studio Code
-
-Due to the way Flatpak sandboxes applications, Mono/.NET need to be exposed to VSCode's sandbox. Again, the multiplatform solution looks like this:
+This installs VSCode, Mono, and .NET 7 all at once! All that's left is to expose the .NET and Mono SDKs to VSCode's sandbox:
 
 ```
-FLATPAK_ENABLE_SDK_EXT=mono6,dotnet7 flatpak run com.visualstudio.code
+flatpak --user override --env=FLATPAK_ENABLE_SDK_EXT=mono6,dotnet7 com.visualstudio.code
 ```
-
-However, some desktops such as KDE Plasma (the Steam Deck desktop mode!) have a GUI for this! You can add this via *System Settings -> Applications -> Flatpak Permission Settings -> Visual Studio Code -> Advanced Permissions -> Environment*, adding a new item:
-
-- Name: **FLATPAK_ENABLE_SDK_EXT**
-- Value: **mono6,dotnet7**
-
-It should look something like this:
-
-![deck_vscode_csharp](https://github.com/FNA-XNA/FNA/assets/1396814/f730d7e5-aedd-4fe5-82a8-1cee3e76ea50)
-
-You should now be able to start VSCode, either via the terminal command or via the desktop shortcut (if your desktop supported Flatpak settings).
 
 ## Chapter 1b: Windows Setup
 
