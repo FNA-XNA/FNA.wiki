@@ -39,6 +39,7 @@ Our documentation is minimal, but straightforward for experienced C# programmers
 ## What development environments are supported?
 The only officially supported environments are the following:
 
+- The environment described on [Page 1](https://github.com/FNA-XNA/FNA/wiki/1:-Setting-Up-FNA)
 - MonoDevelop on Fedora Workstation using the mono-project.com repository, targeting .NET Framework with FNA.csproj
 - Visual Studio 2010 or newer on Windows, targeting .NET Framework with FNA.csproj
 - Visual Studio 2019 or newer on Windows, targeting consoles with NativeAOT and FNA.Core.csproj
