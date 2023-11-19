@@ -7,7 +7,6 @@ This tutorial exists because of my [GitHub Sponsors](https://github.com/sponsors
 	- [What is XNA?](#what-is-xna)
 	- [What is FNA?](#what-is-fna)
 1. [Your First Game](#your-first-game)
-	- [The First Download](#the-first-download)
 	- [The First Program](#the-first-program)
 	- [The First Game Object](#the-first-game-object)
 	- [The First Input](#the-first-input)
