@@ -1,5 +1,3 @@
-This tutorial exists because of my [GitHub Sponsors](https://github.com/sponsors/flibitijibibo/). Become a sponsor today!
-
 # Table of Contents
 
 0. [Introduction](#introduction)
