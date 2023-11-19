@@ -24,6 +24,8 @@ This tutorial exists because of my [GitHub Sponsors](https://github.com/sponsors
 
 This is strictly a tutorial about using FNA. It is NOT a C# tutorial! If you are learning C# for the first time, use Microsoft's official [Introduction to C#](https://docs.microsoft.com/en-us/dotnet/csharp/tutorials/intro-to-csharp/) on MSDN first before continuing on.
 
+Also, be sure to finish [Page 1](https://github.com/FNA-XNA/FNA/wiki/1:-Setting-Up-FNA) before starting this page!
+
 ## What is XNA?
 
 XNA was, at its core, the software equivalent of an 80's Saturday morning cartoon based on a toy line: A massive advertisement masquerading as a real product. It was built to advertise many new (at the time) products in development at Microsoft:
@@ -45,18 +47,6 @@ XNA was officially discontinued in 2012, and the Xbox Live Indie Games marketpla
 [FNA](http://fna-xna.github.io) is a preservation project designed to accurately reimplement the XNA runtime libraries. When you have an XNA game, you should be able to take the source, compile it against FNA, and have a fully-functioning port. At its core, FNA is a portability library, but many continue to develop new games with FNA. This tutorial will help you make your own FNA games, without needing XNA as a prerequisite. If you are bringing an existing XNA game to FNA, follow [this wiki page](https://github.com/FNA-XNA/FNA/wiki/2a:-Building-XNA-Games-with-FNA) instead.
 
 # Your First Game
-
-## The First Download
-
-First, download the latest FNA release. You can either use a [zipped release](https://fna-xna.github.io/download/) or download via Git:
-
-```
-git clone --recursive https://github.com/FNA-XNA/FNA
-```
-
-Next, download the [native libraries](https://fna.flibitijibibo.com/archive/fnalibs.tar.bz2) and extract the archive.
-
-It is _strongly_ recommended that you update at least once a month. FNA releases are always on the first of every month, so you may simply want to make a calendar reminder for yourself to redownload FNA and fnalibs.tar.bz2 at the beginning of each month.
 
 ## The First Program
 
