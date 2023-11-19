@@ -6,6 +6,7 @@ At some point you will likely want to _ship_ your FNA game to customers, so here
     - [Steam Deck Remote Debugging](#steam-deck-remote-debugging)
     - [Single-Assembly Portability and Steam](#single-assembly-portability-and-steam)
 - [macOS](#macos)
+- [.NET Core](#net-core)
 
 ***
 
@@ -288,3 +289,31 @@ One extra note: If for some reason you want to codesign your app (**this is opti
 ```
 
 When signing for Steam, the first key should be `false`, otherwise it won't be able to detect when Steam is running.
+
+### .NET Core
+
+The above guide works for .NET Framework and Mono applications, but does not work with .NET 7. The publishing system for modern .NET has completely changed and is described below.
+
+`dotnet publish -r <win-x64/linux-x64/osx-64> -c Release` will produce the executable package, but each platform has different requirements for where the fnalibs must be placed.
+* **Windows:** Place the x64 fnalibs in the `publish` directory alongside your executable.
+* **MacOS:** Place the osx fnalibs in the `publish` directory alongside your executable. Then use `install_name_tool -add_rpath @executable_path <your_app_executable_name>` to force the application to first look in the executable directory for the fnalibs, instead of `/usr/local/lib`.
+* **Linux:** Place the lib64 fnalibs in the `publish` directory, in a sub-directory called `netcoredeps`.
+
+#### Single-File Applications
+
+The above steps for publishing will produce a `publish` directory with an absolutely enormous amount of DLLs. If you want to build a single-file executable instead, just add this to a property group in your .csproj:
+```
+<PublishSingleFile>true</PublishSingleFile>
+```
+However, if you do this, we request that you make an exception for FNA.dll so that it is not bundled into the exe like the rest of the app. This is not required, but it is beneficial for both end users and FNA developers, since it allows for dynamically swapping out the FNA.dll in the game's files (for debugging, modding, etc.).
+
+You can prevent FNA.dll from being bundled by changing the FNA ProjectReference in your game's .csproj to the following:
+```
+  <ItemGroup>
+    <ProjectReference Include="path/to/FNA.Core.csproj">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </ProjectReference>
+  </ItemGroup>
+```
+
+On a similar note, please do not bundle the native fnalibs into the single-file executable, for the same reasons. (Don't worry, this will not happen unless you go out of your way to explicitly include them in the project.)
