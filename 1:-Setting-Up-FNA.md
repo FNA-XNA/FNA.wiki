@@ -40,7 +40,7 @@ When setting up projects, Windows has an additional setup step. An important par
 To do this, open a Command Prompt as Administrator, then (carefully!) enter the following command:
 
 ```
-fsutil.exe file SetCaseSensitiveInfo C:\path\to\your\project enable
+fsutil.exe file SetCaseSensitiveInfo "C:\path\to\your\project" enable
 ```
 
 ## Chapter 2: Visual Studio Code Extensions
