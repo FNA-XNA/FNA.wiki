@@ -59,7 +59,11 @@ At minimum you will need to install the following software:
 
 An important part of multiplatform development is filesystem case sensitivity - for example, on Linux and console platforms, "filename" is NOT the same as "FileName"! To ensure that developers follow this rule, it is recommended to make your project folders case sensitive on Windows.
 
-*TODO: Windows 10+ guide for enabling this on a folder recursively*
+To do this, open a Command Prompt as Administrator, then (carefully!) enter the following command:
+
+```
+fsutil.exe file SetCaseSensitiveInfo C:\path\to\your\project enable
+```
 
 ## Chapter 2: Visual Studio Code Extensions
 
