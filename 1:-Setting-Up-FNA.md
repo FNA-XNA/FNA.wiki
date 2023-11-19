@@ -61,7 +61,7 @@ An important part of multiplatform development is filesystem case sensitivity - 
 
 *TODO: Windows 10+ guide for enabling this on a folder recursively*
 
-### Chapter 2: Visual Studio Code Extensions
+## Chapter 2: Visual Studio Code Extensions
 
 After starting VSCode, hit Ctrl+Shift+X to go to the extensions view, then search for "C# Dev Kit". Install the kit from the marketplace and let it download all of the components. You should be able to clear the search results and see the various new installed extensions!
 
