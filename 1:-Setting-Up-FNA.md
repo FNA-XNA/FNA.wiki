@@ -14,6 +14,8 @@ This page has two parts: The first sets up the FNA team's recommended developmen
 
 ## Chapter 1a: Linux Setup
 
+The Linux development environment for FNA is supported on all distributions with Flatpak support, including SteamOS!
+
 ### Part 1: Visual Studio Code and .NET
 
 You may be able to find VSCode and the .NET SDKs via apps like KDE Discover, but it's easier to get everything at once with a single portable terminal command:
