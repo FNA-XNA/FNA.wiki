@@ -45,9 +45,7 @@ The only officially supported environments are the following:
 - Visual Studio 2019 or newer on Windows, targeting consoles with NativeAOT and FNA.Core.csproj
 - Visual Studio for Mac, targeting iOS/tvOS with FNA.Core.csproj
 
-_All_ other environments and runtimes are unsupported and should not be used. Yes, this includes Visual Studio Code and .NET 5. Yes, the lead developer uses vim and a terminal calling msbuild manually, it's still not supported.
-
-Work is underway to [support Mono and .NET Framework via Visual Studio Code](https://github.com/dotnet/vscode-csharp/issues/5721), but until this work is complete, this environment is not supported.
+_All_ other environments and runtimes are unsupported and should not be used.
 
 ## Where is the NuGet package?
 FNA and its sublibraries do not use NuGet in any capacity. We _strongly_ recommend avoiding NuGet in general, and for FNA we recommend adding FNA.csproj (or FNA.Core.csproj, if the platform only has .NET Standard) directly to your solution. FNA itself compiles almost instantly, and debug builds are incredibly valuable to have during development.
