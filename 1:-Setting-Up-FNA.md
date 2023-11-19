@@ -6,6 +6,8 @@ This page has two parts: The first sets up the FNA team's recommended developmen
     - [Part 1: Visual Studio Code and .NET](#part-1-visual-studio-code-and-net)
     - [Part 2: Exposing .NET to Visual Studio Code](#part-2-exposing-net-to-visual-studio-code)
 - [Chapter 1b: Windows Setup](#chapter-1b-windows-setup)
+    - [Part 1: Installation](#part1-installing)
+    - [Part 2: Setting up filesystem case sensitivity](#part-2-setting-up-filesystem-case-sensitivity)
 - [Chapter 2: Visual Studio Code Extensions](#chapte-2-visual-studio-code-extensions)
 - [Chapter 3: Running .NET Framework projects](#chapter-3-running-net-framework-projects)
 - [Chapter 4: Download and Update FNA](#chapter-4-download-and-update-fna)
@@ -45,11 +47,19 @@ You should now be able to start VSCode, either via the terminal command or via t
 
 **NOTE:** This section is still [under construction](https://github.com/FNA-XNA/FNA/issues/446).
 
+### Part 1: Installation
+
 At minimum you will need to install the following software:
 
 - [Visual Studio Code](https://code.visualstudio.com/download)
 - [.NET 4.6.2 Developer Pack](https://dotnet.microsoft.com/en-us/download/dotnet-framework/thank-you/net462-developer-pack-offline-installer)
 - [Mono for 64-bit Windows](https://www.mono-project.com/download/stable/#download-win)
+
+### Part 2: Setting up filesystem case sensitivity
+
+An important part of multiplatform development is filesystem case sensitivity - for example, on Linux and console platforms, "filename" is NOT the same as "FileName"! To ensure that developers follow this rule, it is recommended to make your project folders case sensitive on Windows.
+
+*TODO: Windows 10+ guide for enabling this on a folder recursively*
 
 ### Chapter 2: Visual Studio Code Extensions
 
