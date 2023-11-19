@@ -1,4 +1,6 @@
-At some point you will likely want to _ship_ your FNA game to customers, so here's a guide to shipping your game in a way that is hassle-free for players:
+At some point you will likely want to _ship_ your FNA game to customers, so here's a guide to shipping your game in a way that is hassle-free for players.
+
+Note that this guide is for .NET Framework and Mono applications - for those using .NET 7, refer to the .NET Core section of this page.
 
 - [Overall System Requirements](#overall-system-requirements)
 - [Windows](#windows)
