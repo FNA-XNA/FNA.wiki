@@ -20,7 +20,9 @@ You may be able to find VSCode and the .NET SDKs via apps like KDE Discover, but
 flatpak install com.visualstudio.code org.freedesktop.Sdk.Extensions.mono6 org.freedesktop.Sdk.Extensions.dotnet7
 ```
 
-This installs VSCode, Mono, and .NET 7 all at once! All that's left is to expose the .NET and Mono SDKs to VSCode's sandbox:
+This installs VSCode, Mono, and .NET 7 all at once! If it asks which version of the SDKs to install, select 22.08.
+
+All that's left is to expose the .NET and Mono SDKs to VSCode's sandbox:
 
 ```
 flatpak --user override --env=FLATPAK_ENABLE_SDK_EXT=mono6,dotnet7 com.visualstudio.code
