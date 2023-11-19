@@ -4,8 +4,6 @@ This page has two parts: The first sets up the FNA team's recommended developmen
 
 - [Chapter 1a: Linux Setup](#chapter-1a-linux-setup)
 - [Chapter 1b: Windows Setup](#chapter-1b-windows-setup)
-    - [Part 1: Installation](#part1-installing)
-    - [Part 2: Setting up filesystem case sensitivity](#part-2-setting-up-filesystem-case-sensitivity)
 - [Chapter 2: Visual Studio Code Extensions](#chapter-2-visual-studio-code-extensions)
 - [Chapter 3: Download and Update FNA](#chapter-3-download-and-update-fna)
 - [Chapter 4: Running .NET Framework projects](#chapter-4-running-net-framework-projects)
@@ -30,8 +28,6 @@ flatpak --user override --env=FLATPAK_ENABLE_SDK_EXT=mono6,dotnet7 com.visualstu
 
 ## Chapter 1b: Windows Setup
 
-### Part 1: Installation
-
 At minimum you will need to install the following software:
 
 - [Visual Studio Code](https://code.visualstudio.com/download)
@@ -39,9 +35,7 @@ At minimum you will need to install the following software:
 - [.NET 4.6.2 Developer Pack](https://dotnet.microsoft.com/en-us/download/dotnet-framework/thank-you/net462-developer-pack-offline-installer)
 - [Mono for 64-bit Windows](https://www.mono-project.com/download/stable/#download-win)
 
-### Part 2: Setting up filesystem case sensitivity
-
-An important part of multiplatform development is filesystem case sensitivity - for example, on Linux and console platforms, "filename" is NOT the same as "FileName"! To ensure that developers follow this rule, it is recommended to make your project folders case sensitive on Windows.
+When setting up projects, Windows has an additional setup step. An important part of multiplatform development is filesystem case sensitivity - for example, on Linux and console platforms, "filename" is NOT the same as "FileName"! To ensure that developers follow this rule, it is recommended to make your project folders case sensitive on Windows.
 
 To do this, open a Command Prompt as Administrator, then (carefully!) enter the following command:
 
