@@ -9,8 +9,8 @@ This page has two parts: The first sets up the FNA team's recommended developmen
     - [Part 1: Installation](#part1-installing)
     - [Part 2: Setting up filesystem case sensitivity](#part-2-setting-up-filesystem-case-sensitivity)
 - [Chapter 2: Visual Studio Code Extensions](#chapter-2-visual-studio-code-extensions)
-- [Chapter 3: Download and Update FNA](#chapter-4-download-and-update-fna)
-- [Chapter 4: Running .NET Framework projects](#chapter-3-running-net-framework-projects)
+- [Chapter 3: Download and Update FNA](#chapter-3-download-and-update-fna)
+- [Chapter 4: Running .NET Framework projects](#chapter-4-running-net-framework-projects)
 
 ## Chapter 1a: Linux Setup
 
