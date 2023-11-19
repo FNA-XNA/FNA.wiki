@@ -65,7 +65,7 @@ An important part of multiplatform development is filesystem case sensitivity - 
 
 After starting VSCode, hit Ctrl+Shift+X to go to the extensions view, then search for "C# Dev Kit". Install the kit from the marketplace and let it download all of the components. You should be able to clear the search results and see the various new installed extensions!
 
-If you're targeting .NET 7, you're good to go - however, we still recommend targeting via Mono, which requires a couple extra steps:
+If you're targeting .NET 7, you're good to go - however, we still recommend targeting via Mono and .NET Framework, which requires a couple extra steps:
 
 1. Search for and install the "Mono Debug" extension
 2. Right click the C# Dev Kit extension and disable it, leaving all other extensions alone
