@@ -7,6 +7,7 @@ This tutorial exists because of my [GitHub Sponsors](https://github.com/sponsors
 	- [What is XNA?](#what-is-xna)
 	- [What is FNA?](#what-is-fna)
 1. [Your First Game](#your-first-game)
+	- [The First Project](#the-first-project)
 	- [The First Program](#the-first-program)
 	- [The First Game Object](#the-first-game-object)
 	- [The First Input](#the-first-input)
@@ -47,7 +48,7 @@ XNA was officially discontinued in 2012, and the Xbox Live Indie Games marketpla
 
 # Your First Game
 
-## The First Program
+## The First Project
 
 Making an FNA project is relatively simple for basically every C# IDE, though the process has changed in recent years:
 
@@ -62,6 +63,8 @@ For Visual Studio 2019 users, follow these additional steps to allow VS to build
 * Address this discrepency by clicking on the platform dropdown for your project and clicking New
 * In the New Project Platform dialog that appears, create a new platform using x64 from the dropdown. Copying settings from Any CPU is fine, and make sure the 'Create new solution platforms' is unchecked
 * You can now build your project for x64
+
+## The First Program
 
 This is the smallest possible program using the framework portion of XNA:
 ```cs
