@@ -47,14 +47,6 @@ fsutil.exe file SetCaseSensitiveInfo "C:\path\to\your\project" enable
 
 After starting VSCode, hit Ctrl+Shift+X to go to the extensions view, then search for "C# Dev Kit". Install the kit from the marketplace and let it download all of the components. You should be able to clear the search results and see the various new installed extensions!
 
-If you're targeting .NET 7, you're good to go - however, we still recommend targeting via Mono and .NET Framework, which requires a couple extra steps:
-
-1. Search for and install the "Mono Debug" extension
-2. Right click the C# Dev Kit extension and disable it, leaving all other extensions alone
-3. Right click the C# extension and select Extension Settings
-4. Search for `useModernDotNet`, uncheck Use Modern .NET
-5. Search for `useOmnisharp`, check Use Omnisharp
-
 ## Chapter 3: Download and Update FNA
 
 We strongly recommend using Git to download and update FNA. This tutorial will guide you through this process.
@@ -101,8 +93,6 @@ Aside from the commit log, a good place to keep an eye on major FNA changes is t
 
 ## Chapter 4: Running .NET Framework Projects
 
-This chapter is mainly for those migrating from Visual Studio or MonoDevelop, or those using existing .NET Framework solutions - you can skip this chapter if you are not in either category.
-
 For those who are used to the VS solution style of project management, you'll find that running/debugging takes a few more steps - we're lobbying to streamline this process, but if you want to get debugging ASAP, you can open the folder where your .sln file is, then rip off these `launch.json` and `tasks.json` files and place them in the same folder:
 
 launch.json:
@@ -117,7 +107,7 @@ launch.json:
             "name": "Launch",
             "type": "mono",
             "request": "launch",
-            "program": "${workspaceRoot}/path/to/your/bin/Debug/Game.exe",
+            "program": "${workspaceRoot}/path/to/your/bin/Debug/net4.0/Game.exe",
             "cwd": "${workspaceRoot}",
             "env": {
                 "LD_LIBRARY_PATH": "${workspaceRoot}/path/to/your/fnalibs/lib64/"
