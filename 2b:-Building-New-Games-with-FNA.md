@@ -54,7 +54,7 @@ For Visual Studio Code, you can use the built-in terminal to navigate to your pr
 
 Once the empty project is created, you can go to the Solution Explorer and right click the solution, click "Add Existing Project", then add FNA (FNA.NetFramework.csproj for .NET Framework and Mono, FNA.Core.csproj for .NET 7). You can then right click the empty project and add FNA as a Project Reference.
 
-When targeting .NET Framework via Visual Studio Code, be sure to open `YourProjectName/YourProjectName.csproj` and change the target framework to `net4.0`!
+When targeting .NET Framework via Visual Studio Code, be sure to open `YourProjectName/YourProjectName.csproj` and change the target framework to `net4.0`! You will also want to [manually create launch.json](https://github.com/FNA-XNA/FNA/wiki/1:-Setting-Up-FNA#chapter-5-running-net-framework-projects) as well.
 
 For Visual Studio 2019 users, follow these additional steps to allow VS to build your project properly for 64-bit:
 
