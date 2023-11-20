@@ -141,7 +141,6 @@ With this in place, you should now be able to build (*Terminal -> Run Build Task
 
 For .NET Framework projects, you'll find that running/debugging takes a few more steps - we're lobbying to streamline this process, but if you want to get debugging ASAP, you can open the folder where your .sln file is, make a `.vscode/` folder, then rip off this `launch.json` file and place it in the `.vscode/` folder:
 
-launch.json:
 ```json
 {
     // Use IntelliSense to learn about possible attributes.
