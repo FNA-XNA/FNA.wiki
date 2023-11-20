@@ -50,9 +50,11 @@ XNA was officially discontinued in 2012, and the Xbox Live Indie Games marketpla
 
 Making an FNA project is relatively simple for basically every C# IDE, though the process has changed in recent years:
 
-For Visual Studio Code, you can use [dotnet sln](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-sln) to create new solutions. Visual Studio and MonoDevelop have New Solution wizards for creating empty C# projects.
+For Visual Studio Code, you can use `dotnet new sln --name YourProjectName` to create a new solution, `dotnet new console YourProjectName` to create an empty project, and `dotnet sln add YourProjectName/YourProjectName.csproj` to add it to the solution. Visual Studio and MonoDevelop have New Solution wizards for creating empty C# projects.
 
-Once the empty project is created, you can go to the Solution Explorer and right click the solution, click "Add Existing Project", then add FNA (FNA.csproj for .NET Framework and Mono, FNA.Core.csproj for .NET 7). You can then right click the empty project and add FNA as a Project Reference.
+Once the empty project is created, you can go to the Solution Explorer and right click the solution, click "Add Existing Project", then add FNA (FNA.NetFramework.csproj for .NET Framework and Mono, FNA.Core.csproj for .NET 7). You can then right click the empty project and add FNA as a Project Reference.
+
+When targeting .NET Framework via Visual Studio Code, be sure to open `YourProjectName/YourProjectName.csproj` and change the target framework to `net4.0`!
 
 For Visual Studio 2019 users, follow these additional steps to allow VS to build your project properly for 64-bit:
 
