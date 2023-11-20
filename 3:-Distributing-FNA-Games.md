@@ -83,7 +83,7 @@ Using Visual Studio Code and the above packaging process, it's actually possible
 
 1. Set up the Steam Deck devkit and upload your game, complete with debug symbols (see [Valve's documentation](https://partner.steamgames.com/doc/steamdeck/loadgames), you can ignore anything involving Proton as it's not used here!)
 2. On the Deck, go to your new devkit game and click *⚙️ -> Properties*
-3. Under *Shortcut -> Launch Options*, enter the following excruciatingly long text):
+3. Under *Shortcut -> Launch Options*, enter the following excruciatingly long text:
 
 ```
 MONO_BUNDLED_OPTIONS='--debugger-agent=address=0.0.0.0:55555,transport=dt_socket,server=y --debug=mdb-optimizations' %command%
