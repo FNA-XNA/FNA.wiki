@@ -7,7 +7,7 @@ This page has two parts: The first sets up the FNA team's recommended developmen
 - [Chapter 2: Visual Studio Code Extensions](#chapter-2-visual-studio-code-extensions)
 - [Chapter 3: Download and Update FNA](#chapter-3-download-and-update-fna)
 - [Chapter 4: Building Old Visual Studio Projects](#chapter-4-building-old-visual-studio-projects)
-- [Chapter 5: Running .NET Framework Projects](#chapter-5-running-net-framework-projects)
+- [Chapter 5: Creating New Projects](#creating-new-projects)
 
 ## Chapter 1a: Linux Setup
 
@@ -137,9 +137,19 @@ For those using old pre-.NET Core solutions, you will want to make these changes
 
 With this in place, you should now be able to build (*Terminal -> Run Build Task*)!
 
-## Chapter 5: Running .NET Framework Projects
+## Chapter 5: Creating New Projects
 
-For .NET Framework projects, you'll find that running/debugging takes a few more steps - we're lobbying to streamline this process, but if you want to get debugging ASAP, you can open the folder where your .sln file is, make a `.vscode/` folder, then rip off this `launch.json` file and place it in the `.vscode/` folder:
+Making an FNA project is relatively simple for basically every C# IDE, though the process has changed in recent years:
+
+For Visual Studio Code, you can use the built-in terminal to navigate to your project folder, then run `dotnet new sln --name YourProjectName` to create a new solution, `dotnet new console YourProjectName` to create an empty project, and `dotnet sln add YourProjectName/YourProjectName.csproj` to add it to the solution. Visual Studio and MonoDevelop have New Solution wizards for creating empty C# projects.
+
+Once the empty project is created, you can go to the Solution Explorer and right click the solution, click "Add Existing Project", then add FNA (FNA.NetFramework.csproj for .NET Framework and Mono, FNA.Core.csproj for .NET 7). You can then right click the empty project and add FNA as a Project Reference.
+
+### .NET Framework Fixes
+
+When targeting .NET Framework via Visual Studio Code, be sure to open `YourProjectName/YourProjectName.csproj` and change the target framework to `net4.0`! You will also want to [manually create launch.json](https://github.com/FNA-XNA/FNA/wiki/1:-Setting-Up-FNA#chapter-5-running-net-framework-projects) as well.
+
+You'll also find that running/debugging takes a few more steps - we're lobbying to streamline this process, but if you want to get debugging ASAP, you can open the folder where your .sln file is, make a `.vscode/` folder, then rip off this `launch.json` file and place it in the `.vscode/` folder:
 
 ```json
 {
@@ -169,4 +179,14 @@ For .NET Framework projects, you'll find that running/debugging takes a few more
 }
 ```
 
- With this in place, you should now be able to launch the program after it's built (*Run -> Start Debugging*, or F5!)!
+With this in place, you should now be able to launch the program after it's built (*Run -> Start Debugging*, or F5!)!
+
+### Visual Studio AnyCPU Fix
+
+For Visual Studio 2019 users, follow these additional steps to allow VS to build your project properly for 64-bit:
+
+* In the Visual Studio toolbar, click on the Solution Platforms dropdown menu (where it says 'Any CPU'), and click on 'Configuration Manager...'
+* In the Configuration Manager window that appears, change the 'Active solution platform' to x64. Notice that the referenced FNA project changes to x64, but your project remains 'Any CPU'
+* Address this discrepency by clicking on the platform dropdown for your project and clicking New
+* In the New Project Platform dialog that appears, create a new platform using x64 from the dropdown. Copying settings from Any CPU is fine, and make sure the 'Create new solution platforms' is unchecked
+* You can now build your project for x64
