@@ -150,7 +150,7 @@ Once the empty project is created, you can go to the Solution Explorer and right
 
 ### .NET Framework Fixes
 
-When targeting .NET Framework via Visual Studio Code, be sure to open `YourProjectName/YourProjectName.csproj` and change the target framework to `net4.0`! You will also want to [manually create launch.json](https://github.com/FNA-XNA/FNA/wiki/1:-Setting-Up-FNA#chapter-5-running-net-framework-projects) as well.
+When targeting .NET Framework via Visual Studio Code, be sure to open `YourProjectName/YourProjectName.csproj` and change the target framework to `net4.0`! 
 
 You'll also find that running/debugging takes a few more steps - we're lobbying to streamline this process, but if you want to get debugging ASAP, you can open the folder where your .sln file is, make a `.vscode/` folder, then rip off this `launch.json` file and place it in the `.vscode/` folder:
 
