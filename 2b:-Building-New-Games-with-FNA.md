@@ -5,7 +5,6 @@
 	- [What is XNA?](#what-is-xna)
 	- [What is FNA?](#what-is-fna)
 1. [Your First Game](#your-first-game)
-	- [The First Project](#the-first-project)
 	- [The First Program](#the-first-program)
 	- [The First Game Object](#the-first-game-object)
 	- [The First Input](#the-first-input)
@@ -45,6 +44,8 @@ XNA was officially discontinued in 2012, and the Xbox Live Indie Games marketpla
 [FNA](http://fna-xna.github.io) is a preservation project designed to accurately reimplement the XNA runtime libraries. When you have an XNA game, you should be able to take the source, compile it against FNA, and have a fully-functioning port. At its core, FNA is a portability library, but many continue to develop new games with FNA. This tutorial will help you make your own FNA games, without needing XNA as a prerequisite. If you are bringing an existing XNA game to FNA, follow [this wiki page](https://github.com/FNA-XNA/FNA/wiki/2a:-Building-XNA-Games-with-FNA) instead.
 
 # Your First Game
+
+See [Page 1](https://github.com/FNA-XNA/FNA/wiki/1:-Setting-Up-FNA#chapter-5-creating-new-projects) for a quick refresher on making new projects. Once you have a project made, you can then proceed:
 
 ## The First Program
 
