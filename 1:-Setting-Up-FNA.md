@@ -98,12 +98,11 @@ Aside from the commit log, a good place to keep an eye on major FNA changes is t
 
 For those using old pre-.NET Core solutions, you will want to make these changes to allow building your solution:
 
-1. Search for and install the "Mono Debug" extension
-2. Right click the C# Dev Kit extension and disable it, leaving all other extensions alone
-3. Right click the C# extension and select Extension Settings
-4. Search for useModernDotNet, uncheck Use Modern .NET
-5. Search for useOmnisharp, check Use Omnisharp
-6. Create a `.vscode` folder next to your solution, then add a `tasks.json` file containing something like this:
+1. Right click the C# Dev Kit extension and disable it, leaving all other extensions alone
+2. Right click the C# extension and select Extension Settings
+3. Search for useModernDotNet, uncheck Use Modern .NET
+4. Search for useOmnisharp, check Use Omnisharp
+5. Create a `.vscode` folder next to your solution, then add a `tasks.json` file containing something like this:
 
 ```json
 {
