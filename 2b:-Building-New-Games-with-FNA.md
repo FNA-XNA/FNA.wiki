@@ -54,7 +54,43 @@ For Visual Studio Code, you can use the built-in terminal to navigate to your pr
 
 Once the empty project is created, you can go to the Solution Explorer and right click the solution, click "Add Existing Project", then add FNA (FNA.NetFramework.csproj for .NET Framework and Mono, FNA.Core.csproj for .NET 7). You can then right click the empty project and add FNA as a Project Reference.
 
+### .NET Framework Fixes
+
 When targeting .NET Framework via Visual Studio Code, be sure to open `YourProjectName/YourProjectName.csproj` and change the target framework to `net4.0`! You will also want to [manually create launch.json](https://github.com/FNA-XNA/FNA/wiki/1:-Setting-Up-FNA#chapter-5-running-net-framework-projects) as well.
+
+You'll also find that running/debugging takes a few more steps - we're lobbying to streamline this process, but if you want to get debugging ASAP, you can open the folder where your .sln file is, make a `.vscode/` folder, then rip off this `launch.json` file and place it in the `.vscode/` folder:
+
+```json
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch",
+            "type": "mono",
+            "request": "launch",
+            "program": "${workspaceRoot}/path/to/your/bin/Debug/net4.0/Game.exe",
+            "cwd": "${workspaceRoot}",
+            "env": {
+                "LD_LIBRARY_PATH": "${workspaceRoot}/path/to/your/fnalibs/lib64/"
+            }
+        },
+        {
+            "name": "Attach",
+            "type": "mono",
+            "request": "attach",
+            "address": "localhost",
+            "port": 55555
+        }
+    ]
+}
+```
+
+With this in place, you should now be able to launch the program after it's built (*Run -> Start Debugging*, or F5!)!
+
+### Visual Studio AnyCPU Fix
 
 For Visual Studio 2019 users, follow these additional steps to allow VS to build your project properly for 64-bit:
 
