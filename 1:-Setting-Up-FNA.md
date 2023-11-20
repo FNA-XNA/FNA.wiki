@@ -6,7 +6,8 @@ This page has two parts: The first sets up the FNA team's recommended developmen
 - [Chapter 1b: Windows Setup](#chapter-1b-windows-setup)
 - [Chapter 2: Visual Studio Code Extensions](#chapter-2-visual-studio-code-extensions)
 - [Chapter 3: Download and Update FNA](#chapter-3-download-and-update-fna)
-- [Chapter 4: Running .NET Framework projects](#chapter-4-running-net-framework-projects)
+- [Chapter 4: Building Old Visual Studio Projects](#chapter-4-building-old-visual-studio-projects)
+- [Chapter 5: Running .NET Framework projects](#chapter-5-running-net-framework-projects)
 
 ## Chapter 1a: Linux Setup
 
@@ -93,7 +94,7 @@ Sometimes, FNA will update one of its submodules. When this occurs, run `git sub
 ### Step 4: Join the FNA Discord
 Aside from the commit log, a good place to keep an eye on major FNA changes is to join the [Discord server](https://discord.gg/2Gg8zju). This is where announcements and development discussion occur; in particular, there are channels allocated for general development, XNA preservation research, private console development, and experimental platform development.
 
-## Chapter 4: Running .NET Framework Projects
+## Chapter 4: Building Old Visual Studio Projects
 
 For those using old pre-.NET Core solutions, you will want to make these changes to allow building your solution:
 
@@ -135,7 +136,11 @@ For those using old pre-.NET Core solutions, you will want to make these changes
 }
 ```
 
-Additionally, for those who are used to the VS solution style of project management, you'll find that running/debugging takes a few more steps - we're lobbying to streamline this process, but if you want to get debugging ASAP, you can open the folder where your .sln file is, make a `.vscode/` folder, then rip off this `launch.json` file and place it in the `.vscode/` folder:
+With this in place, you should now be able to build (*Terminal -> Run Build Task*)!
+
+## Chapter 5: Running .NET Framework Projects
+
+For .NET Framework projects, you'll find that running/debugging takes a few more steps - we're lobbying to streamline this process, but if you want to get debugging ASAP, you can open the folder where your .sln file is, make a `.vscode/` folder, then rip off this `launch.json` file and place it in the `.vscode/` folder:
 
 launch.json:
 ```json
@@ -166,4 +171,4 @@ launch.json:
 }
 ```
 
-With these in place, you should now be able to build (*Terminal -> Run Build Task*) and run (*Run -> Start Debugging*, or F5!).
+ With this in place, you should now be able to launch the program after it's built (*Run -> Start Debugging*, or F5!)!
