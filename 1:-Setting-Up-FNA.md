@@ -8,6 +8,9 @@ This page has two parts: The first sets up the FNA team's recommended developmen
 - [Chapter 3: Download and Update FNA](#chapter-3-download-and-update-fna)
 - [Chapter 4: Building Old Visual Studio Projects](#chapter-4-building-old-visual-studio-projects)
 - [Chapter 5: Creating New Projects](#chapter-5-creating-new-projects)
+    - [.NET Framework Fixes](#net-framework-fixes)
+    - [.NET Core Fixes](#net-core-fixes)
+    - [Visual Studio AnyCPU Fix](#visual-studio-anycpu-fix)
 
 ## Chapter 1a: Linux Setup
 
@@ -180,6 +183,12 @@ You'll also find that running/debugging takes a few more steps - we're lobbying 
 ```
 
 With this in place, you should now be able to launch the program after it's built (*Run -> Start Debugging*, or F5!)!
+
+### .NET Core Fixes
+
+DllMap is a critical component of .NET portability that maps native library names to appropriate equivalents on multiple platforms. For example, while Windows might look for `fmod_studio.dll`, Linux will instead look for `libfmodstudio.so.XX`, which is nontrivial for the runtime to figure out on its own. By adding a config file like [this one](https://github.com/FNA-XNA/FNA/blob/master/app.config), we're able to automatically map DLL names for all platforms without resorting to per-platform builds with customized DLL names.
+
+Shamefully, this is currently absent from .NET Core. We will continue to lobby for adding this feature back to modern .NET, but for now we have developed a workaround called [FNADllMap](https://github.com/FNA-XNA/FNA/blob/master/src/Utilities/FNADllMap.cs). We strongly encourage everyone to copy this file directly and add it to every single project, particularly those that use DllImport, so that all managed EXE/DLL files have a rough equivalent of real DllMap support.
 
 ### Visual Studio AnyCPU Fix
 
