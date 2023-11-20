@@ -7,7 +7,7 @@ This page has two parts: The first sets up the FNA team's recommended developmen
 - [Chapter 2: Visual Studio Code Extensions](#chapter-2-visual-studio-code-extensions)
 - [Chapter 3: Download and Update FNA](#chapter-3-download-and-update-fna)
 - [Chapter 4: Building Old Visual Studio Projects](#chapter-4-building-old-visual-studio-projects)
-- [Chapter 5: Creating New Projects](#creating-new-projects)
+- [Chapter 5: Creating New Projects](#chapter-5-creating-new-projects)
 
 ## Chapter 1a: Linux Setup
 
