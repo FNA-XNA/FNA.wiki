@@ -104,7 +104,6 @@ For those using old pre-.NET Core solutions, you will want to make these changes
 5. Search for useOmnisharp, check Use Omnisharp
 6. Create a `.vscode` folder next to your solution, then add a `tasks.json` file containing something like this:
 
-tasks.json:
 ```json
 {
     // See https://go.microsoft.com/fwlink/?LinkId=733558
