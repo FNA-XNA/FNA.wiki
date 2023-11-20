@@ -5,7 +5,7 @@ Note that this entire guide can be done on Windows - you do not need a Mac or a 
 Also note that this is NOT strictly a guide on having your game fully ported to non-XNA platforms! FNA can only make XNA itself portable; whether or not your game is in any way portable is out of our hands. If this is a concern, look at "[FNA and Windows API](https://github.com/FNA-XNA/FNA/wiki/4:-FNA-and-Windows-API)".
 
 ### 1. Making the FNA Solution
-We strongly recommend making a brand new solution for the FNA version. It's possible to fiddle with your XNA solution to link your code against FNA, but it's probably just easier to make `YourGame.FNA.sln` and keep `YourGame.sln` as it is.
+We strongly recommend making a brand new solution for the FNA version. It's possible to fiddle with your XNA solution to link your code against FNA, but it's probably just easier to make `YourGame.FNA.sln` and keep `YourGame.sln` as it is. See [Page 1](https://github.com/FNA-XNA/FNA/wiki/1:-Setting-Up-FNA#chapter-5-creating-new-projects) for a quick refresher on how to do this!
 
 One thing you will NOT need to recreate is the content projects. When deploying to FNA, your content should already be complete and built. You can keep this in your solution if you like, but you will need to reference the XNA content pipeline here. You should not reference FNA in content projects!
 
