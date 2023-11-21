@@ -19,7 +19,7 @@ The Linux development environment for FNA is supported on all distributions with
 You may be able to find VSCode and the .NET SDKs via apps like KDE Discover, but it's easier to get everything at once with a single portable terminal command:
 
 ```
-flatpak install com.visualstudio.code org.freedesktop.Sdk.Extensions.mono6 org.freedesktop.Sdk.Extensions.dotnet7
+flatpak install com.visualstudio.code org.freedesktop.Sdk.Extension.mono6 org.freedesktop.Sdk.Extension.dotnet7
 ```
 
 This installs VSCode, Mono, and .NET 7 all at once! If it asks which version of the SDKs to install, select 22.08.
