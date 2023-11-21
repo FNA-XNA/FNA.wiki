@@ -10,9 +10,7 @@
 - [Where is Android support?](#where-is-android-support)
 - [I get a BadImageFormatException...](#i-get-a-badimageformatexception-and-)
 - [I have a bug when running on VirtualBox...](#i-have-a-bug-when-running-on-virtualbox-and-)
-- [I have a bug when running on .NET Core...](#i-have-a-bug-when-running-on-net-core-and-)
 - [I have a bug when running on system Mono...](#i-have-a-bug-when-running-on-system-mono-and-)
-- [I have a bug when running on OSX Monterey...](#i-have-a-bug-when-running-on-osx-monterey-and-)
 - [Where can I get fnalibs for CPU architecture X?](#where-can-i-get-fnalibs-for-cpu-architecture-x)
 - [What happens if I ask a question that's answered in this wiki?](#what-happens-if-i-ask-a-question-thats-answered-in-this-wiki)
 
