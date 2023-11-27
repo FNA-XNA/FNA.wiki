@@ -47,6 +47,8 @@ To do this, open a Command Prompt as Administrator, then (carefully!) enter the 
 fsutil.exe file SetCaseSensitiveInfo "C:\path\to\your\project" enable
 ```
 
+(While we're on the subject, remember [not to use `\\` for file paths](https://github.com/FNA-XNA/FNA/wiki/4:-FNA-and-Windows-API#filesystem-portability)!)
+
 ## Chapter 2: Visual Studio Code Extensions
 
 After starting VSCode, hit Ctrl+Shift+X to go to the extensions view, then search for "C# Dev Kit". Install the kit from the marketplace and let it download all of the components. You should be able to clear the search results and see the various new installed extensions!
