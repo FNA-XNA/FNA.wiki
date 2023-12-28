@@ -41,7 +41,7 @@ Because you're no longer shipping with XNA, you no longer need to provide the XN
 
 However, as you might expect, you still need to include the appropriate .NET Framework installer. Match the version that you're targeting in VS and you're good to go.
 
-The native libraries needed by FNA are in the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA#2-download-native-libraries) under the `x86/` folder. The `x64/` folder will only apply if you add [64-bit support](https://github.com/FNA-XNA/FNA/wiki/4:-FNA-and-Windows-API#64-bit-support) to your Windows version.
+The native libraries needed by FNA are in the [fnalibs.tar.bz2 package](https://github.com/FNA-XNA/FNA/wiki/1:-Setting-Up-FNA#step-2-download-native-libraries) under the `x86/` folder. The `x64/` folder will only apply if you add [64-bit support](https://github.com/FNA-XNA/FNA/wiki/4:-FNA-and-Windows-API#64-bit-support) to your Windows version.
 
 ***
 
