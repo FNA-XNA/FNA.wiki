@@ -2,7 +2,7 @@ As of FNA 19.08, FNA supports deploying to iOS and tvOS. FNA does not have speci
 
 FNA for iOS/tvOS was developed and is maintained by [Caleb Cornett](https://github.com/TheSpydog).
 
-**NOTE:** These instructions only apply to legacy Xamarin.iOS (pre-.NET 6!). We are working on updating the process to support the `dotnet` CLI workflow.
+**NOTE:** These instructions only apply to legacy Xamarin.iOS (pre-.NET 6!). We are working on updating the process to support the `dotnet` CLI workflow. For the WIP .NET 8 instructions, [see this document](https://gist.github.com/TheSpydog/04571f42350e313d1160c8d2fdf93ef2).
 
 - [Getting Started](#getting-started)
     - [Installing Xamarin.iOS](#installing-xamarinios)
