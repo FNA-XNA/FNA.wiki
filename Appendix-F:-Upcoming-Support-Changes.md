@@ -2,7 +2,6 @@ While very rare, FNA does occasionally make changes to its support matrix, usual
 
 - [glibc Support Calendar](#glibc-support-calendar)
 - [macOS Support (Single-Assembly)](#macos-support-single-assembly)
-- [UWP Support](#uwp-support)
 - [FNA3D and SDL_gpu](#fna3d-and-sdl_gpu)
 
 ## glibc Support Calendar
@@ -18,12 +17,6 @@ On April 1, 2025, glibc 2.34 will be required. The fnalibs build OS will be RHEL
 Apple has distanced themselves (and the Mac) significantly from the traditional PC - as of today "PC" is defined as desktop computers running Windows and Linux, as well as Intel Macs running Mojave or older. As part of this, Apple have put significant work into unifying macOS, iOS, and tvOS as part of the Mac's transition to Apple Silicon CPUs. Additionally, the codesign/notarization requirements have increased substantially, meaning the development model used for Linux and Windows will no longer be practical for macOS.
 
 Upon the release of SDL 3.0 (or April 1, 2025, whichever is sooner), fnalibs and MonoKickstart will no longer provide binaries for macOS, and support/development will be migrated to the same process as iOS and tvOS. The downside is that single-assembly portability support will likely no longer include macOS, but the upside is that if you can manage to target one Apple OS, you will likely be able to target them all at once (provided you can navigate your way through Apple's usual quirks and demands).
-
-## UWP Support
-
-UWP is deprecated and no longer supported by Microsoft. Instead, they are now advocating for [GDK and GDKX](https://github.com/microsoft/GDK), which conveniently is also the replacement for XDK.
-
-FNA started shipping in commercial titles as of FNA 23.06; as a result, UWP support is now deprecated and will be removed in FNA 24.01. All Xbox developers are encouraged to migrate to the ID@Xbox program and request access to NativeAOT-GDKX after all the agreements with Microsoft have been signed.
 
 ## FNA3D and SDL_gpu
 
