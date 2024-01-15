@@ -11,6 +11,7 @@ FNA:
 
 FNA3D:
 - [FNA3D_FORCE_DRIVER](#fna3d_force_driver)
+- [FNA3D_ENABLE_HDR_COLORSPACE](#fna3d_enable_hdr_colorspace)
 - [FNA3D_ENABLE_LATESWAPTEAR](#fna3d_enable_lateswaptear)
 - [FNA3D_MOJOSHADER_PROFILE](#fna3d_mojoshader_profile)
 - [FNA3D_BACKBUFFER_SCALE_NEAREST](#fna3d_backbuffer_scale_nearest)
@@ -95,6 +96,9 @@ FNA3D supports multiple graphics backends with a single binary. Sometimes the de
 - Vulkan
 
 This variable is accessible to users by passing `/gldevice:%s` as a launch option, where `%s` can be one of the above strings. Note that the string must match an available driver _exactly_, or device creation will fail!
+
+### FNA3D_ENABLE_HDR_COLORSPACE
+The XNA specification includes multiple surface formats capable of using an HDR colorspace - however, all rendering is assumed to be in the standard sRGB colorspace. Applications can set this variable to "1" to enable support for creating swapchains with the HDR10 (Rgba1010102) and extended sRGB (HalfVector4/HdrBlendable) colorspaces.
 
 ### FNA3D_ENABLE_LATESWAPTEAR
 For many years FNA would default to using `FIFO_RELAXED`/[EXT_swap_control_tear](https://www.khronos.org/registry/OpenGL/extensions/EXT/GLX_EXT_swap_control_tear.txt) VSync to improve performance when games temporarily performed below the display's refresh rate. However, in recent years this has fallen out of fashion; most platforms don't support this feature at all and the platforms that _did_ support it have opted to avoid presentation systems that involve tearing at all (in favor of other systems like "mailbox" presentation). Additionally, refresh rates have rapidly become unstandardized within the last hardware generation, so fixed-rate games would see tearing if the game rate was below the refresh rate of the monitor. Some may still want to try using the late swap tear feature with their OS/driver/display combo, however, so users can set this to "1" if they'd like.
