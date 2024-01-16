@@ -100,6 +100,8 @@ This variable is accessible to users by passing `/gldevice:%s` as a launch optio
 ### FNA3D_ENABLE_HDR_COLORSPACE
 The XNA specification includes multiple surface formats capable of using an HDR colorspace - however, all rendering is assumed to be standard sRGB. Applications can set this variable to "1" to enable support for creating swapchains with the HDR10 (Rgba1010102) and extended sRGB (HalfVector4/HdrBlendable) colorspaces.
 
+Note that this only exposes the ability to set the colorspace of the swapchain and nothing else - any and all colorspace conversion still has to be done by the application. Additionally, be careful when adding user-facing support for HDR; it should be treated as the equivalent of a full kernel modeset, so it is very expensive and fragile to attempt anywhere except on startup!
+
 This feature is only supported on Vulkan and D3D11.
 
 ### FNA3D_ENABLE_LATESWAPTEAR
