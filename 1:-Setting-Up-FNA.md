@@ -87,7 +87,7 @@ Currently, you can find the libraries precompiled here:
 
 https://fna.flibitijibibo.com/archive/fnalibs.tar.bz2
 
-This archive contains all of the native libraries for Windows, macOS, and Linux.
+This archive contains all of the native libraries for Windows, Linux, and x86\_64 macOS. For arm64 macOS, iOS and tvOS, it is recommended to build libraries using [these third-party build scripts](https://github.com/TheSpydog/fnalibs-apple-builder).
 
 ### Step 3: Update FNA
 It is _strongly_ recommended that you update at least once a month. FNA releases are always on the first of every month, so you may simply want to make a calendar reminder for yourself to redownload FNA and fnalibs.tar.bz2 at the beginning of each month.
