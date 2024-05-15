@@ -1,6 +1,6 @@
 FNA will check for certain environment variables to perform certain tasks in a non-default manner. For the most part these are meant to be used by both developers and customers, but there are also cases where we use environment variables as a means of working around a specific problem without requiring a build-time option/configuration.
 
-**NOTE:** .NET Core intentionally broke compatibility with `System.Environment.SetEnvironmentVariable`, so we recommend using `SDL_SetHint` instead, even though this will have to be updated when SDL3 is released. The documentation below uses this function, if you need an example. (You are of course welcome to continue using .NET Framework and Mono instead, which does not have this issue.)
+**NOTE:** .NET Core intentionally broke native library compatibility with `System.Environment.SetEnvironmentVariable`, so for any FNA3D environment variables, we recommend using `SDL_SetHint` instead, even though this will have to be updated when SDL3 is released. The documentation below uses this function, if you need an example. (You are of course welcome to continue using .NET Framework and Mono instead, which does not have this issue.)
 
 FNA:
 - [FNA_GRAPHICS_ENABLE_HIGHDPI](#fna_graphics_enable_highdpi)
@@ -31,11 +31,7 @@ While many modern displays are capable of much higher DPIs (such as "Retina" dis
 Enabling this feature is as simple as setting this before creating your Game:
 
 ```
-SDL2.SDL.SDL_SetHintWithPriority(
-    "FNA_GRAPHICS_ENABLE_HIGHDPI",
-    "1",
-    SDL2.SDL.SDL_HintPriority.SDL_HINT_OVERRIDE
-);
+Environment.SetEnvironmentVariable("FNA_GRAPHICS_ENABLE_HIGHDPI", "1");
 ```
 
 After calling your Game constructor, you can then check to see if high-DPI creation was successful:
@@ -78,11 +74,7 @@ This variable is accessible to users by passing `/usescancodes:1` as a launch op
 XNA4 supports four controllers, per XInput's limitations. However, SDL2 gives us the ability to support more controllers when available. You can set this environment variable on/before program startup to set a controller count without modifying FNA:
 
 ```
-SDL2.SDL.SDL_SetHintWithPriority(
-    "FNA_GAMEPAD_NUM_GAMEPADS",
-    "8",
-    SDL2.SDL.SDL_HintPriority.SDL_HINT_OVERRIDE
-);
+Environment.SetEnvironmentVariable("FNA_GAMEPAD_NUM_GAMEPADS", "8");
 ```
 
 ### FNA_SDL2_FORCE_BASE_PATH
