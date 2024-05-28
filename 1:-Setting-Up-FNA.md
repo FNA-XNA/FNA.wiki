@@ -150,7 +150,7 @@ For Visual Studio Code, you can use the built-in terminal to navigate to your pr
 
 Once the empty project is created, you can go to the Solution Explorer and right click the solution, click "Add Existing Project", then add FNA (FNA.NetFramework.csproj for .NET Framework and Mono, FNA.Core.csproj for .NET 7, or FNA.csproj for old Visual Studio projects). You can then right click the empty project and add FNA as a Project Reference.
 
-Currently, we recommend targeting .NET Framework and Mono.
+For existing XNA projects, we recommend targeting .NET Framework and Mono for better compatibility. For new projects, we recommend .NET 7.
 
 ### .NET Framework Fixes
 
