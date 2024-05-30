@@ -3,7 +3,7 @@ FNA supports deploying to Xbox and Nintendo Switch via NativeAOT. FNA does not h
 - [General Advice](#general-advice)
 - [Xbox GDK](#xbox-gdk)
 - [Nintendo Switch](#nintendo-switch)
-- [PlayStation 4](#playstation-4)
+- [PlayStation](#playstation)
 
 ***
 
@@ -120,8 +120,8 @@ Your code should be able to stay the same except for the Main function:
 
 While there is no special code needed for Nintendo Switch support (100% of the platform code is in SDL and NativeAOT, two separate projects), all consulting and documentation is private, per NDA requirements. If you are a licensed developer, please get access to SDL-switch (search the licensee forums) and then get in touch with flibit on Discord. If you are NOT a licensed developer, you're on your own. None of us are able to get you hooked up, so please only get in touch AFTER you have Switch SDK access.
 
-## PlayStation 4
+## PlayStation
 
-FNA for PlayStation 4 (and 5) is now in progress - the first draft of SDL-playstation was recently finished, with FNA3D support coming up next. FAudio and Theorafile are already working on PlayStation targets! For runtimes we are currently using NativeAOT, with Mono as our fallback plan.
+FNA for PlayStation 4 and 5 is now in progress - the first draft of SDL-playstation was recently finished, with FNA3D support coming up next. FAudio and Theorafile are already working on PlayStation targets! For runtimes we are currently using NativeAOT, with Mono as our fallback plan.
 
 If you are a licensee, please get in touch with [Ryan](mailto:icculus@icculus.org) for SDL access, then once you have access to that, let us know!
