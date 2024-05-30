@@ -19,15 +19,15 @@ The Linux development environment for FNA is supported on all distributions with
 You may be able to find VSCode and the .NET SDKs via apps like KDE Discover, but it's easier to get everything at once with a single portable terminal command:
 
 ```
-flatpak install com.visualstudio.code org.freedesktop.Sdk.Extension.mono6 org.freedesktop.Sdk.Extension.dotnet7
+flatpak install com.visualstudio.code org.freedesktop.Sdk.Extension.mono6 org.freedesktop.Sdk.Extension.dotnet8
 ```
 
-This installs VSCode, Mono, and .NET 7 all at once! If it asks which version of the SDKs to install, select 23.08.
+This installs VSCode, Mono, and .NET 8 all at once! If it asks which version of the SDKs to install, select 23.08.
 
 All that's left is to expose the .NET and Mono SDKs to VSCode's sandbox:
 
 ```
-flatpak --user override --env=FLATPAK_ENABLE_SDK_EXT=mono6,dotnet7 com.visualstudio.code
+flatpak --user override --env=FLATPAK_ENABLE_SDK_EXT=mono6,dotnet8 com.visualstudio.code
 ```
 
 ## Chapter 1b: Windows Setup
@@ -35,7 +35,7 @@ flatpak --user override --env=FLATPAK_ENABLE_SDK_EXT=mono6,dotnet7 com.visualstu
 At minimum you will need to install the following software:
 
 - [Visual Studio Code](https://code.visualstudio.com/download)
-- [.NET 7 SDK](https://dotnet.microsoft.com/en-us/download/dotnet)
+- [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet)
 - [.NET 4.6.2 Developer Pack](https://dotnet.microsoft.com/en-us/download/dotnet-framework/thank-you/net462-developer-pack-offline-installer)
 - [Mono for 64-bit Windows](https://www.mono-project.com/download/stable/#download-win)
 
@@ -148,9 +148,9 @@ Making an FNA project is relatively simple for basically every C# IDE, though th
 
 For Visual Studio Code, you can use the built-in terminal to navigate to your project folder, then run `dotnet new sln --name YourProjectName` to create a new solution, `dotnet new console --name YourProjectName` to create an empty project, and `dotnet sln add YourProjectName/YourProjectName.csproj` to add it to the solution. Visual Studio and MonoDevelop have New Solution wizards for creating empty C# projects.
 
-Once the empty project is created, you can go to the Solution Explorer and right click the solution, click "Add Existing Project", then add FNA (FNA.NetFramework.csproj for .NET Framework and Mono, FNA.Core.csproj for .NET 7, or FNA.csproj for old Visual Studio projects). You can then right click the empty project and add FNA as a Project Reference.
+Once the empty project is created, you can go to the Solution Explorer and right click the solution, click "Add Existing Project", then add FNA (FNA.NetFramework.csproj for .NET Framework and Mono, FNA.Core.csproj for .NET 8, or FNA.csproj for old Visual Studio projects). You can then right click the empty project and add FNA as a Project Reference.
 
-For existing XNA projects, we recommend targeting .NET Framework and Mono for better compatibility. For new projects, we recommend .NET 7.
+For existing XNA projects, we recommend targeting .NET Framework and Mono for better compatibility. For new projects, we recommend .NET 8.
 
 ### .NET Framework Fixes
 
@@ -200,7 +200,7 @@ For Visual Studio 2019 users, follow these additional steps to allow VS to build
 
 1. In the Visual Studio toolbar, click on the Solution Platforms dropdown menu (where it says 'Any CPU'), and click on 'Configuration Manager...'
 2. In the Configuration Manager window that appears, change the 'Active solution platform' to x64. Notice that the referenced FNA project changes to x64, but your project remains 'Any CPU'
-3. Address this discrepency by clicking on the platform dropdown for your project and clicking New
+3. Address this discrepancy by clicking on the platform dropdown for your project and clicking New
 4. In the New Project Platform dialog that appears, create a new platform using x64 from the dropdown. Copying settings from Any CPU is fine, and make sure the 'Create new solution platforms' is unchecked
 
 You can now build your project for x64!
