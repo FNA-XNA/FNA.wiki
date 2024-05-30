@@ -1,4 +1,4 @@
-FNA now has support for [NativeAOT](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/), a new toolchain introduced in .NET 8 which allows you to build your game into an ahead-of-time compiled native executable.
+FNA now has support for [NativeAOT](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/), a new .NET toolchain which allows you to build your game into an ahead-of-time compiled native executable.
 
 ## Project Setup
 
